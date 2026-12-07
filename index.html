@@ -5,7 +5,7 @@
 <title>Tabuleiro Arcano</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700&family=Barlow:wght@400;500;600;700&family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Pirata+One&display=swap">
 <style>
 /* Layout: the map is the table — a full-bleed canvas. Tool rail on the left (bottom bar on phones),
    dock with dice, combat, sheets and scene on the right (a bottom sheet on phones). Dark-first, brass accent. */
@@ -575,6 +575,52 @@ html.alone body{overflow:auto}
 .atbook th{text-align:left;font:700 11px var(--font-ui);letter-spacing:.05em;color:var(--brass);border-bottom:1px solid var(--line-2);padding:5px 6px;white-space:nowrap}
 .atbook td{border-bottom:1px solid var(--line);padding:5px 6px;vertical-align:top}
 .atbook a.pg{color:var(--brass);text-decoration:underline;cursor:pointer}
+
+/* ---------- editor de imagem do token ---------- */
+.mcard.cropcard{width:min(900px,100%)}
+.crop{display:grid;grid-template-columns:minmax(0,440px) minmax(260px,1fr);gap:18px;align-items:start}
+.crop-stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.crop-stage canvas{border-radius:14px;touch-action:none;cursor:grab;box-shadow:0 0 0 1px var(--line),0 10px 28px rgba(0,0,0,.35);max-width:100%}
+.crop-stage canvas:active{cursor:grabbing}
+.crop-tip{font-size:12px;color:var(--muted);text-align:center}
+.crop-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.crop-side .seg{display:flex;width:100%}
+.crop-side .seg button{flex:1;height:32px}
+.crop-side .row.nowrap .seg{flex:1;width:auto}
+.crop-prev{display:flex;align-items:flex-end;gap:12px;padding:12px;border-radius:12px;background:repeating-conic-gradient(var(--surface-2) 0 25%,var(--surface-3) 0 50%) 0 0/18px 18px;border:1px solid var(--line)}
+.crop-prev canvas{filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}
+.crop-prev .hint{margin-left:auto;background:var(--surface);padding:2px 8px;border-radius:99px}
+@media (max-width:720px){.crop{grid-template-columns:minmax(0,1fr)}.cropcard .mbody{padding:12px}}
+.th-st{font:700 12px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.growrow{gap:6px}
+.swpick{width:30px;height:26px;padding:0;border:1px solid var(--line-2);border-radius:8px;background:none;flex:none;cursor:pointer}
+.wxq{display:inline-flex;gap:4px;flex-wrap:wrap}
+.wxq .chip[aria-pressed="true"],.chip[aria-pressed="true"]{background:var(--brass-soft);color:var(--brass);border-color:var(--brass-line)}
+
+/* ---------- aparência ---------- */
+.look{display:flex;flex-direction:column;gap:16px}
+.lookbases{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.lookbase{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);font:600 13px var(--font-ui);text-align:left}
+.lookbase[aria-pressed="true"]{border-color:var(--brass);box-shadow:0 0 0 2px var(--brass-soft)}
+.lb-sw{width:26px;height:26px;border-radius:8px;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.swatch.lg{width:30px;height:30px}
+.swatch[aria-pressed="true"]{box-shadow:0 0 0 2px var(--fg)}
+.swpick-l{display:inline-flex}
+.lookprev{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface-2);display:flex;flex-direction:column;gap:10px}
+.lp-top{display:flex;align-items:center;justify-content:space-between;font-size:18px;color:var(--brass)}
+/* painéis de vidro sobre o mapa */
+.glass #opts,.glass #thud,.glass .tplpop{background:color-mix(in srgb,var(--surface) 72%,transparent)!important;-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3)}
+/* acabamento */
+#top{box-shadow:inset 0 -1px 0 var(--line),0 1px 0 rgba(0,0,0,.18);background:linear-gradient(180deg,color-mix(in srgb,var(--surface) 92%,var(--brass) 8%),var(--surface))}
+.brand{text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.tool{transition:background .15s,color .15s,border-color .15s,transform .1s}
+.tool:hover{background:var(--surface-2);color:var(--fg)}
+.tool[aria-pressed="true"]{background:linear-gradient(180deg,var(--brass-soft),color-mix(in srgb,var(--brass-soft) 40%,transparent));box-shadow:0 0 0 1px var(--brass-line),0 4px 14px -6px var(--brass)}
+.tool:active{transform:scale(.96)}
+.btn.primary{box-shadow:0 2px 10px -4px var(--brass)}
+#opts{box-shadow:var(--shadow),0 0 0 1px var(--line)}
+.mcard{box-shadow:var(--shadow),0 0 0 1px color-mix(in srgb,var(--brass) 12%,transparent)}
+.mhead h2{font-family:var(--font-display);letter-spacing:.02em}
 </style>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -587,6 +633,9 @@ html.alone body{overflow:auto}
 <symbol id="i-pan" viewBox="0 0 24 24"><path d="M12 2v20" /><path d="m15 19-3 3-3-3" /><path d="m19 9 3 3-3 3" /><path d="M2 12h20" /><path d="m5 9-3 3 3 3" /><path d="m9 5 3-3 3 3" /></symbol>
 <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" /><path d="m14.5 12.5 2-2" /><path d="m11.5 9.5 2-2" /><path d="m8.5 6.5 2-2" /><path d="m17.5 15.5 2-2" /></symbol>
 <symbol id="i-pen" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /><path d="m15 5 4 4" /></symbol>
+<symbol id="i-crop" viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></symbol>
+<symbol id="i-weather" viewBox="0 0 24 24"><path d="M17.5 15H7a4.5 4.5 0 1 1 1-8.9A5.5 5.5 0 0 1 18.6 8 3.5 3.5 0 0 1 17.5 15z"/><path d="M8 18.5l-1 2.5M12 18.5l-1 2.5M16 18.5l-1 2.5"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.6-1.9-.2-1 .5-2.1 1.6-2.1H17a4 4 0 0 0 4-4c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="14.5" cy="7" r="1.2"/><circle cx="17" cy="11" r="1.2"/></symbol>
 <symbol id="i-mist" viewBox="0 0 24 24"><path d="M3 7.5c1.6-1.2 3.4-1.2 5 0s3.4 1.2 5 0 3.4-1.2 5 0 2-.6 3-.6" /><path d="M2 12.5c1.6-1.2 3.4-1.2 5 0s3.4 1.2 5 0 3.4-1.2 5 0 3.4 1.2 5 0" /><path d="M4 17.5c1.6-1.2 3.4-1.2 5 0s3.4 1.2 5 0 3.4-1.2 5 0" /></symbol>
 <symbol id="i-fog" viewBox="0 0 24 24"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" /><path d="M16 17H7" /><path d="M17 21H9" /></symbol>
 <symbol id="i-wall" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M12 9v6" /><path d="M16 15v6" /><path d="M16 3v6" /><path d="M3 15h18" /><path d="M3 9h18" /><path d="M8 15v6" /><path d="M8 3v6" /></symbol>
@@ -673,6 +722,7 @@ html.alone body{overflow:auto}
     <button class="btn icon ghost" id="bRedo" title="Refazer (Ctrl+Shift+Z)" aria-label="Refazer" disabled><svg class="ic"><use href="#i-redo"/></svg></button>
     <button class="btn icon ghost" id="bAmb" hidden title="Som ambiente: silenciar ou ligar neste aparelho" aria-label="Som ambiente"></button>
     <button class="btn sm" id="bNet" hidden title="Mesa online: quem está conectado"></button>
+    <button class="btn icon ghost" id="bLook" title="Aparência: cores, tema e fonte" aria-label="Aparência"><svg class="ic"><use href="#i-palette"/></svg></button>
     <button class="btn sm" id="bPV" aria-pressed="false" title="Ver o mapa como os jogadores veem (névoa opaca, tokens ocultos somem)"><svg class="ic sm"><use href="#i-eye"/></svg><span class="hide-m">Visão do jogador</span></button>
     <button class="btn icon ghost hide-m" id="bFull" title="Tela cheia" aria-label="Tela cheia"><svg class="ic"><use href="#i-full"/></svg></button>
     <button class="btn icon ghost hide-m" id="bDock" title="Mostrar ou ocultar o painel" aria-label="Painel"><svg class="ic"><use href="#i-panel"/></svg></button>
@@ -686,6 +736,7 @@ html.alone body{overflow:auto}
     <button class="tool" data-tool="draw" title="Desenhar (D)"><svg class="ic"><use href="#i-pen"/></svg><span>Desenho</span></button>
     <button class="tool" data-tool="fog" title="Névoa de guerra (F)"><svg class="ic"><use href="#i-fog"/></svg><span>Névoa</span></button>
     <button class="tool" data-tool="mist" title="Neblina (B)"><svg class="ic"><use href="#i-mist"/></svg><span>Neblina</span></button>
+    <button class="tool" data-tool="weather" title="Clima (C)"><svg class="ic"><use href="#i-weather"/></svg><span>Clima</span></button>
     <button class="tool" data-tool="walls" title="Paredes e portas (W)"><svg class="ic"><use href="#i-wall"/></svg><span>Paredes</span></button>
     <button class="tool" data-tool="light" title="Luzes e escuridão (K)"><svg class="ic"><use href="#i-bulb"/></svg><span>Luz</span></button>
     <button class="tool rail-only-desk" data-tool="ping" title="Sinalizar um ponto (P ou Alt+clique)"><svg class="ic"><use href="#i-ping"/></svg><span>Ping</span></button>
@@ -731,6 +782,7 @@ html.alone body{overflow:auto}
 </div>
 <div id="modal" class="modal" hidden></div>
 <div id="dlg" class="modal" hidden></div>
+<div id="dlg2" class="modal" hidden style="z-index:72"></div>
 <div id="toasts" aria-live="polite"></div>
 <input type="file" id="file" hidden>
 <script>
@@ -2663,7 +2715,7 @@ const OP = {
 const S = {
   camp: null, scene: null, sys: null,
   tool: 'select',
-  sub: { draw: 'pen', color: '#e3655d', width: 4, fill: false, text: 28, fog: 'reveal-rect', brush: 2, wall: 'wall', tpl: 'circle', tplSize: 20, tplColor: '#e8954a', light: 'torch' },
+  sub: { draw: 'pen', color: '#e3655d', width: 4, fill: false, text: 28, fog: 'reveal-rect', brush: 2, wall: 'wall', tpl: 'circle', tplSize: 20, tplColor: '#e8954a', light: 'torch', ruler: 'grid', wsnap: 'grid' },
   sel: new Set(), targets: new Set(), hover: null, pv: false,
   ruler: null, wallChain: null, clip: null, mouse: null, selTpl: null, selLight: null
 };
@@ -3137,13 +3189,15 @@ const Sprites = {
     const res = clamp(2 ** Math.ceil(Math.log2(Math.max(24, px))), 32, 512);
     const img = tk.img ? Img.get(tk.img) : null;
     const lab = initials(tk.name), framed = tk.frame !== false || !img, ic = !img && Icons.has(tk.icon) ? tk.icon : '', nm = ic ? (String(tk.name).match(/\s(\d{1,3})$/) || [])[1] || '' : '';
-    const key = `${tk.img || ''}|${img ? 1 : 0}|${tk.color}|${tk.fac}|${lab}|${res}|${framed}|${ic}|${nm}`;
+    const sq = framed && tk.shape === 'square', ringC = TokArt.ringColor(tk);
+    const key = `${tk.img || ''}|${img ? 1 : 0}|${tk.color}|${tk.fac}|${lab}|${res}|${framed}|${ic}|${nm}|${sq}|${ringC}`;
     const e = this.m.get(tk.id); if (e && e.key === key) return e.c;
     const c = e ? e.c : document.createElement('canvas'); c.width = c.height = res;
     const x = c.getContext('2d'); x.clearRect(0, 0, res, res);
-    const h = res / 2, ring = Math.max(2, res * 0.065);
+    const h = res / 2, ring = ringC ? Math.max(2, res * 0.065) : 0;
+    const shp = (inset) => { x.beginPath(); if (sq) rrect(x, inset, inset, res - 2 * inset, res - 2 * inset, (res - 2 * inset) * 0.11); else x.arc(h, h, h - inset, 0, TAU); };
     if (framed) {
-      x.save(); x.beginPath(); x.arc(h, h, h - ring * 0.5, 0, TAU); x.clip();
+      x.save(); shp(ring * 0.5); x.clip();
       if (img) {
         const s = Math.max(res / img.naturalWidth, res / img.naturalHeight), w = img.naturalWidth * s, hh = img.naturalHeight * s;
         x.imageSmoothingQuality = 'high'; x.drawImage(img, (res - w) / 2, (res - hh) / 2, w, hh);
@@ -3160,8 +3214,10 @@ const Sprites = {
         }
       }
       x.restore();
-      x.lineWidth = ring; x.strokeStyle = (FACTIONS[tk.fac] || FACTIONS.neutral).color; x.beginPath(); x.arc(h, h, h - ring / 2, 0, TAU); x.stroke();
-      x.lineWidth = Math.max(1, res * 0.014); x.strokeStyle = 'rgba(0,0,0,.45)'; x.beginPath(); x.arc(h, h, h - ring, 0, TAU); x.stroke();
+      if (ring) {
+        x.lineWidth = ring; x.strokeStyle = ringC; shp(ring / 2); x.stroke();
+        x.lineWidth = Math.max(1, res * 0.014); x.strokeStyle = 'rgba(0,0,0,.45)'; shp(ring); x.stroke();
+      }
       if (nm) { const br = res * 0.17, bx = res - br * 1.05, by = res - br * 1.05; x.fillStyle = 'rgba(14,16,22,.92)'; x.beginPath(); x.arc(bx, by, br, 0, TAU); x.fill(); x.lineWidth = Math.max(1, res * 0.02); x.strokeStyle = (FACTIONS[tk.fac] || FACTIONS.neutral).color; x.stroke(); x.fillStyle = '#fff'; x.font = `800 ${Math.round(br * (nm.length > 2 ? 0.95 : 1.25))}px Barlow, system-ui, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(nm, bx, by + br * 0.08); x.textAlign = 'start'; x.textBaseline = 'alphabetic'; }
     } else {
       const s = Math.min(res / img.naturalWidth, res / img.naturalHeight), w = img.naturalWidth * s, hh = img.naturalHeight * s;
@@ -3262,12 +3318,15 @@ const R = {
       ctx.globalAlpha = S.pv ? 1 : clamp(num(f.gmAlpha, 0.5), 0.05, 1); this.fogL.blit(ctx, cam, dpr); ctx.globalAlpha = 1;
       world();
     }
+    const wx = !cal && Weather.draw(ctx, W, H, dpr, now);
+    if (wx) world();
     if (cal) MapFit.draw(ctx, cam.z);
     if (fl > 0.01) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = `rgba(210,225,255,${0.3 * fl})`; ctx.fillRect(0, 0, this.cv.width, this.cv.height); ctx.globalCompositeOperation = 'source-over'; world(); }
     drawOverlays(ctx, cam.z, now);
     if (fl > 0 || Light.settling()) this.req();
     else if (lanim && !this.lightRaf) this.lightRaf = setTimeout(() => { this.lightRaf = 0; this.req(); }, 30);
-    if (stale || this.fx.length) this.req();
+    if (wx && (S.camp.settings.anim !== false || Weather.ev.length)) { if (isPhone()) { if (!this.wxT) this.wxT = setTimeout(() => { this.wxT = 0; this.req(); }, 30); } else this.req(); }
+    else if (stale || this.fx.length) this.req();
     else if (mist && S.camp.settings.anim && num(S.scene.mist.sp, 1) > 0 && !this.mistT) this.mistT = setTimeout(() => { this.mistT = 0; this.req(); }, 40);
     else if (Combat.current() && S.camp.settings.anim && !this.pulseT) this.pulseT = setTimeout(() => { this.pulseT = 0; this.req(); }, 60);
   }
@@ -3302,7 +3361,7 @@ function drawDrawing(x, d) {
 const GRID_LW = [0.006, 0.013, 0.022];
 /** Monta (sem traçar) o caminho do grid em [x0,x1]×[y0,y1]. style: line | dash | cross. */
 function gridPath(x, o) {
-  const { type, s, cols = 1e4, rows = 1e4, ox = 0, oy = 0, x0, y0, x1, y1, style = 'line' } = o;
+  const { type, s, cols = 1e4, rows = 1e4, ox = 0, oy = 0, x0, y0, x1, y1, style = 'line' } = o, lo = o.free ? -1e7 : 0, cM = o.free ? 1e7 : cols - 1, rM = o.free ? 1e7 : rows - 1;
   if (type === 'square' || type === 'none') {
     const gx0 = Math.floor((x0 - ox) / s) * s + ox, gy0 = Math.floor((y0 - oy) / s) * s + oy;
     if (style === 'cross') {
@@ -3322,15 +3381,15 @@ function gridPath(x, o) {
       ? (cx, cy) => { for (let i = 0; i < 12; i += 2) { const j = (i + 2) % 12; x.moveTo(cx + cs[i], cy + cs[i + 1]); x.lineTo(cx + cs[j], cy + cs[j + 1]); } }
       : (cx, cy) => { for (let i = 0; i < 12; i += 2) { const j = (i + 2) % 12, ax = cx + cs[i], ay = cy + cs[i + 1], bx = cx + cs[j], by = cy + cs[j + 1], dx = (bx - ax) * 0.22, dy = (by - ay) * 0.22; x.moveTo(ax, ay); x.lineTo(ax + dx, ay + dy); x.moveTo(bx, by); x.lineTo(bx - dx, by - dy); } };
   if (pt) {
-    const rh = 1.5 * R, r0 = Math.max(0, Math.floor((y0 - O.y) / rh) - 1), r1 = Math.min(rows - 1, Math.ceil((y1 - O.y) / rh) + 1);
+    const rh = 1.5 * R, r0 = Math.max(lo, Math.floor((y0 - O.y) / rh) - 1), r1 = Math.min(rM, Math.ceil((y1 - O.y) / rh) + 1);
     for (let row = r0; row <= r1; row++) {
-      const sh = row & 1 ? s / 2 : 0, c0 = Math.max(0, Math.floor((x0 - O.x - sh) / s) - 1), c1 = Math.min(cols - 1, Math.ceil((x1 - O.x - sh) / s) + 1);
+      const sh = row & 1 ? s / 2 : 0, c0 = Math.max(lo, Math.floor((x0 - O.x - sh) / s) - 1), c1 = Math.min(cM, Math.ceil((x1 - O.x - sh) / s) + 1);
       for (let col = c0; col <= c1; col++) hex(O.x + col * s + sh, O.y + row * rh);
     }
   } else {
-    const cw = 1.5 * R, c0 = Math.max(0, Math.floor((x0 - O.x) / cw) - 1), c1 = Math.min(cols - 1, Math.ceil((x1 - O.x) / cw) + 1);
+    const cw = 1.5 * R, c0 = Math.max(lo, Math.floor((x0 - O.x) / cw) - 1), c1 = Math.min(cM, Math.ceil((x1 - O.x) / cw) + 1);
     for (let col = c0; col <= c1; col++) {
-      const sh = col & 1 ? s / 2 : 0, r0 = Math.max(0, Math.floor((y0 - O.y - sh) / s) - 1), r1 = Math.min(rows - 1, Math.ceil((y1 - O.y - sh) / s) + 1);
+      const sh = col & 1 ? s / 2 : 0, r0 = Math.max(lo, Math.floor((y0 - O.y - sh) / s) - 1), r1 = Math.min(rM, Math.ceil((y1 - O.y - sh) / s) + 1);
       for (let row = r0; row <= r1; row++) hex(O.x + col * cw, O.y + row * s + sh);
     }
   }
@@ -3338,18 +3397,22 @@ function gridPath(x, o) {
 function drawGrid(x, vb, z) {
   const g = S.scene.grid; if (g.type === 'none' || g.show === false) return;
   const px = g.size * z; if (px < 6) return;
-  const sc = S.scene, W = Grid.W(), H = Grid.H();
-  const x0 = Math.max(0, vb.x), x1 = Math.min(W, vb.x + vb.w), y0 = Math.max(0, vb.y), y1 = Math.min(H, vb.y + vb.h);
+  const sc = S.scene, W = Grid.W(), H = Grid.H(), m = sc.map;
+  /* o grid cobre a cena e o mapa inteiro (mesmo a parte que passa da cena); "infinito" cobre tudo */
+  let X0 = 0, Y0 = 0, X1 = W, Y1 = H;
+  if (m && m.w && m.h) { X0 = Math.min(0, num(m.x)); Y0 = Math.min(0, num(m.y)); X1 = Math.max(W, num(m.x) + m.w); Y1 = Math.max(H, num(m.y) + m.h); }
+  if (g.inf) { X0 = Y0 = -1e7; X1 = Y1 = 1e7; }
+  const x0 = Math.max(X0, vb.x), x1 = Math.min(X1, vb.x + vb.w), y0 = Math.max(Y0, vb.y), y1 = Math.min(Y1, vb.y + vb.h), free = X0 < 0 || Y0 < 0 || X1 > W || Y1 > H;
   if (x1 <= x0 || y1 <= y0) return;
   const style = g.style || 'line', s = g.size, a = clamp(num(g.alpha, 0.3), 0, 1) * (px < 14 ? (px - 6) / 8 : 1);
   const lw = Math.max(1, px * GRID_LW[clamp(Math.round(num(g.lw, 1)), 1, 3) - 1]), ox = num(g.ox, 0), oy = num(g.oy, 0);
-  x.save(); x.beginPath(); x.rect(0, 0, W, H); x.clip();
+  x.save(); x.beginPath(); x.rect(x0, y0, x1 - x0, y1 - y0); x.clip();
   x.strokeStyle = g.color || '#000'; x.globalAlpha = a; x.lineWidth = lw / z; x.lineCap = style === 'cross' ? 'round' : 'butt';
   if (style === 'dash') {
     if (g.type === 'square') { const on = s * 0.16; x.setLineDash([on, s * 0.09]); x.lineDashOffset = on / 2; }
     else { const R = s / SQ3; x.setLineDash([R * 0.2, R * 0.2]); }
   }
-  x.beginPath(); gridPath(x, { type: g.type, s, cols: sc.cols, rows: sc.rows, ox, oy, x0, y0, x1, y1, style }); x.stroke();
+  x.beginPath(); gridPath(x, { type: g.type, s, cols: sc.cols, rows: sc.rows, ox, oy, x0, y0, x1, y1, style, free }); x.stroke();
   if (g.major && g.type === 'square' && px >= 8) {
     x.setLineDash([]); x.lineCap = 'butt'; x.globalAlpha = Math.min(1, a * 1.7 + 0.06); x.lineWidth = Math.max(1.6, lw * 2) / z;
     x.beginPath(); gridPath(x, { type: 'square', s: s * 5, ox, oy, x0, y0, x1, y1 }); x.stroke();
@@ -3489,18 +3552,19 @@ function drawTokens(x, vb, z, now) {
       x.strokeStyle = Theme.brass; x.lineWidth = 5 / z; x.globalAlpha = a * (0.3 + 0.45 * p);
       x.beginPath(); x.arc(tk.x, tk.y, r + (5 + p * 3) / z, 0, TAU); x.stroke(); x.globalAlpha = a;
     }
-    if (tk.frame !== false || !tk.img) { x.fillStyle = 'rgba(0,0,0,.32)'; x.beginPath(); x.arc(tk.x + r * 0.05, tk.y + r * 0.09, r * 0.97, 0, TAU); x.fill(); }
-    const spr = Sprites.get(tk, 2 * r * z * R.dpr);
-    if (tk.rot) { x.save(); x.translate(tk.x, tk.y); x.rotate(tk.rot * Math.PI / 180); x.drawImage(spr, -r, -r, 2 * r, 2 * r); x.restore(); }
-    else x.drawImage(spr, tk.x - r, tk.y - r, 2 * r, 2 * r);
+    const free = tk.frame === false && tk.img, ri = free ? r * clamp(num(tk.isc, 1), 0.2, 6) : r;
+    if (!free) { x.fillStyle = 'rgba(0,0,0,.32)'; TokArt.path(x, tk, tk.x + r * 0.05, tk.y + r * 0.09, r * 0.97); x.fill(); }
+    const spr = Sprites.get(tk, 2 * ri * z * R.dpr);
+    if (tk.rot) { x.save(); x.translate(tk.x, tk.y); x.rotate(tk.rot * Math.PI / 180); x.drawImage(spr, -ri, -ri, 2 * ri, 2 * ri); x.restore(); }
+    else x.drawImage(spr, tk.x - ri, tk.y - ri, 2 * ri, 2 * ri);
     if (tk.dead) {
       x.fillStyle = 'rgba(8,8,12,.58)'; x.beginPath(); x.arc(tk.x, tk.y, r * 0.93, 0, TAU); x.fill();
       x.strokeStyle = '#e3655d'; x.lineWidth = Math.max(2 / z, r * 0.12); x.lineCap = 'round'; const k = r * 0.45;
       x.beginPath(); x.moveTo(tk.x - k, tk.y - k); x.lineTo(tk.x + k, tk.y + k); x.moveTo(tk.x + k, tk.y - k); x.lineTo(tk.x - k, tk.y + k); x.stroke();
     }
     if (tk.layer === 'gm' && !S.pv) { x.save(); x.strokeStyle = '#b48cff'; x.lineWidth = 2 / z; x.setLineDash([4 / z, 4 / z]); x.beginPath(); x.arc(tk.x, tk.y, r + 1.5 / z, 0, TAU); x.stroke(); x.restore(); }
-    if (S.sel.has(tk.id)) { x.strokeStyle = Theme.brass; x.lineWidth = 2.5 / z; x.beginPath(); x.arc(tk.x, tk.y, r + 3 / z, 0, TAU); x.stroke(); }
-    else if (S.hover === tk.id) { x.strokeStyle = 'rgba(255,255,255,.6)'; x.lineWidth = 1.5 / z; x.beginPath(); x.arc(tk.x, tk.y, r + 2 / z, 0, TAU); x.stroke(); }
+    if (S.sel.has(tk.id)) { x.strokeStyle = Theme.brass; x.lineWidth = 2.5 / z; TokArt.path(x, tk, tk.x, tk.y, r + 3 / z); x.stroke(); }
+    else if (S.hover === tk.id) { x.strokeStyle = 'rgba(255,255,255,.6)'; x.lineWidth = 1.5 / z; TokArt.path(x, tk, tk.x, tk.y, r + 2 / z); x.stroke(); }
     if (S.targets.has(tk.id)) {
       x.strokeStyle = '#ff5a4f'; x.lineWidth = 2.5 / z; const rr = r + 6 / z;
       for (let i = 0; i < 4; i++) { const a0 = i * Math.PI / 2 + 0.35; x.beginPath(); x.arc(tk.x, tk.y, rr, a0, a0 + 0.85); x.stroke(); }
@@ -3554,15 +3618,9 @@ function drawPolyline(x, pts, z, color) {
 function drawOverlays(x, z, now) {
   const d = Input.down;
   const ru = S.ruler;
-  if (ru) {
-    const pts = ru.pts.slice(); if (!ru.done && ru.cur) pts.push(ru.cur.x, ru.cur.y);
-    if (pts.length >= 4) {
-      drawPolyline(x, pts, z, Theme.brass);
-      const cells = Grid.path(pts), n = pts.length;
-      const last = pts.length >= 6 ? Grid.seg(pts[n - 4], pts[n - 3], pts[n - 2], pts[n - 1]) : null;
-      tag(x, Grid.fmt(cells) + (last != null ? `  (+${Grid.fmt(last)})` : ''), pts[n - 2], pts[n - 1] - 14 / z, z, { size: 13, anchor: 'bottom' });
-    } else if (pts.length === 2) { x.fillStyle = Theme.brass; x.beginPath(); x.arc(pts[0], pts[1], 5 / z, 0, TAU); x.fill(); }
-  }
+  Ruler.others(x, z);
+  if (ru) { const pts = ru.pts.slice(); if (!ru.done && ru.cur) pts.push(ru.cur.x, ru.cur.y); Ruler.draw(x, z, pts, Theme.brass, Ruler.mode()); }
+  drawWallPreviews(x, z, d);
   if (d) {
     if (d.measure) {
       const m = d.measure, lead = tok(d.lead);
@@ -3598,6 +3656,7 @@ function drawOverlays(x, z, now) {
   if (S.tool === 'fog' && S.mouse && S.sub.fog.endsWith('brush') && !d) {
     x.strokeStyle = 'rgba(255,255,255,.6)'; x.lineWidth = 1.5 / z; x.beginPath(); x.arc(S.mouse.x, S.mouse.y, S.sub.brush * S.scene.grid.size / 2, 0, TAU); x.stroke();
   }
+  TokSize.draw(x, z);
   if (S.tool === 'mist' && S.mouse && !d && S.scene.mist && !S.scene.mist.all) {
     x.save(); x.strokeStyle = S.sub.mist === 'erase' ? 'rgba(255,140,120,.75)' : 'rgba(230,240,255,.75)'; x.lineWidth = 1.5 / z; x.setLineDash([6 / z, 5 / z]);
     x.beginPath(); x.arc(S.mouse.x, S.mouse.y, num(S.sub.mistR, 3) * S.scene.grid.size / 2, 0, TAU); x.stroke(); x.restore();
@@ -3788,6 +3847,7 @@ const Tokens = {
     const sp = this.freeSpot(Grid.snapToken(p.x, p.y, s).x, Grid.snapToken(p.x, p.y, s).y, s);
     if (ch.icon === undefined) ch.icon = Icons.forChar(ch);
     const t = Model.token({ name: pc ? ch.name : this.nextName(ch.name), char: ch.id, link: pc, img: ch.img, icon: ch.icon || null, color: ch.color, fac: pc ? 'pc' : (o.fac || 'hostile'), res: pc ? {} : res, s, x: sp.x, y: sp.y, vis: { on: pc, r: 0 } });
+    if (ch.img && ch.imgSrc) { t.imgSrc = ch.imgSrc; t.crop = ch.crop; if (ch.tokShape) { t.shape = ch.tokShape === 'square' ? 'square' : 'circle'; t.frame = ch.tokShape !== 'free'; } }
     S.scene.tokens.push(t); return t;
   },
   remove(ids) {
@@ -3860,6 +3920,7 @@ const Tools = {
 
 Tools.def('select', {
   down(d) {
+    if (d.btn !== 2) { const rt = TokSize.hit(d.wx, d.wy); if (rt) { TokSize.start(d, rt); return; } }
     const t = Input.hit(d.wx, d.wy);
     if (d.btn === 2) { if (t) { if (!S.sel.has(t.id)) Sel.only(t.id); UI.hud(true); d.mode = 'none'; } else { d.mode = 'pan'; d.cam0 = { ...R.cam }; } return; }
     if (t) {
@@ -3879,6 +3940,7 @@ Tools.def('select', {
     else { d.mode = 'pan'; d.cam0 = { ...R.cam }; d.tapEmpty = true; }
   },
   move(d, w, e) {
+    if (d.mode === 'resize') { TokSize.move(d, w, e); return; }
     if (d.mode === 'tokens') {
       const lead = tok(d.lead), o = d.origins.find(k => k.id === d.lead); if (!lead || !o) return;
       if (!d.dragged) { Hist.push(); d.dragged = true; UI.hud(false); }
@@ -3910,6 +3972,7 @@ Tools.def('select', {
     }
   },
   up(d) {
+    if (d.mode === 'resize') { TokSize.end(d); return; }
     if (d.mode === 'tokens' || d.mode === 'tap') {
       if (d.mode === 'tokens' && d.moved && d.dragged) { Tokens.commitMove(d); if (Net.live) Net.drag(null); }
       if (!d.moved || d.mode === 'tap') UI.hud(true); else UI.hud(S.sel.size > 0);
@@ -3929,6 +3992,7 @@ Tools.def('select', {
     R.req();
   },
   cancel(d) {
+    if (d.mode === 'resize') { const t = tok(d.rt); if (t) { t.s = d.s0; Sprites.drop(t.id); } Hist.u.pop(); Hist.ui(); }
     if (d.mode === 'tokens' && d.origins) { for (const o of d.origins) { const k = tok(o.id); if (k) { k.x = o.x; k.y = o.y; } } if (d.dragged) { Hist.u.pop(); Hist.ui(); } if (Net.live) Net.drag(null); }
     d.measure = null; d.box = null; R.req();
   },
@@ -3936,7 +4000,7 @@ Tools.def('select', {
   hover(w) {
     const t = Input.hit(w.x, w.y), id = t ? t.id : null;
     if (S.hover !== id) { S.hover = id; R.req(); }
-    R.cv.style.cursor = t ? (t.locked ? 'pointer' : 'grab') : Input.hitDoor(w.x, w.y) ? 'pointer' : 'default';
+    R.cv.style.cursor = TokSize.hit(w.x, w.y) ? 'nwse-resize' : t ? (t.locked ? 'pointer' : 'grab') : Input.hitDoor(w.x, w.y) ? 'pointer' : 'default';
   }
 });
 Tools.def('pan', { down(d) { d.mode = 'pan'; d.cam0 = { ...R.cam }; }, hover() { R.cv.style.cursor = 'grab'; } });
@@ -4231,14 +4295,14 @@ const Input = {
     if (S.tool === 'calib' && MapFit.key(e)) return;
     const k = e.key.toLowerCase(), mod = e.ctrlKey || e.metaKey;
     if (e.key === ' ') { this.space = true; R.cv.style.cursor = 'grab'; e.preventDefault(); return; }
-    if (Net.player && ((mod && ['z', 'y', 'd', 'c'].includes(k)) || ['a', 'o', 'l', 'i', 'f', 'w', 'g', 'k', 'b', 'delete', 'backspace'].includes(k))) return;
+    if (Net.player && ((mod && ['z', 'y', 'd', 'c'].includes(k)) || ['a', 'o', 'l', 'i', 'f', 'w', 'g', 'k', 'b', 'c', 'delete', 'backspace'].includes(k))) return;
     if (mod && k === 'z') { e.preventDefault(); e.shiftKey ? Hist.redo() : Hist.undo(); return; }
     if (mod && k === 'y') { e.preventDefault(); Hist.redo(); return; }
     if (mod && k === 'c') { Tokens.copy(); return; }
     if (mod && k === 'd') { e.preventDefault(); Tokens.duplicate([...S.sel]); return; }
     if (mod && k === 'a') { e.preventDefault(); Sel.set(S.scene.tokens.filter(t => !(S.pv && t.hidden)).map(t => t.id)); return; }
     if (mod) return;
-    const tools = { v: 'select', h: 'pan', r: 'ruler', m: 'tpl', d: 'draw', f: 'fog', w: 'walls', p: 'ping', k: 'light', b: 'mist' };
+    const tools = { v: 'select', h: 'pan', r: 'ruler', m: 'tpl', d: 'draw', f: 'fog', w: 'walls', p: 'ping', k: 'light', b: 'mist', c: 'weather' };
     if (tools[k]) { UI.setTool(tools[k]); return; }
     switch (e.key) {
       case 'Escape':
@@ -4800,7 +4864,7 @@ const Sfx = {
    importar/exportar.
    ============================================================ */
 const optHTML = (list, val) => list.map(([v, l]) => `<option value="${esc(v)}"${String(v) === String(val) ? ' selected' : ''}>${esc(l)}</option>`).join('');
-const SIZES = [[0.5, 'Minúsculo (½)'], [1, 'Pequeno/Médio (1)'], [2, 'Grande (2)'], [3, 'Enorme (3)'], [4, 'Imenso (4)']];
+const SIZES = [[0.25, 'Diminuto (¼)'], [0.5, 'Minúsculo (½)'], [1, 'Pequeno/Médio (1)'], [1.5, 'Médio+ (1½)'], [2, 'Grande (2)'], [3, 'Enorme (3)'], [4, 'Imenso (4)'], [5, '5 × 5'], [6, 'Colossal (6)'], [8, 'Titânico (8)'], [10, '10 × 10'], [12, 'Gigante (12)'], [16, '16 × 16'], [20, '20 × 20'], [30, '30 × 30']];
 const FAC_OPTS = Object.entries(FACTIONS).map(([k, v]) => [k, v.label]);
 const DIAG = { equal: 'diagonais iguais', alt: 'diagonais alternadas', euclid: 'distância real', manhattan: 'sem diagonal' };
 const slug = s => String(s || 'campanha').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').toLowerCase() || 'campanha';
@@ -4822,6 +4886,7 @@ const UI = {
   /** Só o necessário para a ficha avulsa (sem mapa). */
   initLite() {
     $('#file').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f && this._fileCb) { const cb = this._fileCb; this._fileCb = null; cb(f); } });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#dlg2').hidden && TokArt._close) { e.stopImmediatePropagation(); e.stopPropagation(); TokArt._close(); } }, true);
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#dlg').hidden && this._dlgDone) this._dlgDone(); });
   },
   init() {
@@ -4837,6 +4902,7 @@ const UI = {
     $('#bUndo').onclick = () => Hist.undo();
     $('#bRedo').onclick = () => Hist.redo();
     $('#bPV').onclick = () => this.setPV(!S.pv);
+    $('#bLook').onclick = () => Look.open();
     $('#bNet').onclick = () => { this.tab('scene'); this.openDock(); };
     $('#bAmb').onclick = () => Amb.toggleMute();
     Amb.init(); Bus.on('amb', () => { this.top(); Panes.later('scene'); });
@@ -4873,7 +4939,7 @@ const UI = {
     $('#sysBadge').title = 'Sistema: ' + S.sys.name;
     const pl = Net.player;
     ['#bAdd', '#bUndo', '#bRedo', '#bPV'].forEach(s => { const el = $(s); if (el) el.hidden = pl; });
-    $$('#rail [data-tool="fog"], #rail [data-tool="walls"], #rail [data-tool="mist"], #rAdd').forEach(el => { el.hidden = pl; });
+    $$('#rail [data-tool="fog"], #rail [data-tool="walls"], #rail [data-tool="mist"], #rail [data-tool="weather"], #rAdd').forEach(el => { el.hidden = pl; });
     $$('#rail [data-tool="light"]').forEach(el => { el.hidden = pl && !(S.camp && S.camp.settings.plLight); });
     if (pl && S.tool === 'light' && !S.camp.settings.plLight) this.setTool('select');
     const nb = $('#bNet');
@@ -4964,6 +5030,7 @@ const UI = {
     });
   },
   closeTop() {
+    if (!$('#dlg2').hidden && TokArt._close) return TokArt._close();
     if (!$('#dlg').hidden && this._dlgDone) return this._dlgDone();
     if (!$('#modal').hidden) return Sheet.close();
   },
@@ -4972,7 +5039,7 @@ const UI = {
 
   /* ---------- ferramentas ---------- */
   setTool(id) {
-    if (Net.player && (id === 'fog' || id === 'walls' || id === 'mist' || (id === 'light' && !S.camp.settings.plLight))) return;
+    if (Net.player && (id === 'fog' || id === 'walls' || id === 'mist' || id === 'weather' || (id === 'light' && !S.camp.settings.plLight))) return;
     if (S.tool === 'calib' && id !== 'calib' && MapFit.C) MapFit.finish(true, false);
     if (S.tool !== id) { if (S.tool === 'walls') S.wallChain = null; if (S.tool === 'light') S.selLight = null; if (S.tool === 'ruler') S.ruler = null; if (S.selTpl) { S.selTpl = null; this.tplPop(null); } }
     S.tool = id;
@@ -4988,7 +5055,7 @@ const UI = {
     const f = S.scene.fog, g = S.scene.grid;
     let h = '';
     switch (S.tool) {
-      case 'ruler': h = `<span class="lbl">Régua</span><span class="pill">${esc(DIAG[g.diag] || '')} · ${esc(U.fmt(g.step))} por célula</span><span class="hint hide-m">arraste, ou clique ponto a ponto; clique duplo termina</span><button class="btn sm ghost" data-o="rclear">Limpar</button>`; break;
+      case 'ruler': h = `${sb('ruler', 'grid', 'grid', 'No grid (centro das células)')}${sb('ruler', 'vertex', 'hex', 'Nos cantos das células')}${sb('ruler', 'free', 'line', 'Livre, distância real')}${sb('ruler', 'radius', 'circle', 'Raio (círculo)')}<span class="sep"></span><span class="pill">${esc(DIAG[g.diag] || '')} · ${esc(U.fmt(g.step))} por célula</span><span class="hint hide-m">arraste, ou clique ponto a ponto (cada trecho mostra a distância); clique duplo termina; Ctrl solta do grid</span>${Net.live ? `<button class="btn sm ${Ruler.share() ? '' : 'ghost'}" aria-pressed="${Ruler.share()}" data-o="rshare" title="Os outros veem a sua régua">Mostrar à mesa</button>` : ''}<button class="btn sm ghost" data-o="rclear">Limpar</button>`; break;
       case 'tpl': h = `${sb('tpl', 'circle', 'circle', 'Círculo / esfera')}${sb('tpl', 'cone', 'cone', 'Cone')}${sb('tpl', 'line', 'ray', 'Linha')}${sb('tpl', 'square', 'square', 'Quadrado / cubo')}<span class="sep"></span>
         <label class="row nowrap" title="Tamanho ao tocar sem arrastar"><input type="number" data-oi="tplSize" value="${U.toP(sub.tplSize)}" min="0.5" step="${U.stepP()}" style="width:66px;height:30px"><span class="lbl">${esc(U.primary())}</span></label><span class="sep"></span>${sw('tplColor', ['#e8954a', '#e3655d', '#5d8fe6', '#58b780', '#9a72e0'])}<span class="sep"></span><button class="btn sm ghost" data-o="tclear">Limpar áreas</button>`; break;
       case 'draw': h = `${sb('draw', 'pen', 'pen', 'Lápis')}${sb('draw', 'line', 'line', 'Linha')}${sb('draw', 'rect', 'rect', 'Retângulo')}${sb('draw', 'ell', 'ellipse', 'Elipse')}${sb('draw', 'text', 'text', 'Texto')}${sb('draw', 'erase', 'eraser', 'Borracha')}<span class="sep"></span>${sw('color', PALETTE.slice(0, 8))}<span class="sep"></span>
@@ -4998,10 +5065,12 @@ const UI = {
         <input type="range" min="0.5" max="8" step="0.5" value="${esc(sub.brush)}" data-oi="brush" style="width:80px" aria-label="Tamanho do pincel" title="Tamanho do pincel (células)"><span class="sep"></span>
         <button class="btn sm ghost" data-o="fogall">Revelar tudo</button><button class="btn sm ghost" data-o="fognone">Cobrir tudo</button><span class="sep"></span>
         <button class="btn sm" aria-pressed="${f.vision}" data-o="vision">${icon('eye', 'sm')} Visão dinâmica</button>`; break;
-      case 'walls': h = `${sb('wall', 'wall', 'wall', 'Parede')}${sb('wall', 'door', 'door', 'Porta')}${sb('wall', 'rect', 'rect', 'Sala (retângulo de paredes)')}${sb('wall', 'toggle', 'unlock', 'Abrir/fechar porta')}${sb('wall', 'erase', 'eraser', 'Apagar parede')}<span class="sep"></span>
-        <button class="btn sm" aria-pressed="${f.vision}" data-o="vision">${icon('eye', 'sm')} Visão dinâmica</button><span class="hint hide-m">toque ponto a ponto; toque duplo ou Esc termina</span><button class="btn sm ghost" data-o="wclear">Limpar</button>`; break;
+      case 'walls': { const ws = sub.wsnap || 'grid'; h = `${sb('wall', 'wall', 'wall', 'Parede ponto a ponto (Shift trava o ângulo)')}${sb('wall', 'pen', 'pen', 'Parede à mão livre')}${sb('wall', 'door', 'door', 'Porta')}${sb('wall', 'rect', 'rect', 'Sala retangular')}${sb('wall', 'circ', 'circle', 'Sala redonda')}${sb('wall', 'edit', 'select', 'Ajustar: arraste pontas e paredes')}${sb('wall', 'toggle', 'unlock', 'Abrir/fechar porta')}${sb('wall', 'erase', 'eraser', 'Apagar parede')}<span class="sep"></span>
+        <div class="seg" role="group" aria-label="Encaixe das paredes"><button data-o="wsnap" data-v="grid" aria-pressed="${ws === 'grid'}" title="As pontas encaixam nos cantos do grid">Grade</button><button data-o="wsnap" data-v="free" aria-pressed="${ws === 'free'}" title="As pontas ficam onde você soltar">Livre</button></div><span class="sep"></span>
+        <button class="btn sm" aria-pressed="${f.vision}" data-o="vision">${icon('eye', 'sm')} Visão dinâmica</button><span class="hint hide-m">${(sub.wall || 'wall') === 'pen' ? 'arraste para desenhar; feche no começo para uma sala' : (sub.wall || 'wall') === 'edit' ? 'arraste uma ponta ou uma parede' : 'toque ponto a ponto; toque duplo ou Esc termina; Ctrl inverte o encaixe'}</span><button class="btn sm ghost" data-o="wclear">Limpar</button>`; break; }
       case 'light': h = LightUI.opts(); break;
       case 'mist': h = Mist.opts(); break;
+      case 'weather': h = Weather.opts(); break;
       case 'calib': h = MapFit.opts(); break;
       case 'ping': h = `<span class="lbl">Ping</span><span class="hint">toque no mapa para chamar atenção (Alt+clique funciona em qualquer ferramenta)</span>`; break;
     }
@@ -5014,9 +5083,11 @@ const UI = {
     if (v !== undefined) { S.sub[k] = v; this.opts(); R.req(); return; }
     if (LightUI.click(k)) { this.opts(); R.req(); return; }
     if (Mist.click(k, b)) { this.opts(); R.req(); return; }
+    if (Weather.click(k, b)) { this.opts(); R.req(); return; }
     switch (k) {
       case 'fill': S.sub.fill = !S.sub.fill; break;
-      case 'rclear': S.ruler = null; break;
+      case 'rclear': S.ruler = null; Ruler.send(); break;
+      case 'rshare': Prefs.set('rulerShare', !Ruler.share()); if (!Ruler.share() && Net.room) Net.room.presence({ ru: null }).catch(() => {}); else Ruler.send(); break;
       case 'tclear': if (S.scene.tpls.length) { Hist.push(); S.scene.tpls = []; S.selTpl = null; this.tplPop(null); Store.mark(); } break;
       case 'dclear': this.confirm('Apagar todos os desenhos desta cena?', 'Apagar').then(ok => ok && Draws.clear()); break;
       case 'wclear': this.confirm('Remover todas as paredes e portas desta cena?', 'Remover').then(ok => ok && Walls.clear()); break;
@@ -5027,7 +5098,7 @@ const UI = {
     }
     this.opts(); R.req();
   },
-  optsInput(e) { if (e.target.dataset && e.target.dataset.mist && Mist.input(e.target)) return; const i = e.target.closest('[data-oi]'); if (!i) return; const k = i.dataset.oi; S.sub[k] = k === 'tplSize' ? U.fromP(num(i.value, U.toP(S.sub[k]))) : num(i.value, S.sub[k]); R.req(); },
+  optsInput(e) { if (e.target.dataset && e.target.dataset.mist && Mist.input(e.target)) return; if (e.target.dataset && e.target.dataset.wx && Weather.input(e.target)) return; const i = e.target.closest('[data-oi]'); if (!i) return; const k = i.dataset.oi; S.sub[k] = k === 'tplSize' ? U.fromP(num(i.value, U.toP(S.sub[k]))) : num(i.value, S.sub[k]); R.req(); },
 
   /* ---------- painel do token ---------- */
   hud(show) { this.hudOpen = !!show && S.sel.size > 0 && S.tool === 'select'; if (!show) { this.hudRolls = false; this.hudMore = false; } this.hudRender(); },
@@ -5085,20 +5156,17 @@ const UI = {
     } else if (this.hudMore) {
       h += `<div class="th-more"><div class="grid2">
         <label class="fld">Lado<select data-tf="fac">${optHTML(FAC_OPTS, tk.fac)}</select></label>
-        <label class="fld">Tamanho<select data-tf="s">${optHTML(SIZES, tk.s)}</select></label>
         ${!ch && sys.defense ? `<label class="fld">${esc(sys.defenseLabel)}<input type="number" data-tf="def" value="${num(tk.def, 10)}"></label>` : ''}
         ${!ch || !tk.link ? `<label class="fld">PV máximos<input type="number" data-tf="hpmax" value="${hp.max}" min="0"></label>` : ''}
         ${!ch ? `<label class="fld">Bônus de iniciativa<input type="number" data-tf="initb" value="${num(tk.initb)}"></label><label class="fld">Deslocamento (${esc(U.primary())})<input type="number" data-tf="spd" value="${U.toP(num(tk.spd))}" min="0" step="${U.stepP()}"></label>` : ''}
         <label class="fld">Aura (${esc(U.primary())})<input type="number" data-tf="aura" value="${U.toP(tk.aura ? num(tk.aura.r) : 0)}" min="0" step="${U.stepP()}"></label>
         <label class="fld">Elevação (${esc(U.primary())})<input type="number" data-tf="elev" value="${U.toP(num(tk.elev))}" step="${U.stepP()}"></label>
         <label class="fld">Alcance da visão (${esc(U.primary())}, 0 = sem limite)<input type="number" data-tf="visr" value="${U.toP(num(tk.vis?.r))}" min="0" step="${U.stepP()}"></label>
-        ${this.lightSel(tk)}<label class="fld">Visão no escuro (${esc(U.primary())})<input type="number" data-tf="dv" value="${U.toP(num(tk.vis?.dv))}" min="0" step="${U.stepP()}"></label>
-        <label class="fld">Cor<input type="color" data-tf="color" value="${esc(tk.color || '#5d8fe6')}"></label></div>
+        ${this.lightSel(tk)}<label class="fld">Visão no escuro (${esc(U.primary())})<input type="number" data-tf="dv" value="${U.toP(num(tk.vis?.dv))}" min="0" step="${U.stepP()}"></label></div>
+        ${TokArt.hudHTML(tk)}
         ${Discover.hudHTML(tk)}
-        <div class="row"><label class="chk"><input type="checkbox" data-tf="vis" ${tk.vis?.on ? 'checked' : ''}> Enxerga (visão dinâmica)</label><label class="chk"><input type="checkbox" data-tf="frame" ${tk.frame !== false ? 'checked' : ''}> Moldura redonda</label></div>
+        <div class="row"><label class="chk"><input type="checkbox" data-tf="vis" ${tk.vis?.on ? 'checked' : ''}> Enxerga (visão dinâmica)</label></div>
         <div class="row">
-          <button class="btn sm" data-th="icon">${Icons.has(tk.icon) ? Icons.svg(tk.icon, 'tic sm') : icon('smile', 'sm')} Ícone</button>
-          <button class="btn sm" data-th="img">${icon('image', 'sm')} Imagem</button>
           <button class="btn sm" data-th="hide">${icon(tk.hidden ? 'eye' : 'eye-off', 'sm')} ${tk.hidden ? 'Revelar' : 'Ocultar'}</button>
           <button class="btn sm" data-th="lock">${icon(tk.locked ? 'unlock' : 'lock', 'sm')} ${tk.locked ? 'Destravar' : 'Travar'}</button>
           <button class="btn sm" data-th="dead">${icon('skull', 'sm')} ${tk.dead ? 'Reviver' : 'Derrotado'}</button>
@@ -5157,7 +5225,9 @@ const UI = {
       case 'front': Tokens.front(ids); break;
       case 'link': Tokens.patch(ids, t => { if (!t.char) return; if (t.link) { t.res = deep(Actor.ch(t).res || {}); t.link = false; } else t.link = true; }); break;
       case 'mksheet': Sheet.createFor(tk); break;
-      case 'img': this.pickFile('image/*', async f => { const im = await Img.fromFile(f, 512); Tokens.patch(ids, t => { t.img = im.id; }); }); break;
+      case 'img': TokArt.pick({ fac: tk.fac, shape: TokArt.shape(tk), ring: tk.ring || '', ringc: tk.ringc, title: `Imagem de ${tk.name}` }, r => { TokArt.apply(ids, r); setTimeout(() => this.hudRender(), 0); }); break;
+      case 'crop': TokArt.recrop(tk).then(() => this.hudRender()); break;
+      case 'noimg': Tokens.patch(ids, t => { t.img = null; delete t.imgSrc; delete t.crop; t.frame = true; Sprites.drop(t.id); }); setTimeout(() => this.hudRender(), 0); break;
       case 'icon': Icons.picker(tk.icon, `Ícone de ${tk.name}`).then(v => { if (v === null) return; Icons.apply(ids, v); this.hudRender(); }); break;
       case 'del': this.confirm(`Excluir ${ids.length === 1 ? tk.name : ids.length + ' tokens'}?`, 'Excluir').then(ok => { if (ok) { Tokens.remove(ids); this.hud(false); } }); break;
       default: if (b.dataset.th === 'qr') Sheet.quickClick(b, tk);
@@ -5169,9 +5239,14 @@ const UI = {
     if (el.id === 'thName') { const v = el.value.trim() || tk.name; if (v !== tk.name) { Tokens.patch([tk.id], t => { t.name = v; }); } return; }
     const f = el.dataset.tf; if (!f) return;
     const val = el.type === 'checkbox' ? el.checked : el.value;
+    if (['spre', 's', 'shape', 'isc', 'ring', 'ringc', 'rot'].includes(f)) {
+      Tokens.patch([tk.id], t => TokArt.hudField(t, f, val));
+      if (f !== 'isc' && f !== 'rot' && f !== 'ringc' && f !== 's') { const ae = document.activeElement; if (ae && $('#thud').contains(ae)) ae.blur(); setTimeout(() => this.hudRender(), 0); }
+      return;
+    }
     if (['layer', 'disc', 'discr', 'disccd', 'note'].includes(f)) {
       Tokens.patch([tk.id], t => Discover.hudField(t, f, val));
-      if (f !== 'note') setTimeout(() => this.hudRender(), 0);
+      if (f !== 'note') { const ae = document.activeElement; if (ae && $('#thud').contains(ae) && ae.tagName === 'SELECT') ae.blur(); setTimeout(() => this.hudRender(), 0); }
       return;
     }
     Tokens.patch([tk.id], t => {
@@ -5269,22 +5344,22 @@ const UI = {
   addToken(at) {
     if (Net.player) { this.toast('Quem adiciona tokens é o mestre.'); return; }
     const sys = S.sys, chars = S.camp.chars;
-    let imgId = null;
+    let imgId = null, art = null;
     this.dialog({
       title: 'Adicionar token', cls: 'mid',
       body: `<div class="stack">
         <label class="fld">Usar uma ficha<select id="atChar"><option value="">Token rápido, sem ficha</option>${chars.map(c => `<option value="${c.id}">${esc(c.name)} (${c.kind === 'pc' ? 'personagem' : 'criatura'})</option>`).join('')}</select></label>
         <label class="fld">Nome<input type="text" id="atName" value="Criatura" maxlength="60"></label>
         <div class="grid3"><label class="fld">Quantidade<input type="number" id="atN" value="1" min="1" max="40"></label><label class="fld">PV<input type="number" id="atHP" value="10" min="0"></label>${sys.defense ? `<label class="fld">${esc(sys.defenseLabel)}<input type="number" id="atDef" value="12"></label>` : '<span></span>'}</div>
-        <div class="grid3"><label class="fld">Lado<select id="atFac">${optHTML(FAC_OPTS, 'hostile')}</select></label><label class="fld">Tamanho<select id="atS">${optHTML(SIZES, 1)}</select></label><label class="fld">Cor<input type="color" id="atColor" value="#d9534f"></label></div>
+        <div class="grid3"><label class="fld">Lado<select id="atFac">${optHTML(FAC_OPTS, 'hostile')}</select></label><label class="fld">Tamanho (quadrados)<div class="row nowrap"><select id="atS" style="flex:1;min-width:0">${optHTML(SIZES, 1)}</select><input type="number" id="atSn" min="0.25" max="60" step="0.25" placeholder="outro" aria-label="Outro tamanho em quadrados" style="width:66px"></div></label><label class="fld">Cor<input type="color" id="atColor" value="#d9534f"></label></div>
         <div class="row nowrap"><span class="icprev" id="atIcPrev"></span><label class="fld" style="flex:1">Ícone<select id="atIcon"><option value="auto">Automático (pelo nome)</option><option value="">Sem ícone (iniciais)</option>${ICON_CATS.map(([k, l]) => `<optgroup label="${esc(l)}">${TOKEN_ICONS.filter(m => m[2] === k).map(m => `<option value="${m[0]}">${esc(m[1])}</option>`).join('')}</optgroup>`).join('')}</select></label></div>
         <div class="row"><button class="btn sm" id="atImg">${icon('image', 'sm')} Imagem</button><span class="hint" id="atImgName">Com imagem, ela aparece no lugar do ícone.</span></div>
         <div class="grid2"><label class="fld">Camada<select id="atLayer">${optHTML(LAYERS, '')}</select></label><label class="fld">Para os jogadores<select id="atVis">${optHTML([['', 'Visível'], ['hide', 'Oculto até eu revelar'], ['near', 'Aparece quando alguém chegar perto'], ['perc', 'Perto + Percepção passiva ≥ CD 13']], '')}</select></label></div>
         <div class="row"><button class="btn sm" id="atItem">${Icons.has('chest') ? Icons.svg('chest', 'tic sm') : icon('plus', 'sm')} Item escondido</button><button class="btn sm" id="atAmbush">${icon('eye-off', 'sm')} Tocaia</button><span class="hint">atalhos: baú que aparece de perto, ou inimigo oculto que surge com Percepção.</span></div>
         <p class="hint" style="margin:0">Dica: arraste uma ficha da aba Fichas direto para o mapa, ou solte uma imagem no mapa.</p></div>`,
-      buttons: [{ label: 'Cancelar', value: null }, { label: 'Adicionar', primary: true, value: d => ({ ic: $('#atIcon', d).value, cid: $('#atChar', d).value, name: $('#atName', d).value.trim() || 'Token', n: clamp(Math.floor(num($('#atN', d).value, 1)), 1, 40), hp: Math.max(0, num($('#atHP', d).value, 10)), def: num($('#atDef', d)?.value, 10), fac: $('#atFac', d).value, s: num($('#atS', d).value, 1), color: $('#atColor', d).value, layer: $('#atLayer', d).value, vis: $('#atVis', d).value }) }],
+      buttons: [{ label: 'Cancelar', value: null }, { label: 'Adicionar', primary: true, value: d => ({ ic: $('#atIcon', d).value, cid: $('#atChar', d).value, name: $('#atName', d).value.trim() || 'Token', n: clamp(Math.floor(num($('#atN', d).value, 1)), 1, 40), hp: Math.max(0, num($('#atHP', d).value, 10)), def: num($('#atDef', d)?.value, 10), fac: $('#atFac', d).value, s: num($('#atSn', d).value, 0) > 0 ? clamp(num($('#atSn', d).value, 1), 0.25, 60) : num($('#atS', d).value, 1), color: $('#atColor', d).value, layer: $('#atLayer', d).value, vis: $('#atVis', d).value }) }],
       onOpen: d => {
-        $('#atImg', d).onclick = () => this.pickFile('image/*', async f => { const im = await Img.fromFile(f, 512); imgId = im.id; $('#atImgName', d).textContent = f.name; });
+        $('#atImg', d).onclick = () => TokArt.pick({ fac: $('#atFac', d).value, title: 'Imagem do token' }, r => { art = r; imgId = r.img; $('#atImgName', d).textContent = 'Imagem recortada ✓'; });
         const prev = () => { const v = $('#atIcon', d).value, id = v === 'auto' ? Icons.auto($('#atName', d).value) : v; $('#atIcPrev', d).innerHTML = Icons.has(id) ? Icons.svg(id) : `<b>${esc(initials($('#atName', d).value || 'T'))}</b>`; };
         $('#atIcon', d).onchange = prev; $('#atName', d).addEventListener('input', prev); prev();
         $('#atItem', d).onclick = () => { $('#atName', d).value = 'Baú'; $('#atIcon', d).value = 'chest'; $('#atFac', d).value = 'neutral'; $('#atLayer', d).value = 'obj'; $('#atVis', d).value = 'near'; $('#atHP', d).value = 0; $('#atColor', d).value = '#b8893c'; prev(); };
@@ -5304,6 +5379,7 @@ const UI = {
           t = Model.token({ name: o.n > 1 ? Tokens.nextName(`${o.name} ${i + 1}`) : Tokens.nextName(name), icon: o.ic === 'auto' ? Icons.auto(o.name) : icn, x: p.x, y: p.y, s: o.s, fac: o.fac, color: o.color, img: imgId, def: o.def, res: { [sys.hp.res]: { v: o.hp, max: o.hp, t: 0 } }, vis: { on: o.fac === 'pc', r: 0 } });
           S.scene.tokens.push(t);
         }
+        if (art) { t.img = art.img; t.imgSrc = art.src; t.crop = art.crop; t.shape = art.shape === 'square' ? 'square' : 'circle'; t.frame = art.shape !== 'free'; if (art.ring) { t.ring = art.ring; t.ringc = art.ringc; } }
         if (o.layer) t.layer = o.layer;
         if (o.layer === 'gm' || o.vis) t.hidden = true;
         if ((o.vis === 'near' || o.vis === 'perc') && o.layer !== 'gm') t.disc = { m: o.vis, r: S.scene.grid.step * 2, cd: 13 };
@@ -5321,11 +5397,12 @@ const UI = {
     }).then(async v => {
       if (!v) return;
       if (v === 'map') return this.setMap(file);
-      const im = await Img.fromFile(file, 512);
-      if (v === 'tok') { Tokens.patch([one.id], t => { t.img = im.id; }); return; }
+      const r = await TokArt.edit({ src: file, fac: v === 'tok' ? one.fac : 'hostile', shape: v === 'tok' ? TokArt.shape(one) : 'circle', title: v === 'tok' ? `Imagem de ${one.name}` : 'Imagem do novo token' });
+      if (!r) return;
+      if (v === 'tok') { TokArt.apply([one.id], r); return; }
       Hist.push(); const name = (file.name || 'Token').replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').slice(0, 40);
-      const p = Grid.snapToken(at.x, at.y, 1); const t = Model.token({ name: Tokens.nextName(name || 'Token'), x: p.x, y: p.y, img: im.id, fac: 'hostile', res: { [S.sys.hp.res]: { v: 10, max: 10, t: 0 } } });
-      S.scene.tokens.push(t); Sel.only(t.id); this.hud(true); Store.mark(); Bus.emit('tokens');
+      const p = Grid.snapToken(at.x, at.y, 1); const t = Model.token({ name: Tokens.nextName(name || 'Token'), x: p.x, y: p.y, fac: 'hostile', res: { [S.sys.hp.res]: { v: 10, max: 10, t: 0 } } });
+      S.scene.tokens.push(t); TokArt.apply([t.id], r); Sel.only(t.id); this.hud(true); Store.mark(); Bus.emit('tokens');
     });
   },
   async setMap(file) {
@@ -5354,7 +5431,7 @@ const UI = {
   },
   async exportCampaign() {
     const c = deep(S.camp), ids = new Set();
-    for (const sc of c.scenes) { if (sc.map && sc.map.img) ids.add(sc.map.img); for (const t of sc.tokens) if (t.img) ids.add(t.img); }
+    for (const sc of c.scenes) { if (sc.map && sc.map.img) ids.add(sc.map.img); for (const t of sc.tokens) { if (t.img) ids.add(t.img); if (t.imgSrc) ids.add(t.imgSrc); } }
     for (const ch of c.chars) if (ch.img) ids.add(ch.img);
     const images = {}; for (const id of ids) { const d = await Img.toDataURL(id); if (d) images[id] = d; }
     const sys = Systems.get(c.system);
@@ -5397,7 +5474,7 @@ const UI = {
     if (file) go(file); else this.pickFile('.json,application/json', go);
   },
   shortcuts() {
-    const K = [['V', 'Selecionar e mover'], ['H / Espaço', 'Arrastar o mapa'], ['R', 'Régua'], ['M', 'Áreas de efeito'], ['D', 'Desenhar'], ['F', 'Névoa de guerra'], ['B', 'Neblina'], ['W', 'Paredes'], ['K', 'Luzes e escuridão'], ['P / Alt+clique', 'Ping'], ['A', 'Adicionar token'], ['T', 'Marcar alvo (token sob o cursor)'], ['I', 'Selecionados entram no combate'], ['N / Shift+N', 'Próximo / turno anterior'], ['Setas', 'Mover token uma célula'], ['Q / E', 'Girar token'], ['O', 'Ocultar / revelar'], ['L', 'Travar / destravar'], ['Ctrl+C / Ctrl+V', 'Copiar / colar tokens'], ['Ctrl+D', 'Duplicar'], ['Del', 'Excluir seleção'], ['Ctrl+Z / Ctrl+Shift+Z', 'Desfazer / refazer'], ['G', 'Mostrar / ocultar grid'], ['+ / − / 0', 'Zoom e enquadrar'], ['/', 'Abrir o chat'], ['Alinhar grid: setas', 'Mover o mapa (Shift: 10×)'], ['Alinhar grid: [ / ]', 'Diminuir / aumentar o mapa'], ['Alinhar grid: Enter / Esc', 'Concluir / cancelar'], ['Ctrl (arrastando)', 'Mover sem encaixar no grid'], ['Shift (clique)', 'Somar à seleção']];
+    const K = [['V', 'Selecionar e mover'], ['H / Espaço', 'Arrastar o mapa'], ['R', 'Régua'], ['M', 'Áreas de efeito'], ['D', 'Desenhar'], ['F', 'Névoa de guerra'], ['B', 'Neblina'], ['C', 'Clima'], ['W', 'Paredes'], ['K', 'Luzes e escuridão'], ['P / Alt+clique', 'Ping'], ['A', 'Adicionar token'], ['T', 'Marcar alvo (token sob o cursor)'], ['I', 'Selecionados entram no combate'], ['N / Shift+N', 'Próximo / turno anterior'], ['Setas', 'Mover token uma célula'], ['Q / E', 'Girar token'], ['O', 'Ocultar / revelar'], ['L', 'Travar / destravar'], ['Ctrl+C / Ctrl+V', 'Copiar / colar tokens'], ['Ctrl+D', 'Duplicar'], ['Del', 'Excluir seleção'], ['Ctrl+Z / Ctrl+Shift+Z', 'Desfazer / refazer'], ['G', 'Mostrar / ocultar grid'], ['+ / − / 0', 'Zoom e enquadrar'], ['/', 'Abrir o chat'], ['Alinhar grid: setas', 'Mover o mapa (Shift: 10×)'], ['Alinhar grid: [ / ]', 'Diminuir / aumentar o mapa'], ['Alinhar grid: Enter / Esc', 'Concluir / cancelar'], ['Ctrl (arrastando)', 'Mover sem encaixar no grid'], ['Shift (clique)', 'Somar à seleção']];
     this.dialog({ title: 'Atalhos', cls: 'mid', body: `<div class="keys">${K.map(([k, d]) => `<span class="kbd">${esc(k)}</span><span>${esc(d)}</span>`).join('')}</div><p class="hint" style="margin:0">No celular: um dedo arrasta o mapa ou o token, dois dedos dão zoom, toque longo abre o painel do token (ou faz ping no vazio) e toque duplo abre a ficha.</p>` });
   }
 };
@@ -5866,7 +5943,8 @@ const Panes = {
         <div class="row"><button class="btn sm" data-sc="new">${icon('plus', 'sm')} Nova cena</button><button class="btn sm" data-sc="gen">${icon('wand', 'sm')} Gerar mapa</button></div></div>
       <h3 class="sec">Esta cena</h3>
       <div class="grid2"><label class="fld">Nome<input type="text" data-scf="name" value="${esc(sc.name)}" maxlength="60"></label><label class="fld">Cor de fundo<input type="color" data-scf="bg" value="${esc(sc.bg)}"></label>
-        <label class="fld">Colunas<input type="number" data-scf="cols" value="${sc.cols}" min="1" max="400"></label><label class="fld">Linhas<input type="number" data-scf="rows" value="${sc.rows}" min="1" max="400"></label></div>
+        <label class="fld">Colunas<input type="number" data-scf="cols" value="${sc.cols}" min="1" max="1000"></label><label class="fld">Linhas<input type="number" data-scf="rows" value="${sc.rows}" min="1" max="1000"></label></div>
+      <div class="fld"><span>Aumentar a cena (o que já está nela fica no lugar)</span><div class="row growrow"><input type="number" id="growN" value="5" min="1" max="500" aria-label="Quantas células" style="width:64px"><span class="hint">células</span><button class="btn xs" data-sc="grow" data-side="l">← Esquerda</button><button class="btn xs" data-sc="grow" data-side="r">Direita →</button><button class="btn xs" data-sc="grow" data-side="t">↑ Cima</button><button class="btn xs" data-sc="grow" data-side="b">↓ Baixo</button></div></div>
       <h3 class="sec">Grid</h3>
       <div class="grid2"><label class="fld">Formato${sel('type', GRID_TYPES)}</label>
         <label class="fld" title="A unidade é a das fichas deste sistema. Para ver em metros ou pés, use Medidas, em Preferências da campanha.">Cada célula vale<div class="row nowrap"><input type="number" data-g="step" value="${g.step}" min="0.1" step="0.5" style="flex:1;min-width:0"><input type="text" data-g="unit" value="${esc(g.unit)}" maxlength="8" style="width:58px" aria-label="Unidade"></div></label>
@@ -5874,14 +5952,14 @@ const Panes = {
         <label class="fld">Linhas${sel('style', GRID_STYLES)}</label>
         <label class="fld">Espessura${sel('lw', [[1, 'Fina'], [2, 'Média'], [3, 'Grossa']])}</label>
         <label class="fld">Cor e opacidade<div class="row nowrap"><input type="color" data-g="color" value="${esc(g.color)}" style="width:44px;flex:none" aria-label="Cor das linhas"><input type="range" data-g="alpha" min="0" max="1" step="0.05" value="${g.alpha}" style="flex:1;min-width:0" aria-label="Opacidade das linhas"></div></label></div>
-      <div class="row"><label class="chk"><input type="checkbox" data-g="show" ${g.show !== false ? 'checked' : ''}> Mostrar linhas</label><label class="chk"><input type="checkbox" data-g="snap" ${g.snap ? 'checked' : ''}> Encaixar no grid</label>${g.type === 'square' ? `<label class="chk" title="Uma linha mais forte a cada 5 células, para contar distâncias"><input type="checkbox" data-g="major" ${g.major ? 'checked' : ''}> Destacar a cada 5</label>` : ''}</div>
+      <div class="row"><label class="chk"><input type="checkbox" data-g="show" ${g.show !== false ? 'checked' : ''}> Mostrar linhas (G)</label><label class="chk" title="As linhas passam da cena e cobrem a mesa toda, até onde der para ver"><input type="checkbox" data-g="inf" ${g.inf ? 'checked' : ''}> Linhas na mesa toda</label><label class="chk"><input type="checkbox" data-g="snap" ${g.snap ? 'checked' : ''}> Encaixar no grid</label>${g.type === 'square' ? `<label class="chk" title="Uma linha mais forte a cada 5 células, para contar distâncias"><input type="checkbox" data-g="major" ${g.major ? 'checked' : ''}> Destacar a cada 5</label>` : ''}</div>
       <h3 class="sec">Mapa</h3>
       ${m ? (() => {
         const [sx, sy] = MapFit.spacing(g.type, g.size), wc = m.w / sx, hc = m.h / sy;
         return `<div class="card stack"><div class="row"><b>${sc.cols} × ${sc.rows} células</b><span class="pill">${m.painted ? 'grid desenhado no mapa' : 'mapa sem grid'}</span></div>
           <div class="hint" style="margin:0">A imagem cobre ${esc(fmtNum(wc, 1))} × ${esc(fmtNum(hc, 1))} células, ou ${esc(U.fmt(wc * g.step, { single: true }))} × ${esc(U.fmt(hc * g.step, { single: true }))}.</div>
           <div class="row"><button class="btn sm ${m.painted ? 'primary' : ''}" data-sc="calib">${icon('grid', 'sm')} Alinhar grid no mapa</button><button class="btn sm ${m.painted ? '' : 'primary'}" data-sc="mapcfg">${icon('ruler2', 'sm')} Escala e proporção</button></div></div>
-        <div class="grid2"><label class="fld">Células na largura<input type="number" data-map="cells" value="${n2(wc)}" min="1" max="400" step="0.05"></label><label class="fld">Opacidade<input type="range" data-map="alpha" min="0.1" max="1" step="0.05" value="${m.alpha ?? 1}"></label></div>`;
+        <div class="grid2"><label class="fld">Células na largura<input type="number" data-map="cells" value="${n2(wc)}" min="1" max="1000" step="0.05"></label><label class="fld">Opacidade<input type="range" data-map="alpha" min="0.1" max="1" step="0.05" value="${m.alpha ?? 1}"></label></div>`;
       })() : '<p class="hint" style="margin:0">Sem imagem, a cena usa a cor de fundo. Envie um mapa (ou arraste e cole a imagem no tabuleiro): o Tabuleiro procura o grid desenhado e, se não houver, ajuda a escolher a escala.</p>'}
       <div class="row"><button class="btn sm" data-sc="map">${icon('image', 'sm')} ${m ? 'Trocar imagem' : 'Enviar imagem do mapa'}</button>${m ? `<button class="btn sm ghost" data-sc="mapcover" title="Colunas e linhas da cena passam a cobrir a imagem inteira">Cena do tamanho do mapa</button><button class="btn sm ghost danger" data-sc="maprm">Remover</button>` : ''}</div>
       <details class="adv" ${this.advOpen ? 'open' : ''}><summary data-sc="adv">Ajuste fino em números</summary>
@@ -5901,6 +5979,8 @@ const Panes = {
       <div class="row"><button class="btn sm" data-sc="lighttool">${icon('bulb', 'sm')} Colocar luzes</button>${f.explore ? `<button class="btn sm ghost" data-sc="forget">Esquecer exploração</button>` : ''}</div>
       <p class="hint" style="margin:0">De noite ou no breu, cada personagem só enxerga onde há luz ou até onde vai a visão no escuro dele. Tochas e fogueiras ficam na ferramenta Luz (K); tokens carregam luz pelo painel do token, em Mais.</p>
       ${Amb.html()}
+      <h3 class="sec">Aparência</h3>
+      <div class="row"><button class="btn sm" data-sc="look">${icon('palette', 'sm')} Cores, tema e fonte</button><span class="hint">só neste aparelho</span></div>
       <h3 class="sec">Preferências da campanha</h3>
       <div class="grid2"><label class="fld">Medidas<select data-set="units">${optHTML(UNITS, st.units || 'mft')}</select></label><label class="fld">Nomes dos tokens<select data-set="names">${optHTML([['hover', 'Ao apontar ou selecionar'], ['always', 'Sempre']], st.names)}</select></label>
         <label class="fld">PV na visão do jogador<select data-set="bars">${optHTML([['allies', 'Personagens e aliados'], ['all', 'Todos'], ['none', 'Nenhum']], st.bars)}</select></label></div>
@@ -5946,6 +6026,19 @@ const Panes = {
       case 'map': UI.pickFile('image/*', f => UI.setMap(f)); break;
       case 'calib': MapFit.calib(); break;
       case 'mapcfg': if (S.scene.map) MapFit.open({ id: S.scene.map.img, fresh: false }); break;
+      case 'grow': {
+        const sc = S.scene, g = sc.grid, side = b.dataset.side; let k = clamp(Math.floor(num($('#growN')?.value, 5)), 1, 500);
+        const [sx, sy] = MapFit.spacing(g.type, g.size); if (Grid.hex() && (side === 'l' || side === 't')) k += k & 1;
+        Hist.push();
+        if (side === 'l' || side === 'r') sc.cols = clamp(sc.cols + k, 1, 1000); else sc.rows = clamp(sc.rows + k, 1, 1000);
+        if (side === 'l' || side === 't') {
+          const dx = side === 'l' ? k * sx : 0, dy = side === 't' ? k * sy : 0;
+          SceneXf.apply(sc, 1, 1, dx, dy, false); if (sc.map) { sc.map.x = num(sc.map.x) + dx; sc.map.y = num(sc.map.y) + dy; }
+          R.cam.x += dx; R.cam.y += dy;
+        }
+        Store.mark(); R.inv(); Vision.bump(); Light.bump(); Bus.emit('tokens'); this.renderScene(); UI.top(); UI.toast(`Cena com ${sc.cols} × ${sc.rows} células`); break;
+      }
+      case 'look': Look.open(); break;
       case 'mapcover': Hist.push(); MapFit.cover(S.scene); Store.mark(); R.inv(); Vision.bump(); this.renderScene(); UI.toast(`Cena com ${S.scene.cols} × ${S.scene.rows} células`); break;
       case 'adv': this.advOpen = !b.closest('details').open; return;
       case 'maprm': Hist.push(); S.scene.map = null; Store.mark(); R.inv(); this.renderScene(); break;
@@ -5968,13 +6061,13 @@ const Panes = {
     if (el.dataset.wb) { Hist.push(); sc.wallBlock = el.value; Store.mark(); return; }
     if (el.dataset.scf) {
       const k = el.dataset.scf; if (k === 'bg') return;
-      Hist.push(); if (k === 'name') sc.name = String(v).trim() || sc.name; else sc[k] = clamp(Math.floor(num(v, sc[k])), 1, 400);
+      Hist.push(); if (k === 'name') sc.name = String(v).trim() || sc.name; else sc[k] = clamp(Math.floor(num(v, sc[k])), 1, 1000);
       Store.mark(); R.inv(); UI.top(); Vision.bump(); this.renderScene(); return;
     }
     if (el.dataset.g) {
       const k = el.dataset.g, g = sc.grid; if (k === 'alpha' || k === 'color') return;
       Hist.push();
-      if (k === 'snap' || k === 'show' || k === 'major') g[k] = !!v;
+      if (k === 'snap' || k === 'show' || k === 'major' || k === 'inf') g[k] = !!v;
       else if (k === 'type') { g.type = v; if (sc.map) MapFit.cover(sc); this.resnap(); }
       else if (k === 'diag' || k === 'unit' || k === 'style') g[k] = String(v).trim() || g[k];
       else if (k === 'lw') g.lw = clamp(Math.round(num(v, 1)), 1, 3);
@@ -5990,7 +6083,7 @@ const Panes = {
       const k = el.dataset.map, m = sc.map; if (k === 'alpha') return;
       Hist.push();
       const old = deep(m);
-      if (k === 'cells') { const [sx] = MapFit.spacing(sc.grid.type, sc.grid.size), f = clamp(num(v, 1), 1, 400) * sx / m.w; m.w *= f; m.h *= f; MapFit.cover(sc); }
+      if (k === 'cells') { const [sx] = MapFit.spacing(sc.grid.type, sc.grid.size), f = clamp(num(v, 1), 1, 1000) * sx / m.w; m.w *= f; m.h *= f; MapFit.cover(sc); }
       else m[k] = num(v, 0);
       if (SceneXf.map(sc, old, m) && sc.grid.snap) this.resnap();
       Sprites.clear(); Vision.bump(); Light.bump(); Store.mark(); R.inv(); Bus.emit('tokens'); this.renderScene(); return;
@@ -6242,7 +6335,7 @@ const Sheet = {
         const sys = S.sys, base = sys.id === 'dnd5e' ? { bonus: '@str_mod + @prof', damage: '1d8 + @str_mod', type: 'cortante' } : sys.id === 'pf2e' ? { bonus: '@str_mod + @lvl + 2', damage: '1d8 + @str_mod', type: 'cortante' } : sys.outcome === 'under' ? { bonus: '@skill_fight', damage: '1d6' } : { bonus: '@' + (sys.attributes[0]?.id || 'x') + '_mod', damage: '1d6' };
         (ch.atk ||= []).push(Object.assign({ name: 'Novo ataque', attr: sys.attributes[0]?.id, kind: 'melee' }, base)); this.changed(true); break;
       }
-      case 'img': UI.pickFile('image/*', async f => { const im = await Img.fromFile(f, 512); ch.img = im.id; for (const t of S.scene.tokens) if (t.char === ch.id) { t.img = im.id; Sprites.drop(t.id); } Store.mark(); $('#modal').innerHTML = this.html(); this.refresh(); Bus.emit('chars'); R.req(); }); break;
+      case 'img': TokArt.pick({ fac: ch.kind === 'pc' ? 'pc' : 'hostile', title: `Retrato de ${ch.name}` }, r => { ch.img = r.img; ch.imgSrc = r.src; ch.crop = r.crop; ch.tokShape = r.shape; for (const sc of S.camp.scenes) for (const t of sc.tokens) if (t.char === ch.id) { t.img = r.img; t.imgSrc = r.src; t.crop = r.crop; t.shape = r.shape === 'square' ? 'square' : 'circle'; t.frame = r.shape !== 'free'; Sprites.drop(t.id); } Store.mark(); $('#modal').innerHTML = this.html(); this.refresh(); Bus.emit('chars'); Bus.emit('tokens'); R.req(); }); break;
       case 'icon': Icons.picker(Icons.forChar(ch), `Ícone de ${ch.name}`).then(v => { if (v === null) return; ch.icon = v || null; for (const t of S.scene.tokens) if (t.char === ch.id) { t.icon = ch.icon; Sprites.drop(t.id); } Store.mark(); Bus.emit('chars'); Bus.emit('tokens'); R.req(); this.open(ch, this.tk); }); break;
       case 'export': UI.exportChar(ch); break;
       case 'dup': { const c = deep(ch); c.id = uid('ch'); c.name = ch.name + ' (cópia)'; S.camp.chars.push(c); Store.mark(); Bus.emit('chars'); this.open(c); UI.toast('Ficha duplicada'); break; }
@@ -6411,7 +6504,7 @@ function canon(v) {
   return JSON.stringify(v === undefined ? null : v);
 }
 function replaceObj(obj, d) { for (const k of Object.keys(obj)) if (!(k in d)) delete obj[k]; Object.assign(obj, d); return obj; }
-const SCENE_KEYS = ['id', 'name', 'cols', 'rows', 'bg', 'grid', 'map', 'walls', 'fog', 'light', 'lights', 'wallBlock', 'mist'];
+const SCENE_KEYS = ['id', 'name', 'cols', 'rows', 'bg', 'grid', 'map', 'walls', 'fog', 'light', 'lights', 'wallBlock', 'mist', 'weather'];
 const sceneDoc = sc => { const o = {}; for (const k of SCENE_KEYS) o[k] = sc[k] === undefined ? null : sc[k]; return o; };
 const PLAYER_TOK_KEYS = new Set(['x', 'y', 'rot', 'conds', 'res', 'elev', 'aura', 'vis', 'light', 'img', 'icon']);
 const ARR = { tok: 'tokens', drw: 'draws', tpl: 'tpls' };
@@ -6897,15 +6990,16 @@ const Net = {
     this.peers = ch.peers.filter(p => p.kind === 'viewer');
     const me = this.peers.find(p => p.isMe && p.sameTab); if (me) this.myPeer = me.peer;
     this.names(this.peers.map(p => p.by || (p.presence && p.presence.uid)).filter(Boolean));
-    const prev = new Map();
+    const prev = new Map(), rul = [];
     for (const p of this.peers) {
       if (p.isMe && p.sameTab) continue;
       const pr = p.presence || {};
+      if (pr.ru && Array.isArray(pr.ru.p) && pr.ru.p.length >= 4 && pr.ru.p.length <= 60 && pr.ru.p.every(v => Number.isFinite(+v))) { const u = p.by || pr.uid; rul.push({ p: pr.ru.p.map(Number), m: ['grid', 'free', 'vertex', 'radius'].includes(pr.ru.m) ? pr.ru.m : 'grid', s: pr.ru.s, c: this.colorOf(u), n: this.who(u) || (pr.role === 'gm' ? 'Mestre' : '') }); }
       if (pr.drag && typeof pr.drag === 'object') for (const [id, xy] of Object.entries(pr.drag)) if (Array.isArray(xy) && xy.length === 2 && Number.isFinite(+xy[0]) && Number.isFinite(+xy[1])) prev.set(id, [+xy[0], +xy[1]]);
       const pg = pr.ping;
       if (pg && pg.t) { if (!(p.peer in this.pingSeen)) this.pingSeen[p.peer] = pg.t; else if (this.pingSeen[p.peer] !== pg.t) { this.pingSeen[p.peer] = pg.t; if (this.live && Number.isFinite(+pg.x)) FX.ping(+pg.x, +pg.y, this.colorOf(p.by || pr.uid)); } }
     }
-    const changedPrev = prev.size || this.preview.size; this.preview = prev; if (changedPrev) R.req();
+    const changedPrev = prev.size || this.preview.size || rul.length || (this.rulers && this.rulers.length); this.preview = prev; this.rulers = rul; if (changedPrev) R.req();
     if (this.live && this.gm && this.opsLeader()) this.processOps();
     if (this.live && this.relay && this.myPeer) {
       let a = 0; for (const g of this.peers) if (g.presence && g.presence.role === 'gm' && g.presence.ack) a = Math.max(a, +g.presence.ack[this.myPeer] || 0);
@@ -8621,6 +8715,7 @@ const SceneXf = {
       else if (op.t === 'brush') { for (let i = 0; i < op.pts.length; i += 2) { op.pts[i] = X(op.pts[i]); op.pts[i + 1] = Y(op.pts[i + 1]); } op.bw *= K; }
     }
     if (all && sc.map) { sc.map.x = X(sc.map.x); sc.map.y = Y(sc.map.y); sc.map.w *= kx; sc.map.h *= ky; }
+    if (sc.mist && sc.mist.areas) for (const q of sc.mist.areas) { q[0] = X(q[0]); q[1] = Y(q[1]); if (all) q[2] *= K; }
     const hadSeen = !!sc.seen; sc.seen = null; if (sc === S.scene) { S.ruler = null; if (typeof Explore !== 'undefined') Explore.reload(); }
     return { moved: has > 0, seen: hadSeen };
   }
@@ -8651,16 +8746,16 @@ const MapFit = {
     } else {
       /* sem grid desenhado: corta até ~0,15 célula de cada lado antes de criar uma faixa de sobra */
       cols = Math.ceil(w / sx - 0.3); rows = Math.ceil(h / sy - 0.3);
-      cols = clamp(cols, 1, 400); rows = clamp(rows, 1, 400);
+      cols = clamp(cols, 1, 1000); rows = clamp(rows, 1, 1000);
       const [W, H] = this.sceneWH(type, cols, rows, gs); x = (W - w) / 2; y = (H - h) / 2;
     }
-    return { x, y, w, h, cols: clamp(cols, 1, 400), rows: clamp(rows, 1, 400) };
+    return { x, y, w, h, cols: clamp(cols, 1, 1000), rows: clamp(rows, 1, 1000) };
   },
   /** Ajusta colunas e linhas da cena para cobrir o mapa. */
   cover(sc) {
     const m = sc.map; if (!m) return;
     const [sx, sy] = this.spacing(sc.grid.type, sc.grid.size);
-    sc.cols = clamp(Math.ceil((m.x + m.w) / sx - 0.15), 1, 400); sc.rows = clamp(Math.ceil((m.y + m.h) / sy - 0.15), 1, 400);
+    sc.cols = clamp(Math.ceil((m.x + m.w) / sx - 0.15), 1, 1000); sc.rows = clamp(Math.ceil((m.y + m.h) / sy - 0.15), 1, 1000);
   },
   /** Cor da borda (para o fundo da cena) e brilho médio do mapa. */
   tone(img) {
@@ -8716,7 +8811,7 @@ const MapFit = {
       <div class="mfprev"><canvas id="mfCv" aria-label="Prévia do mapa com o grid"></canvas><canvas id="mfDet" aria-label="Lupa: três células em tamanho maior"></canvas></div>
       <p class="hint" id="mfTip" style="margin:0"></p>
       <div class="grid2">
-        <label class="fld">Células na largura da imagem<div class="row nowrap"><input type="number" id="mfN" min="1" max="400" step="0.01" style="flex:1;min-width:0"><button class="btn sm ghost" data-mfa="half" title="Metade das células (células maiores)">½</button><button class="btn sm ghost" data-mfa="dbl" title="O dobro de células (células menores)">×2</button></div></label>
+        <label class="fld">Células na largura da imagem<div class="row nowrap"><input type="number" id="mfN" min="1" max="1000" step="0.01" style="flex:1;min-width:0"><button class="btn sm ghost" data-mfa="half" title="Metade das células (células maiores)">½</button><button class="btn sm ghost" data-mfa="dbl" title="O dobro de células (células menores)">×2</button></div></label>
         <label class="fld">Formato do grid<select id="mfType">${optHTML(GRID_TYPES, st.type)}</select></label>
       </div>
       <div id="mfFree" class="stack">
@@ -8789,7 +8884,7 @@ const MapFit = {
           }
           draw();
         };
-        const setN = n => { if (n > 0.5 && n <= 400) { st.n = n; upd(); } };
+        const setN = n => { if (n > 0.5 && n <= 1000) { st.n = n; upd(); } };
         d.querySelector('.mbody').addEventListener('click', e => {
           const mf = e.target.closest('[data-mf]');
           if (mf) { st.painted = mf.dataset.mf === 'painted'; st.show = !st.painted; st.measuring = false; if (st.painted && det && det.ok && st.type === 'square') { st.n = iw / det.cx; st.r = det.cy / det.cx; } upd(); return; }
@@ -8947,7 +9042,7 @@ const MapFit = {
       <select data-cal="n" style="height:30px;width:auto" title="Quantas células a caixa que você arrasta cobre" aria-label="Tamanho da caixa">${[1, 2, 3, 4, 5].map(k => `<option value="${k}"${k === C.n ? ' selected' : ''}>Caixa: ${k}${hex ? ' hex.' : k === 1 ? ' célula' : ' × ' + k}</option>`).join('')}</select>
       <span class="sep"></span><span class="row nowrap" style="gap:2px">${arrow('l', -90, 'Mover o mapa para a esquerda')}${arrow('u', 0, 'Mover o mapa para cima')}${arrow('d', 180, 'Mover o mapa para baixo')}${arrow('r', 90, 'Mover o mapa para a direita')}</span>
       <span class="sep"></span><span class="row nowrap" style="gap:2px"><button class="btn icon sm ghost" data-o="cal-sc" data-d="-1" title="Diminuir o mapa ([)" aria-label="Diminuir o mapa">${icon('minus', 'sm')}</button>
-      <input type="number" data-cal="cells" value="${n2(n)}" min="1" max="400" step="0.05" style="width:70px;height:30px" title="Células na largura da imagem" aria-label="Células na largura da imagem"><span class="lbl" style="padding:0 2px">cél.</span>
+      <input type="number" data-cal="cells" value="${n2(n)}" min="1" max="1000" step="0.05" style="width:70px;height:30px" title="Células na largura da imagem" aria-label="Células na largura da imagem"><span class="lbl" style="padding:0 2px">cél.</span>
       <button class="btn icon sm ghost" data-o="cal-sc" data-d="1" title="Aumentar o mapa (])" aria-label="Aumentar o mapa">${icon('plus', 'sm')}</button></span>
       <span class="sep"></span><span class="row nowrap" style="gap:4px">${hex ? '' : `<button class="btn sm ghost" data-o="cal-det" title="Procurar o grid desenhado na imagem">${icon('wand', 'sm')} Detectar</button>`}
       <button class="btn icon sm ghost" data-o="cal-undo" title="Desfazer ajuste (Ctrl+Z)" aria-label="Desfazer ajuste" ${C.hist.length ? '' : 'disabled'}>${icon('undo', 'sm')}</button>
@@ -11026,7 +11121,7 @@ const OPComp = {
    Opcional: a neblina esconde dos jogadores criaturas que estejam
    dentro dela e longe de qualquer personagem.
    ============================================================ */
-const MIST_COLORS = [['#e6ebf0', 'Branca'], ['#a9b3bf', 'Cinza'], ['#9fb88a', 'Pântano'], ['#b49ad6', 'Venenosa'], ['#d8c39a', 'Areia'], ['#7d8fa8', 'Noturna']];
+const MIST_COLORS = [['#e6ebf0', 'Branca'], ['#a9b3bf', 'Cinza'], ['#9fb88a', 'Pântano'], ['#b49ad6', 'Venenosa'], ['#d8c39a', 'Areia'], ['#7d8fa8', 'Noturna'], ['#c46a6a', 'Sangue'], ['#e6cf86', 'Dourada'], ['#8cc7e8', 'Mar'], ['#3b4150', 'Sombria']];
 const Mist = {
   tex: new Map(), c: null, m: null, t0: 0,
   def() { return { on: false, all: true, d: 0.6, c: '#e6ebf0', sp: 1, dir: 30, hide: 0, areas: [] }; },
@@ -11055,7 +11150,7 @@ const Mist = {
       const t = (a[i] - lo) / (hi - lo || 1), al = Math.max(0, Math.min(1, (t - 0.22) / 0.7));
       im.data[i * 4] = r; im.data[i * 4 + 1] = gg; im.data[i * 4 + 2] = b; im.data[i * 4 + 3] = Math.round(al * al * (3 - 2 * al) * 255);
     }
-    x.putImageData(im, 0, 0); this.tex.set(color, cv); return cv;
+    x.putImageData(im, 0, 0); if (this.tex.size > 24) this.tex.clear(); this.tex.set(color, cv); return cv;
   },
   /** Desenha a neblina por cima do mapa e dos tokens (antes da escuridão e da névoa de guerra). */
   draw(ctx, cam, W, H, dpr, now) {
@@ -11126,7 +11221,7 @@ const Mist = {
       <button class="btn icon sm ${!m.all && sub.mist === 'erase' ? '' : 'ghost'}" aria-pressed="${!m.all && sub.mist === 'erase'}" data-o="misterase" title="Apagar áreas de neblina" aria-label="Apagar áreas">${icon('eraser', 'sm')}</button>
       <input type="range" min="1" max="10" step="0.5" value="${esc(sub.mistR || 3)}" data-oi="mistR" style="width:70px" aria-label="Tamanho do pincel" title="Tamanho do pincel (células)"><span class="sep"></span>
       <label class="row nowrap" title="Densidade"><span class="lbl">Densa</span><input type="range" min="0.1" max="1" step="0.05" value="${esc(m.d)}" data-mist="d" style="width:80px" aria-label="Densidade"></label>
-      ${MIST_COLORS.map(([c, l]) => `<button class="swatch" style="background:${c}" aria-pressed="${m.c === c}" data-o="mistc" data-mc="${c}" title="${l}" aria-label="Neblina ${l}"></button>`).join('')}<span class="sep"></span>
+      ${MIST_COLORS.map(([c, l]) => `<button class="swatch" style="background:${c}" aria-pressed="${m.c === c}" data-o="mistc" data-mc="${c}" title="${l}" aria-label="Neblina ${l}"></button>`).join('')}<input type="color" class="swpick" value="${esc(m.c)}" data-mist="c" aria-label="Outra cor de neblina" title="Qualquer cor"><span class="sep"></span>
       <label class="row nowrap" title="Direção do vento"><span class="lbl">Vento</span><select data-mist="dir" style="width:auto;height:30px">${optHTML(dirs, Math.round(num(m.dir, 30) / 45) * 45 % 360)}</select></label>
       <input type="range" min="0" max="3" step="0.1" value="${esc(m.sp)}" data-mist="sp" style="width:70px" aria-label="Velocidade do vento" title="Velocidade do vento"><span class="sep"></span>
       <label class="row nowrap" title="Criaturas dentro da neblina somem para os jogadores, a não ser que um personagem esteja perto"><span class="lbl">Esconde</span><select data-mist="hide" style="width:auto;height:30px">${optHTML(hideOpts, String(Math.round(num(m.hide) * 100) / 100))}</select></label>
@@ -11145,6 +11240,7 @@ const Mist = {
   },
   input(el) {
     const k = el.dataset.mist; if (!k) return false;
+    if (k === 'c') { this.set({ c: el.value, on: true }, true); R.req(); return true; }
     const v = num(el.value, 0); this.set({ [k]: v }, true); R.req(); return true;
   }
 };
@@ -11266,6 +11362,1066 @@ const Discover = {
 
 /* reavalia a descoberta sempre que algo se mexe na cena */
 Bus.on('tokens scene', () => Discover.queue());
+/* ============================================================
+   Aparência do token: editor de imagem (recortar, zoom, girar,
+   espelhar, apagar o fundo, cor de fundo), formato (círculo,
+   quadrado ou PNG livre), borda, escala da imagem e tamanho livre
+   em quadrados, com alça para redimensionar direto no mapa.
+   ============================================================ */
+const TOK_SHAPES = [['circle', 'Círculo'], ['square', 'Quadrado'], ['free', 'Livre (PNG sem moldura)']];
+const TokArt = {
+  OUT: 512,
+  shape(t) { return t.frame === false ? 'free' : (t.shape === 'square' ? 'square' : 'circle'); },
+  ringColor(t) { return t.ring === 'none' ? null : t.ring === 'custom' && t.ringc ? t.ringc : (FACTIONS[t.fac] || FACTIONS.neutral).color; },
+  /** Contorno do formato do token (para seleção, sombra e moldura). */
+  path(x, t, cx, cy, r) {
+    x.beginPath();
+    if (this.shape(t) === 'square') { const k = r * 0.22; if (x.roundRect) x.roundRect(cx - r, cy - r, 2 * r, 2 * r, k); else rrect(x, cx - r, cy - r, 2 * r, 2 * r, k); }
+    else x.arc(cx, cy, r, 0, TAU);
+  },
+  /* ---------- fonte da imagem ---------- */
+  async source(src) {
+    if (!src) return null;
+    if (typeof src === 'string') {
+      let im = Img.get(src);
+      for (let i = 0; !im && i < 40; i++) { await waitMs(75); im = Img.get(src); }
+      return im ? { el: im, w: im.naturalWidth, h: im.naturalHeight } : null;
+    }
+    try { const bmp = await createImageBitmap(src); return { el: bmp, w: bmp.width, h: bmp.height }; } catch { return null; }
+  },
+  /** Cópia de trabalho (até 1024 px) com o fundo apagado por "balde" a partir das bordas. */
+  work(S0, key) {
+    const M = 1024, k = Math.min(1, M / Math.max(S0.w, S0.h)), w = Math.max(1, Math.round(S0.w * k)), h = Math.max(1, Math.round(S0.h * k));
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(S0.el, 0, 0, w, h);
+    if (key > 0) {
+      let im; try { im = x.getImageData(0, 0, w, h); } catch { return c; }
+      const D = im.data, N = w * h, tol = key * key * 3;
+      const cs = [0, w - 1, (h - 1) * w, N - 1].map(i => [D[i * 4], D[i * 4 + 1], D[i * 4 + 2], D[i * 4 + 3]]).filter(p => p[3] > 8);
+      if (cs.length) {
+        cs.sort((a, b) => (a[0] + a[1] + a[2]) - (b[0] + b[1] + b[2]));
+        const [kr, kg, kb] = cs[Math.floor(cs.length / 2)];
+        const near = i => { const j = i * 4; if (D[j + 3] < 8) return true; const dr = D[j] - kr, dg = D[j + 1] - kg, db = D[j + 2] - kb; return dr * dr + dg * dg + db * db <= tol; };
+        const M8 = new Uint8Array(N), Q = new Int32Array(N); let qh = 0, qt = 0;
+        const push = i => { if (!M8[i] && near(i)) { M8[i] = 1; Q[qt++] = i; } };
+        for (let i = 0; i < w; i++) { push(i); push(N - 1 - i); }
+        for (let j = 0; j < h; j++) { push(j * w); push(j * w + w - 1); }
+        while (qh < qt) { const i = Q[qh++], px = i % w; if (px > 0) push(i - 1); if (px < w - 1) push(i + 1); if (i >= w) push(i - w); if (i < N - w) push(i + w); }
+        for (let i = 0; i < N; i++) {
+          if (M8[i]) { D[i * 4 + 3] = 0; continue; }
+          const px = i % w; if ((px > 0 && M8[i - 1]) || (px < w - 1 && M8[i + 1]) || (i >= w && M8[i - w]) || (i < N - w && M8[i + w])) D[i * 4 + 3] = Math.round(D[i * 4 + 3] * 0.55);
+        }
+        x.putImageData(im, 0, 0);
+      }
+    }
+    return c;
+  },
+  /** Desenha a imagem num quadrado de lado `size` com o enquadramento p. */
+  place(x, im, size, p) {
+    const iw = im.width, ih = im.height, s0 = Math.max(size / iw, size / ih) * p.z;
+    x.save(); x.translate(size / 2 + p.x * size, size / 2 + p.y * size); x.rotate((p.r || 0) * Math.PI / 180); if (p.f) x.scale(-1, 1); x.scale(s0, s0);
+    x.imageSmoothingQuality = 'high'; x.drawImage(im, -iw / 2, -ih / 2); x.restore();
+  },
+  bake(im, p, size) {
+    const c = document.createElement('canvas'); c.width = c.height = size; const x = c.getContext('2d');
+    if (p.bg) { x.fillStyle = p.bg; x.fillRect(0, 0, size, size); }
+    this.place(x, im, size, p); return c;
+  },
+  /* ---------- editor ---------- */
+  /** o: { src (File|Blob|id da imagem), crop, shape, ring, ringc, fac, title }. Devolve { img, src, crop, shape, ring, ringc } ou null. */
+  async edit(o = {}) {
+    const S0 = await this.source(o.src); if (!S0 || !S0.w) { UI.toast('Não consegui abrir essa imagem.', 'bad'); return null; }
+    const p = Object.assign({ x: 0, y: 0, z: 1, r: 0, f: false, key: 0, bg: '' }, o.crop || {});
+    const st = { shape: o.shape || 'circle', ring: o.ring || '', ringc: o.ringc || '#e3b54b' };
+    let work = this.work(S0, p.key);
+    const dlg = $('#dlg2');
+    const seg = (k, list, v) => `<div class="seg" role="group" data-cpseg="${k}">${list.map(([a, l]) => `<button type="button" data-v="${a}" aria-pressed="${a === v}">${esc(l)}</button>`).join('')}</div>`;
+    dlg.innerHTML = `<div class="mcard mid cropcard" role="dialog" aria-modal="true" aria-label="Imagem do token">
+      <div class="mhead"><h2>${esc(o.title || 'Imagem do token')}</h2><span class="spacer"></span><button class="btn icon ghost" data-cp="x" aria-label="Fechar">${icon('close')}</button></div>
+      <div class="mbody"><div class="crop">
+        <div class="crop-stage"><canvas id="cpC" aria-label="Arraste para enquadrar; role ou belisque para aproximar"></canvas><span class="crop-tip">Arraste para enquadrar · roda ou pinça para zoom</span></div>
+        <div class="crop-side">
+          <label class="fld">Formato${seg('shape', [['circle', 'Círculo'], ['square', 'Quadrado'], ['free', 'Livre']], st.shape)}</label>
+          <label class="fld">Zoom<div class="row nowrap"><input type="range" id="cpZ" min="0.15" max="6" step="0.01" value="${p.z}" style="flex:1;min-width:0"><button type="button" class="btn xs ghost" data-cp="fit" title="A imagem inteira cabe no quadro">Caber</button><button type="button" class="btn xs ghost" data-cp="fill" title="A imagem preenche o quadro">Preencher</button></div></label>
+          <label class="fld">Girar<div class="row nowrap"><input type="range" id="cpR" min="-180" max="180" step="1" value="${p.r}" style="flex:1;min-width:0"><button type="button" class="btn xs icon ghost" data-cp="r-" aria-label="Girar 90° à esquerda">↺</button><button type="button" class="btn xs icon ghost" data-cp="r+" aria-label="Girar 90° à direita">↻</button><button type="button" class="btn xs ghost" data-cp="flip" aria-pressed="${!!p.f}">Espelhar</button></div></label>
+          <label class="fld" title="Apaga a cor que encosta nas bordas da imagem (fundo branco, verde…)">Apagar fundo<div class="row nowrap"><input type="range" id="cpK" min="0" max="140" step="1" value="${p.key}" style="flex:1;min-width:0"><span class="hint tabnum" id="cpKv" style="width:56px;text-align:right">${p.key ? p.key : 'desligado'}</span></div></label>
+          <div class="fld"><span>Fundo</span><div class="row nowrap"><button type="button" class="btn xs ${p.bg ? 'ghost' : ''}" data-cp="bg0" aria-pressed="${!p.bg}">Transparente</button><input type="color" id="cpBg" value="${esc(p.bg || '#2b3140')}" aria-label="Cor de fundo" style="width:44px"></div></div>
+          <div class="fld" id="cpRingF"><span>Borda</span><div class="row nowrap">${seg('ring', [['', 'Cor do lado'], ['custom', 'Minha cor'], ['none', 'Sem borda']], st.ring)}<input type="color" id="cpRc" value="${esc(st.ringc)}" aria-label="Cor da borda" style="width:44px"></div></div>
+          <div class="crop-prev"><canvas id="cpP1" width="96" height="96" aria-label="Prévia grande"></canvas><canvas id="cpP2" width="48" height="48" aria-label="Prévia pequena"></canvas><span class="hint">Prévia no mapa</span></div>
+        </div></div></div>
+      <div class="mfoot"><button class="btn ghost" data-cp="reset">Recomeçar</button><span class="spacer"></span><button class="btn" data-cp="x">Cancelar</button><button class="btn primary" data-cp="ok">Usar imagem</button></div></div>`;
+    dlg.hidden = false;
+    const cv = $('#cpC', dlg), cx = cv.getContext('2d'), P1 = $('#cpP1', dlg).getContext('2d'), P2 = $('#cpP2', dlg).getContext('2d');
+    let side = 300, F = 240, raf = 0;
+    const size = () => { const b = cv.parentElement.getBoundingClientRect(); side = Math.max(200, Math.min(440, Math.floor(Math.min(b.width, isPhone() ? b.width : 440)))); const d = Math.min(2, devicePixelRatio || 1); cv.width = cv.height = side * d; cv.style.width = cv.style.height = side + 'px'; cx.setTransform(d, 0, 0, d, 0, 0); F = side * 0.8; };
+    const check = (x, n, sz) => { x.fillStyle = '#d9dde4'; x.fillRect(0, 0, n, n); x.fillStyle = '#b9bfca'; for (let i = 0; i * sz < n; i++) for (let j = 0; j * sz < n; j++) if ((i + j) & 1) x.fillRect(i * sz, j * sz, sz, sz); };
+    const fac = () => (FACTIONS[o.fac] || FACTIONS.neutral).color;
+    const ringCol = () => st.ring === 'none' || st.shape === 'free' ? null : st.ring === 'custom' ? st.ringc : fac();
+    const shapePath = (x, a, b, w) => { x.beginPath(); if (st.shape === 'circle') x.arc(a + w / 2, b + w / 2, w / 2, 0, TAU); else if (st.shape === 'square') rrect(x, a, b, w, w, w * 0.11); else x.rect(a, b, w, w); };
+    const token = (x, n) => {
+      x.clearRect(0, 0, n, n);
+      const t = this.bake(work, p, 256), ring = ringCol(), rw = ring ? Math.max(2, n * 0.065) : 0;
+      x.save(); shapePath(x, 0, 0, n); if (st.shape !== 'free') x.clip(); x.drawImage(t, 0, 0, n, n); x.restore();
+      if (ring) { x.lineWidth = rw; x.strokeStyle = ring; shapePath(x, rw / 2, rw / 2, n - rw); x.stroke(); }
+    };
+    const draw = () => {
+      raf = 0; const o0 = (side - F) / 2;
+      check(cx, side, 12);
+      cx.save(); cx.translate(o0, o0); if (p.bg) { cx.fillStyle = p.bg; cx.fillRect(0, 0, F, F); } this.place(cx, work, F, p); cx.restore();
+      /* fora do quadro escurece */
+      cx.save(); cx.fillStyle = 'rgba(8,10,14,.62)'; cx.beginPath(); cx.rect(0, 0, side, side);
+      if (st.shape === 'circle') { cx.moveTo(o0 + F, o0 + F / 2); cx.arc(o0 + F / 2, o0 + F / 2, F / 2, 0, TAU, true); } else if (st.shape === 'square') { const k = F * 0.11; cx.moveTo(o0 + k, o0); cx.arcTo(o0, o0, o0, o0 + k, k); cx.arcTo(o0, o0 + F, o0 + k, o0 + F, k); cx.arcTo(o0 + F, o0 + F, o0 + F, o0 + F - k, k); cx.arcTo(o0 + F, o0, o0 + F - k, o0, k); cx.closePath(); } else { cx.rect(o0 + F, o0, -F, F); }
+      cx.fill('evenodd'); cx.restore();
+      const ring = ringCol(); cx.lineWidth = ring ? Math.max(3, F * 0.04) : 1.5; cx.strokeStyle = ring || 'rgba(255,255,255,.85)'; if (!ring) cx.setLineDash([6, 5]);
+      shapePath(cx, o0, o0, F); cx.stroke(); cx.setLineDash([]);
+      /* guias de terço */
+      cx.strokeStyle = 'rgba(255,255,255,.18)'; cx.lineWidth = 1; cx.beginPath(); for (const k of [1 / 3, 2 / 3]) { cx.moveTo(o0 + F * k, o0); cx.lineTo(o0 + F * k, o0 + F); cx.moveTo(o0, o0 + F * k); cx.lineTo(o0 + F, o0 + F * k); } cx.stroke();
+      token(P1, 96); token(P2, 48);
+      $('#cpZ', dlg).value = p.z; $('#cpR', dlg).value = p.r;
+      const rf = $('#cpRingF', dlg); if (rf) rf.style.opacity = st.shape === 'free' ? 0.45 : 1;
+    };
+    const req = () => { if (!raf) raf = requestAnimationFrame(draw); };
+    const fitZ = cover => { const iw = work.width, ih = work.height, a = Math.max(1 / iw, 1 / ih), b = Math.min(1 / iw, 1 / ih); return cover ? 1 : b / a; };
+    size(); if (!o.crop && st.shape === 'free') p.z = fitZ(false); draw();
+    /* arrastar, roda e pinça */
+    const pts = new Map(); let pinch = null;
+    cv.onpointerdown = e => { cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: p.z }; } };
+    cv.onpointermove = e => {
+      const q = pts.get(e.pointerId); if (!q) return;
+      if (pts.size === 2 && pinch) { q.x = e.clientX; q.y = e.clientY; const [a, b] = [...pts.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); p.z = clamp(pinch.z * d / Math.max(1, pinch.d), 0.15, 6); req(); return; }
+      p.x += (e.clientX - q.x) / F; p.y += (e.clientY - q.y) / F; q.x = e.clientX; q.y = e.clientY; req();
+    };
+    cv.onpointerup = cv.onpointercancel = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; };
+    cv.onwheel = e => {
+      e.preventDefault(); const b = cv.getBoundingClientRect(), u = (e.clientX - b.left - side / 2) / F, v = (e.clientY - b.top - side / 2) / F;
+      const nz = clamp(p.z * Math.exp(-e.deltaY * 0.0015), 0.15, 6), k = nz / p.z; p.x = u - (u - p.x) * k; p.y = v - (v - p.y) * k; p.z = nz; req();
+    };
+    cv.tabIndex = 0;
+    cv.onkeydown = e => { const m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!m) return; e.preventDefault(); p.x += m[0] * 0.01; p.y += m[1] * 0.01; req(); };
+    $('#cpZ', dlg).oninput = e => { p.z = num(e.target.value, 1); req(); };
+    $('#cpR', dlg).oninput = e => { p.r = num(e.target.value, 0); req(); };
+    let kt = 0; $('#cpK', dlg).oninput = e => { p.key = num(e.target.value, 0); $('#cpKv', dlg).textContent = p.key ? p.key : 'desligado'; clearTimeout(kt); kt = setTimeout(() => { work = this.work(S0, p.key); req(); }, 90); };
+    $('#cpBg', dlg).oninput = e => { p.bg = e.target.value; dlg.querySelector('[data-cp="bg0"]').setAttribute('aria-pressed', 'false'); req(); };
+    $('#cpRc', dlg).oninput = e => { st.ringc = e.target.value; st.ring = 'custom'; dlg.querySelectorAll('[data-cpseg="ring"] button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === 'custom'))); req(); };
+    const ro = window.ResizeObserver ? new ResizeObserver(() => { size(); req(); }) : null; if (ro) ro.observe(cv.parentElement);
+    return new Promise(res => {
+      const close = v => { if (ro) ro.disconnect(); dlg.hidden = true; dlg.innerHTML = ''; dlg.onclick = null; this._close = null; res(v); };
+      this._close = () => close(null);
+      dlg.onclick = async e => {
+        if (e.target === dlg) return close(null);
+        const sg = e.target.closest('[data-cpseg] button');
+        if (sg) {
+          const k = sg.closest('[data-cpseg]').dataset.cpseg; st[k] = sg.dataset.v;
+          sg.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === sg)));
+          if (k === 'shape' && st.shape === 'free' && p.z === 1 && !p.x && !p.y) p.z = fitZ(false);
+          req(); return;
+        }
+        const b = e.target.closest('[data-cp]'); if (!b) return;
+        switch (b.dataset.cp) {
+          case 'x': close(null); break;
+          case 'fit': p.z = fitZ(false); p.x = p.y = 0; req(); break;
+          case 'fill': p.z = 1; p.x = p.y = 0; req(); break;
+          case 'r-': p.r = ((Math.round(p.r / 90) * 90 - 90 + 540) % 360) - 180; req(); break;
+          case 'r+': p.r = ((Math.round(p.r / 90) * 90 + 90 + 540) % 360) - 180; req(); break;
+          case 'flip': p.f = !p.f; b.setAttribute('aria-pressed', String(p.f)); req(); break;
+          case 'bg0': p.bg = ''; b.setAttribute('aria-pressed', 'true'); req(); break;
+          case 'reset': Object.assign(p, { x: 0, y: 0, z: st.shape === 'free' ? fitZ(false) : 1, r: 0, f: false, key: 0, bg: '' }); work = this.work(S0, 0); $('#cpK', dlg).value = 0; $('#cpKv', dlg).textContent = 'desligado'; req(); break;
+          case 'ok': {
+            b.disabled = true; b.textContent = 'Salvando…';
+            try {
+              const out = Net.live && Net.relay && !Net.gm ? 320 : this.OUT, c = this.bake(work, p, out);
+              const blob = await new Promise(r => c.toBlob(r, 'image/webp', 0.92)) || await new Promise(r => c.toBlob(r, 'image/png'));
+              const im = await Img.fromFile(blob, out);
+              let src = typeof o.src === 'string' ? o.src : null;
+              if (!src && o.src) { try { src = (await Img.fromFile(o.src, Net.live && Net.relay && !Net.gm ? 512 : 1024)).id; } catch { src = null; } }
+              close({ img: im.id, src: src || im.id, crop: Object.assign({}, p), shape: st.shape, ring: st.ring, ringc: st.ringc });
+            } catch (err) { console.warn(err); b.disabled = false; b.textContent = 'Usar imagem'; UI.toast('Não consegui salvar a imagem.', 'bad'); }
+            break;
+          }
+        }
+      };
+    });
+  },
+  /** Aplica o resultado do editor a tokens. */
+  apply(ids, r) {
+    if (!r) return;
+    Tokens.patch(ids, t => {
+      t.img = r.img; t.imgSrc = r.src; t.crop = r.crop; t.shape = r.shape === 'free' ? 'circle' : r.shape; t.frame = r.shape !== 'free';
+      if (r.ring) t.ring = r.ring; else delete t.ring; if (r.ring === 'custom') t.ringc = r.ringc;
+      Sprites.drop(t.id);
+    });
+  },
+  /** Escolhe um arquivo e abre o editor. */
+  pick(o, cb) { UI.pickFile('image/*', async f => { const r = await this.edit(Object.assign({}, o, { src: f })); if (r) cb(r); }); },
+  /** Reabre o editor com a imagem original do token. */
+  async recrop(tk) {
+    const src = tk.imgSrc || tk.img; if (!src) { this.pick({ fac: tk.fac, title: `Imagem de ${tk.name}` }, r => this.apply([tk.id], r)); return; }
+    const r = await this.edit({ src, crop: tk.imgSrc ? tk.crop : null, shape: this.shape(tk), ring: tk.ring || '', ringc: tk.ringc, fac: tk.fac, title: `Imagem de ${tk.name}` });
+    if (r) this.apply([tk.id], r);
+  },
+  /* ---------- painel do token ---------- */
+  hudHTML(tk) {
+    const shp = this.shape(tk), sz = num(tk.s, 1), pre = SIZES.some(s => Math.abs(s[0] - sz) < 1e-6);
+    return `<div class="th-sec"><div class="row" style="justify-content:space-between"><b class="th-st">Aparência e tamanho</b></div>
+      <div class="row">
+        <button class="btn sm" data-th="img">${icon('image', 'sm')} ${tk.img ? 'Trocar imagem' : 'Imagem'}</button>
+        ${tk.img ? `<button class="btn sm" data-th="crop">${icon('crop', 'sm')} Recortar</button>` : ''}
+        <button class="btn sm" data-th="icon">${Icons.has(tk.icon) ? Icons.svg(tk.icon, 'tic sm') : icon('smile', 'sm')} Ícone</button>
+        ${tk.img ? `<button class="btn sm ghost" data-th="noimg">Tirar imagem</button>` : ''}
+      </div>
+      <div class="grid2">
+        <label class="fld">Tamanho (quadrados)<div class="row nowrap"><select data-tf="spre" style="flex:1;min-width:0">${optHTML(pre ? SIZES : [[sz, 'Personalizado']].concat(SIZES), sz)}</select><input type="number" data-tf="s" value="${n2(sz)}" min="0.25" max="60" step="0.25" style="width:74px" aria-label="Tamanho em quadrados"></div></label>
+        <label class="fld">Formato<select data-tf="shape">${optHTML(TOK_SHAPES, shp)}</select></label>
+        ${shp === 'free' ? `<label class="fld">Escala da imagem<div class="row nowrap"><input type="range" data-tf="isc" min="0.3" max="4" step="0.05" value="${num(tk.isc, 1)}" style="flex:1;min-width:0"><span class="hint tabnum">${fmtNum(num(tk.isc, 1), 2)}×</span></div></label>` : `<label class="fld">Borda<div class="row nowrap"><select data-tf="ring" style="flex:1;min-width:0">${optHTML([['', 'Cor do lado'], ['custom', 'Minha cor'], ['none', 'Sem borda']], tk.ring || '')}</select><input type="color" data-tf="ringc" value="${esc(tk.ringc || '#e3b54b')}" aria-label="Cor da borda" style="width:40px;flex:none"></div></label>`}
+        <label class="fld">Girar<div class="row nowrap"><input type="range" data-tf="rot" min="-180" max="180" step="5" value="${num(tk.rot)}" style="flex:1;min-width:0"><span class="hint tabnum">${Math.round(num(tk.rot))}°</span></div></label>
+        <label class="fld">Cor (sem imagem)<input type="color" data-tf="color" value="${esc(tk.color || '#5d8fe6')}"></label>
+      </div>
+      <p class="hint" style="margin:0">Dica: com o token selecionado, arraste a alça no canto dele para mudar o tamanho (Ctrl solta do grid).</p></div>`;
+  },
+  hudField(t, f, val) {
+    switch (f) {
+      case 'spre': case 's': {
+        const s = clamp(Math.round(num(val, 1) * 100) / 100, 0.1, 60); if (!(s > 0)) return true;
+        t.s = s; const p = Grid.snapToken(t.x, t.y, t.s); t.x = p.x; t.y = p.y; Sprites.drop(t.id); return true;
+      }
+      case 'shape': t.frame = val !== 'free'; t.shape = val === 'square' ? 'square' : 'circle'; Sprites.drop(t.id); return true;
+      case 'isc': t.isc = clamp(num(val, 1), 0.2, 6); return true;
+      case 'ring': if (val) t.ring = val; else delete t.ring; Sprites.drop(t.id); return true;
+      case 'ringc': t.ringc = val; t.ring = 'custom'; Sprites.drop(t.id); return true;
+      case 'rot': t.rot = clamp(num(val), -180, 180); return true;
+    }
+    return false;
+  }
+};
+
+/* ---------- alça de redimensionar no mapa ---------- */
+const TokSize = {
+  coarse: (() => { try { return matchMedia('(pointer: coarse)').matches; } catch { return false; } })(),
+  /** Token que mostra a alça agora (um só selecionado, mestre, ferramenta Mover). */
+  target() {
+    if (Net.player || S.tool !== 'select' || S.sel.size !== 1) return null;
+    const t = tok([...S.sel][0]); return t && !t.locked && !(S.pv && t.hidden) ? t : null;
+  },
+  pos(t) { const r = t.s * S.scene.grid.size / 2 * (TokArt.shape(t) === 'free' ? clamp(num(t.isc, 1), 0.2, 6) : 1); return { x: t.x + r * (TokArt.shape(t) === 'circle' ? 0.74 : 1), y: t.y + r * (TokArt.shape(t) === 'circle' ? 0.74 : 1) }; },
+  hit(wx, wy) {
+    const t = this.target(); if (!t) return null;
+    const p = this.pos(t), rr = (isPhone() || TokSize.coarse ? 20 : 11) / R.cam.z;
+    return Math.abs(wx - p.x) <= rr && Math.abs(wy - p.y) <= rr ? t : null;
+  },
+  draw(x, z) {
+    const t = this.target(); if (!t || (Input.down && Input.down.mode && Input.down.mode !== 'resize')) return;
+    const p = this.pos(t), h = 7 / z;
+    x.save(); x.fillStyle = Theme.brass; x.strokeStyle = 'rgba(10,12,16,.9)'; x.lineWidth = 1.5 / z;
+    x.beginPath(); x.moveTo(p.x + h, p.y - h); x.lineTo(p.x + h, p.y + h); x.lineTo(p.x - h, p.y + h); x.closePath(); x.fill(); x.stroke();
+    const d = Input.down; if (d && d.mode === 'resize') tag(x, `${fmtNum(t.s, 2)} × ${fmtNum(t.s, 2)} · ${U.fmt(t.s * S.scene.grid.step, { single: true })}`, t.x, t.y - t.s * S.scene.grid.size / 2 - 26 / z, z, { size: 12 });
+    x.restore();
+  },
+  start(d, t) { Hist.push(); d.mode = 'resize'; d.rt = t.id; d.s0 = t.s; UI.hud(false); R.req(); },
+  move(d, w, e) {
+    const t = tok(d.rt); if (!t) return;
+    const gs = S.scene.grid.size, k = TokArt.shape(t) === 'free' ? clamp(num(t.isc, 1), 0.2, 6) : 1, f = TokArt.shape(t) === 'circle' ? 0.74 : 1;
+    const half = Math.max(Math.abs(w.x - t.x), Math.abs(w.y - t.y)) / f / k;
+    let s = 2 * half / gs; const free = e && (e.ctrlKey || e.metaKey || e.altKey);
+    s = free ? Math.round(s * 100) / 100 : s < 1 ? Math.max(0.25, Math.round(s * 4) / 4) : Math.round(s * 2) / 2;
+    t.s = clamp(s, 0.25, 60); Sprites.drop(t.id); R.req();
+  },
+  end(d) {
+    const t = tok(d.rt); if (!t) return;
+    if (S.scene.grid.snap) { const p = Grid.snapToken(t.x, t.y, t.s); t.x = p.x; t.y = p.y; }
+    if (t.s === d.s0) { Hist.u.pop(); Hist.ui(); }
+    Store.mark(); Bus.emit('tokens'); Vision.bump(); UI.hud(true); R.req();
+  }
+};
+/* ============================================================
+   Clima: chuva, garoa, tempestade com raios, granizo, neve, nevasca,
+   sol forte, calor do deserto, tempestade de areia, ventania,
+   furacão, tornado, folhas, pétalas, vaga-lumes, cinzas, brasas,
+   erupção, debaixo d'água, chuva de meteoros e energia arcana.
+   Eventos para todos ao mesmo tempo: relâmpago, terremoto, tsunami
+   e meteoro. As partículas vivem na tela (leves) e acompanham o
+   mapa quando a câmera anda; só aparecem sobre a cena.
+   ============================================================ */
+const WX_GROUPS = [['agua', 'Chuva'], ['frio', 'Frio'], ['calor', 'Calor e seca'], ['vento', 'Vento'], ['nat', 'Natureza'], ['fogo', 'Fogo'], ['mar', 'Mar e céu'], ['magia', 'Magia']];
+const WX = {
+  none: { l: 'Céu limpo' },
+  drizzle: { l: 'Garoa', g: 'agua', c: '#c4d6ea', d: 420, tint: ['#1c2636', 0.08], sw: ['#c4d6ea', '#9fe3c1', '#e7a0a0', '#d7c27a'] },
+  rain: { l: 'Chuva', g: 'agua', c: '#b6cce6', d: 900, tint: ['#1c2636', 0.16], sw: ['#b6cce6', '#7fe0a8', '#e36a6a', '#2b2b33', '#f1d37a'] },
+  storm: { l: 'Tempestade com raios', g: 'agua', c: '#c2d3ea', d: 1600, tint: ['#0e1420', 0.32], bolts: 1, sw: ['#c2d3ea', '#7fe0a8', '#e36a6a', '#c9a8ff'] },
+  hail: { l: 'Granizo', g: 'agua', c: '#eef6ff', d: 380, tint: ['#1c2636', 0.12], sw: ['#eef6ff', '#bfe6ff'] },
+  snow: { l: 'Neve', g: 'frio', c: '#ffffff', d: 450, tint: ['#dfe8f5', 0.1, 'screen'], sw: ['#ffffff', '#cfe6ff', '#ffd6ec', '#bfb9b0'] },
+  blizzard: { l: 'Nevasca', g: 'frio', c: '#ffffff', d: 1400, tint: ['#e8eef7', 0.2, 'screen'], haze: 0.28, ws: 0.7, sw: ['#ffffff', '#cfe6ff'] },
+  sun: { l: 'Sol forte', g: 'calor', c: '#fff2c4', d: 60, tint: ['#ffcf6a', 0.16, 'screen'], sw: ['#fff2c4', '#ffd08a', '#ffffff'] },
+  heat: { l: 'Calor do deserto', g: 'calor', c: '#f4d9a6', d: 110, tint: ['#ff9a3c', 0.16, 'screen'], sw: ['#f4d9a6', '#ffb36b'] },
+  sand: { l: 'Tempestade de areia', g: 'calor', c: '#d9a35f', d: 1500, tint: ['#b8793a', 0.3], haze: 0.4, ws: 0.8, sw: ['#d9a35f', '#c97b4a', '#e8d2a4', '#8f8a80'] },
+  wind: { l: 'Ventania', g: 'vento', c: '#ffffff', d: 100, ws: 0.8, sw: ['#ffffff', '#d9822b'] },
+  hurricane: { l: 'Furacão', g: 'vento', c: '#b9c9dc', d: 1500, tint: ['#101824', 0.32], vortex: 1, bolts: 0.5, ws: 0.6, sw: ['#b9c9dc', '#ffffff'] },
+  tornado: { l: 'Tornado', g: 'vento', c: '#8a7f70', d: 900, tint: ['#2a2620', 0.14], vortex: 0.38, ws: 0.6, sw: ['#8a7f70', '#5b5048', '#c9b28f'] },
+  leaves: { l: 'Folhas de outono', g: 'nat', c: '#d9822b', d: 70, sw: ['#d9822b', '#c4452c', '#e3b23c', '#6c9a3a'] },
+  petals: { l: 'Pétalas de cerejeira', g: 'nat', c: '#f6b7cf', d: 110, sw: ['#f6b7cf', '#ffffff', '#ffd1e3'] },
+  fireflies: { l: 'Vaga-lumes', g: 'nat', c: '#d8ff7a', d: 80, tint: ['#0b1420', 0.12], sw: ['#d8ff7a', '#7af0ff', '#ffb36b'] },
+  ash: { l: 'Cinzas', g: 'fogo', c: '#9a9590', d: 350, tint: ['#3a2a22', 0.18], sw: ['#9a9590', '#5b5652', '#d8d2c8'] },
+  embers: { l: 'Brasas', g: 'fogo', c: '#ff8a2a', d: 160, tint: ['#ff5a1f', 0.08, 'screen'], sw: ['#ff8a2a', '#ffd24a', '#7ad8ff', '#a96bff'] },
+  volcano: { l: 'Erupção vulcânica', g: 'fogo', c: '#9a9590', d: 400, tint: ['#5a1a0a', 0.3], mix: 'embers', sw: ['#9a9590', '#5b5652'] },
+  underwater: { l: 'Debaixo d’água', g: 'mar', c: '#cfefff', d: 120, tint: ['#0f5a78', 0.3], caustic: 1, sw: ['#cfefff', '#a6ffd8'] },
+  meteors: { l: 'Chuva de meteoros', g: 'mar', c: '#fff1c9', d: 7, tint: ['#0a1030', 0.2], sw: ['#fff1c9', '#9fd9ff', '#ff9f7a', '#c9a8ff'] },
+  arcane: { l: 'Energia arcana', g: 'magia', c: '#b88cff', d: 180, sw: ['#b88cff', '#7af0ff', '#ffd24a', '#ff7ad1', '#7dff9a'] }
+};
+const WX_EVENTS = [['bolt', 'Relâmpago'], ['quake', 'Terremoto'], ['tsunami', 'Tsunami'], ['meteor', 'Meteoro']];
+const Weather = {
+  P: [], splash: [], last: null, t0: 0, kind: null, color: null, seen: {}, ev: [], flashT: -1e9, bolt: null, nextBolt: 0, glow: new Map(),
+  def() { return { k: 'none', i: 0.6, c: '', wd: 60, ws: 0.25, tint: true, from: 'w', dur: 6, str: 0.6 }; },
+  of(sc) { sc = sc || S.scene; return Object.assign(this.def(), (sc && sc.weather) || {}); },
+  on() { const w = S.scene && S.scene.weather; return !!(w && w.k && w.k !== 'none' && WX[w.k]); },
+  meShow() { return Prefs.get('wxMe', true); },
+  set(patch, quiet) {
+    const sc = S.scene; if (!sc) return;
+    if (!quiet) Hist.push();
+    sc.weather = Object.assign(this.def(), sc.weather || {}, patch); delete sc.weather.ev0;
+    Store.mark(); R.req();
+  },
+  /** Brilho redondo pré-desenhado (vaga-lume, brasa, faísca). */
+  glowOf(color) {
+    let g = this.glow.get(color); if (g) return g;
+    g = document.createElement('canvas'); g.width = g.height = 32; const x = g.getContext('2d'), gr = x.createRadialGradient(16, 16, 0, 16, 16, 16);
+    gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.18, color); gr.addColorStop(0.5, color + '55'); gr.addColorStop(1, color + '00');
+    x.fillStyle = gr; x.fillRect(0, 0, 32, 32); this.glow.set(color, g); return g;
+  },
+  /** Retângulo da cena (e do mapa) na tela, cortado pela janela. */
+  rect(W, H) {
+    const sc = S.scene, m = sc.map, c = R.cam;
+    let X0 = 0, Y0 = 0, X1 = Grid.W(), Y1 = Grid.H();
+    if (m && m.w) { X0 = Math.min(X0, num(m.x)); Y0 = Math.min(Y0, num(m.y)); X1 = Math.max(X1, num(m.x) + m.w); Y1 = Math.max(Y1, num(m.y) + m.h); }
+    if (sc.grid.inf) return { x: 0, y: 0, w: W, h: H };
+    const a = R.w2s(X0, Y0), b = R.w2s(X1, Y1), x = Math.max(0, a.x), y = Math.max(0, a.y), x2 = Math.min(W, b.x), y2 = Math.min(H, b.y);
+    return x2 - x < 4 || y2 - y < 4 ? null : { x, y, w: x2 - x, h: y2 - y };
+  },
+  windV(w) { const a = num(w.wd, 60) * Math.PI / 180, s = clamp(num(w.ws, 0.25), 0, 1); return { x: Math.cos(a) * s, y: Math.sin(a) * s, s }; },
+  /* ---------- partículas ---------- */
+  spawn(p, k, rc, w, fresh) {
+    const r = Math.random, V = this.windV(w);
+    p.k = k; p.ph = r() * TAU; p.a = 0.4 + r() * 0.55; p.t = 0;
+    p.x = rc.x + r() * rc.w; p.y = fresh ? rc.y + r() * rc.h : rc.y - 10 - r() * 40;
+    switch (k) {
+      case 'rain': case 'storm': case 'drizzle': case 'hurricane': {
+        const dz = k === 'drizzle'; p.vy = (dz ? 420 : 950) + r() * (dz ? 200 : 380); p.vx = V.x * (dz ? 260 : 620) + (r() - 0.5) * 20;
+        p.len = dz ? 6 + r() * 6 : 13 + r() * 12; p.gy = rc.y + rc.h * (0.15 + r() * 0.85);
+        if (fresh) p.y = rc.y + r() * rc.h; break;
+      }
+      case 'hail': p.vy = 620 + r() * 260; p.vx = V.x * 300; p.s = 1.1 + r() * 1.4; p.gy = rc.y + rc.h * (0.15 + r() * 0.85); p.b = 0; break;
+      case 'snow': case 'blizzard': { const bz = k === 'blizzard'; p.vy = bz ? 120 + r() * 150 : 30 + r() * 60; p.vx = V.x * (bz ? 520 : 70); p.s = bz ? 0.8 + r() * 1.9 : 1 + r() * 2.4; p.sw = bz ? 8 : 14 + r() * 16; break; }
+      case 'ash': p.vy = 18 + r() * 40; p.vx = V.x * 60; p.s = 1 + r() * 2.2; p.sw = 10 + r() * 14; p.a = 0.35 + r() * 0.45; break;
+      case 'embers': p.y = fresh ? rc.y + r() * rc.h : rc.y + rc.h + 10; p.vy = -(35 + r() * 90); p.vx = V.x * 80 + (r() - 0.5) * 20; p.s = 1.5 + r() * 2.5; p.life = 2 + r() * 4; break;
+      case 'sun': case 'heat': p.vx = (k === 'heat' ? 15 + r() * 35 : (r() - 0.5) * 10) + V.x * 40; p.vy = (r() - 0.5) * 8; p.s = 0.8 + r() * 1.8; p.y = rc.y + r() * rc.h; break;
+      case 'sand': { const dir = V.s > 0.05 ? V : { x: 1, y: 0.1, s: 0.8 }; p.vx = dir.x / Math.max(0.2, dir.s) * (420 + r() * 520); p.vy = dir.y / Math.max(0.2, dir.s) * (420 + r() * 520) + (r() - 0.5) * 40; p.len = 2 + r() * 7; p.y = rc.y + r() * rc.h; p.x = fresh ? p.x : (p.vx > 0 ? rc.x - 10 : rc.x + rc.w + 10); p.cv = r(); break; }
+      case 'wind': { const dir = V.s > 0.05 ? V : { x: 1, y: 0, s: 0.8 }; p.vx = dir.x / Math.max(0.2, dir.s) * (380 + r() * 380); p.vy = dir.y / Math.max(0.2, dir.s) * (380 + r() * 380); p.len = 40 + r() * 110; p.life = 0.8 + r() * 1.4; p.y = rc.y + r() * rc.h; p.leaf = r() < 0.18; p.rot = r() * TAU; p.vr = (r() - 0.5) * 8; break; }
+      case 'leaves': case 'petals': p.vy = 28 + r() * 45; p.vx = V.x * 120; p.s = k === 'petals' ? 2.2 + r() * 2 : 4 + r() * 4; p.rot = r() * TAU; p.vr = (r() - 0.5) * 4; p.sw = 20 + r() * 30; p.cv = r(); break;
+      case 'fireflies': p.y = rc.y + r() * rc.h; p.vx = (r() - 0.5) * 30; p.vy = (r() - 0.5) * 30; p.s = 1.6 + r() * 1.8; p.f = 0.6 + r() * 1.6; break;
+      case 'underwater': p.y = fresh ? rc.y + r() * rc.h : rc.y + rc.h + 10; p.vy = -(30 + r() * 70); p.vx = V.x * 40; p.s = 1.5 + r() * 5; p.sw = 6 + r() * 10; break;
+      case 'arcane': p.y = rc.y + r() * rc.h; p.vy = -(8 + r() * 30); p.vx = (r() - 0.5) * 16 + V.x * 40; p.s = 1.5 + r() * 3; p.f = 1 + r() * 3; p.cv = r(); break;
+      case 'meteors': { const ang = (V.s > 0.05 ? Math.atan2(V.y, V.x) : 0.55) + (r() - 0.5) * 0.25; const sp = 900 + r() * 700; p.vx = Math.cos(ang) * sp; p.vy = Math.abs(Math.sin(ang)) * sp + 150; p.x = rc.x + r() * rc.w * 0.9 - rc.w * 0.2; p.y = rc.y - 20 + r() * rc.h * 0.3; p.len = 110 + r() * 180; p.life = 0.6 + r() * 0.7; p.s = 1.6 + r() * 1.8; if (fresh) p.wait = r() * 5; break; }
+      case 'tornado': { p.rr = undefined; p.s = 1 + r() * 2.6; p.cv = r(); break; }
+    }
+    return p;
+  },
+  /** Quantas partículas para a área e a intensidade. */
+  count(k, rc, i) { const d = (WX[k] || {}).d || 0; return Math.min(isPhone() ? 1000 : 2200, Math.round(d * clamp(i, 0.05, 1) * (rc.w * rc.h) / 1e6 * (isPhone() ? 0.6 : 1))); },
+  vortexC(w) { const cx = Number.isFinite(+w.cx) ? +w.cx : Grid.W() / 2, cy = Number.isFinite(+w.cy) ? +w.cy : Grid.H() / 2; return R.w2s(cx, cy); },
+  /* ---------- desenho por quadro ---------- */
+  draw(ctx, W, H, dpr, now) {
+    const evOn = this.evStep(now);
+    if (!this.on() && !evOn) { if (this.P.length) this.P = []; this.last = null; return false; }
+    if (!S.pv && !this.meShow() && !evOn) return false;
+    const w = this.of(), def = WX[w.k] || WX.none, rc = this.rect(W, H);
+    const t = now / 1000, dt = this.last ? clamp((now - this.last.t) / 1000, 0, 0.06) : 0.016;
+    const anim = S.camp.settings.anim !== false;
+    ctx.save(); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const gmA = S.pv ? 1 : 0.8;
+    if (rc && this.on() && (S.pv || this.meShow())) {
+      ctx.beginPath(); ctx.rect(rc.x, rc.y, rc.w, rc.h); ctx.clip();
+      /* a câmera andou: as partículas acompanham o mapa */
+      if (this.last) { const c = R.cam, L = this.last; if (Math.abs(L.z - c.z) < 1e-6) { const dx = (L.x - c.x) * c.z, dy = (L.y - c.y) * c.z; if (dx || dy) for (const p of this.P) { p.x += dx; p.y += dy; } } }
+      const k = w.k, i = clamp(num(w.i, 0.6), 0.05, 1), col = w.c || def.c, V = this.windV(w);
+      /* tinta do céu */
+      if (def.tint && w.tint !== false) { ctx.globalCompositeOperation = def.tint[2] || 'source-over'; ctx.globalAlpha = def.tint[1] * (0.4 + i * 0.8) * gmA; ctx.fillStyle = def.tint[0]; ctx.fillRect(rc.x, rc.y, rc.w, rc.h); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; }
+      if (def.haze) this.haze(ctx, rc, col, def.haze * i * gmA, t, V, k === 'sand' ? 2.2 : 1.2);
+      if (def.caustic) this.caustic(ctx, rc, t, i * gmA);
+      if (k === 'sun') this.rays(ctx, rc, t, i * gmA);
+      if (k === 'heat') this.waves(ctx, rc, t, i * gmA);
+      if (def.vortex) this.clouds(ctx, rc, w, t, i * gmA, def.vortex, W, H);
+      /* partículas */
+      const kind = def.vortex ? (k === 'tornado' ? 'tornado' : 'hurricane') : k === 'volcano' ? 'ash' : k;
+      if (this.kind !== k || this.color !== col) { this.P = []; this.splash = []; this.kind = k; this.color = col; }
+      const n = this.count(k, rc, i), mix = def.mix ? Math.round(n * 0.35) : 0;
+      while (this.P.length < n) this.P.push(this.spawn({}, this.P.length < n - mix ? kind : def.mix, rc, w, true));
+      if (this.P.length > n) this.P.length = n;
+      this.step(dt * (anim ? 1 : 0), t, rc, w, V, def);
+      this.paint(ctx, rc, col, t, gmA, def, w, W, H);
+      /* raios automáticos */
+      if (def.bolts && anim && now > this.nextBolt) { if (this.nextBolt) this.strike(rc, def.bolts * i); this.nextBolt = now + (2500 + Math.random() * 9000) / Math.max(0.3, i * def.bolts); }
+    }
+    ctx.restore();
+    this.drawEvents(ctx, W, H, dpr, now);
+    this.last = { t: now, x: R.cam.x, y: R.cam.y, z: R.cam.z };
+    return true;
+  },
+  step(dt, t, rc, w, V, def) {
+    const r = Math.random, bot = rc.y + rc.h, right = rc.x + rc.w;
+    const vc = def.vortex ? this.vortexC(w) : null, R0 = def.vortex ? Math.max(rc.w, rc.h) * (def.vortex >= 1 ? 0.9 : 0.42) * (0.6 + num(w.i, 0.6) * 0.6) : 0;
+    for (const p of this.P) {
+      p.t += dt;
+      switch (p.k) {
+        case 'rain': case 'storm': case 'drizzle':
+          p.x += p.vx * dt; p.y += p.vy * dt;
+          if (p.y >= p.gy) { if (this.splash.length < 90 && p.k !== 'drizzle' && r() < 0.6) this.splash.push({ x: p.x, y: p.gy, t: 0 }); this.spawn(p, p.k, rc, w, false); }
+          break;
+        case 'hail':
+          p.x += p.vx * dt; p.y += p.vy * dt;
+          if (!p.b && p.y >= p.gy) { p.b = 1; p.vy = -p.vy * 0.28; p.vx += (r() - 0.5) * 120; p.gy += 30; }
+          else if (p.b && p.vy < 0) p.vy += 1600 * dt; else if (p.b && p.y >= p.gy) this.spawn(p, 'hail', rc, w, false);
+          break;
+        case 'snow': case 'blizzard': case 'ash':
+          p.x += (p.vx + Math.sin(t * 0.9 + p.ph) * p.sw) * dt; p.y += p.vy * dt; if (p.y > bot + 6) this.spawn(p, p.k, rc, w, false); break;
+        case 'embers':
+          p.x += (p.vx + Math.sin(t * 2 + p.ph) * 14) * dt; p.y += p.vy * dt; if (p.y < rc.y - 8 || p.t > p.life) this.spawn(p, 'embers', rc, w, false); break;
+        case 'sun': case 'heat': p.x += p.vx * dt; p.y += (p.vy + Math.sin(t + p.ph) * 4) * dt; break;
+        case 'sand': p.x += p.vx * dt; p.y += (p.vy + Math.sin(t * 6 + p.ph) * 30) * dt; break;
+        case 'wind': p.x += p.vx * dt; p.y += (p.vy + Math.sin(t * 3 + p.ph) * 20) * dt; p.rot += p.vr * dt; if (p.t > p.life) { this.spawn(p, 'wind', rc, w, true); p.t = 0; } break;
+        case 'leaves': case 'petals': p.x += (p.vx + Math.sin(t * 1.3 + p.ph) * p.sw) * dt; p.y += p.vy * dt; p.rot += p.vr * dt; if (p.y > bot + 10) this.spawn(p, p.k, rc, w, false); break;
+        case 'fireflies': p.vx += (r() - 0.5) * 60 * dt; p.vy += (r() - 0.5) * 60 * dt; p.vx *= 0.99; p.vy *= 0.99; p.x += p.vx * dt; p.y += p.vy * dt; break;
+        case 'underwater': p.x += (p.vx + Math.sin(t * 2 + p.ph) * p.sw) * dt; p.y += p.vy * dt; if (p.y < rc.y - 10) this.spawn(p, 'underwater', rc, w, false); break;
+        case 'arcane': p.x += (p.vx + Math.sin(t * 1.5 + p.ph) * 10) * dt; p.y += p.vy * dt; if (p.y < rc.y - 8) { this.spawn(p, 'arcane', rc, w, true); p.y = bot + 4; } break;
+        case 'meteors':
+          if (p.wait > 0) { p.wait -= dt; break; }
+          p.x += p.vx * dt; p.y += p.vy * dt; if (p.t > p.life || p.y > bot + 40) { this.spawn(p, 'meteors', rc, w, true); p.t = 0; p.wait = r() * 6; } break;
+        case 'hurricane': case 'tornado': {
+          if (!vc) break;
+          if (p.rr === undefined || p.rr < 12 || p.rr > R0 * 1.05) { p.rr = (def.vortex >= 1 ? 40 : 8) + Math.sqrt(r()) * R0; p.th = r() * TAU; }
+          const om = (def.vortex >= 1 ? 140 : 260) * (1 + num(w.ws, 0.3)) / (p.rr + 25);
+          p.th += om * dt; p.rr -= p.rr * (def.vortex >= 1 ? 0.06 : 0.2) * dt;
+          const nx = vc.x + Math.cos(p.th) * p.rr, ny = vc.y + Math.sin(p.th) * p.rr * (def.vortex >= 1 ? 1 : 0.85);
+          p.dx = nx - p.x; p.dy = ny - p.y; p.x = nx; p.y = ny; break;
+        }
+      }
+      /* volta pelo outro lado (o mapa é um "toro" para a chuva que anda de lado) */
+      if (p.k !== 'hurricane' && p.k !== 'tornado') {
+        if (p.x < rc.x - 40) p.x += rc.w + 70; else if (p.x > right + 40) p.x -= rc.w + 70;
+        if (p.k === 'fireflies' || p.k === 'sun' || p.k === 'heat' || p.k === 'sand' || p.k === 'wind') { if (p.y < rc.y - 20) p.y += rc.h + 30; else if (p.y > bot + 20) p.y -= rc.h + 30; }
+      }
+    }
+    for (const s of this.splash) s.t += dt; this.splash = this.splash.filter(s => s.t < 0.28);
+  },
+  paint(ctx, rc, col, t, gmA, def, w, W, H) {
+    const P = this.P, k = w.k, i = clamp(num(w.i, 0.6), 0.05, 1);
+    const by = kind => P.filter(p => p.k === kind);
+    const line = (list, lw, alpha, c) => {
+      if (!list.length) return; ctx.strokeStyle = c; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.globalAlpha = alpha * gmA; ctx.beginPath();
+      for (const p of list) { const v = Math.hypot(p.vx, p.vy) || 1, L = p.len || 10; ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.vx / v * L, p.y - p.vy / v * L); }
+      ctx.stroke(); ctx.globalAlpha = 1;
+    };
+    const dots = (list, c, alpha, glowK) => {
+      if (!list.length) return;
+      if (glowK) { const g = this.glowOf(c); ctx.globalCompositeOperation = 'lighter'; for (const p of list) { const a = typeof glowK === 'function' ? glowK(p) : 1; if (a <= 0.01) continue; ctx.globalAlpha = a * alpha * gmA; const s = p.s * 5; ctx.drawImage(g, p.x - s, p.y - s, s * 2, s * 2); } ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; return; }
+      ctx.fillStyle = c; ctx.globalAlpha = alpha * gmA; ctx.beginPath(); for (const p of list) { ctx.moveTo(p.x + p.s, p.y); ctx.arc(p.x, p.y, p.s, 0, TAU); } ctx.fill(); ctx.globalAlpha = 1;
+    };
+    switch (def.vortex ? (k === 'tornado' ? 'tornado' : 'hurricane') : k === 'volcano' ? 'volcano' : k) {
+      case 'rain': case 'storm': line(by(k), k === 'storm' ? 1.35 : 1.15, 0.5, col); break;
+      case 'drizzle': line(by(k), 0.9, 0.38, col); break;
+      case 'hail': dots(by('hail'), col, 0.9); break;
+      case 'snow': case 'blizzard': dots(by(k), col, 0.9); if (k === 'blizzard') line(by(k).filter((p, j) => j % 4 === 0).map(p => ({ x: p.x, y: p.y, vx: p.vx + 1, vy: p.vy, len: 10 })), 1, 0.35, col); break;
+      case 'ash': case 'volcano': dots(by('ash'), col, 0.75); dots(by('embers'), '#ff8a2a', 1, p => 0.6 + 0.4 * Math.sin(t * 9 + p.ph)); break;
+      case 'embers': dots(by('embers'), col, 1, p => (0.55 + 0.45 * Math.sin(t * 9 + p.ph)) * Math.min(1, (p.life - p.t) * 1.5)); break;
+      case 'sun': dots(by('sun'), col, 0.7, p => 0.3 + 0.7 * Math.max(0, Math.sin(t * 1.4 + p.ph))); break;
+      case 'heat': dots(by('heat'), col, 0.55); break;
+      case 'sand': {
+        const L = by('sand'), cs = WX.sand.sw.includes(col) ? WX.sand.sw : [col];
+        for (let j = 0; j < Math.min(3, cs.length); j++) line(L.filter(p => Math.floor(p.cv * 3) === j), 1.4, 0.55, j === 0 ? col : cs[j]);
+        break;
+      }
+      case 'wind': {
+        ctx.lineCap = 'round';
+        for (const p of by('wind')) {
+          const f = Math.sin(Math.PI * clamp(p.t / p.life, 0, 1)); if (f <= 0.02) continue;
+          if (p.leaf) { this.leaf(ctx, p, '#d9822b', f * gmA); continue; }
+          const v = Math.hypot(p.vx, p.vy) || 1, ux = p.vx / v, uy = p.vy / v, L = p.len;
+          ctx.globalAlpha = 0.28 * f * gmA; ctx.strokeStyle = col; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(p.x, p.y);
+          ctx.quadraticCurveTo(p.x - ux * L * 0.5 - uy * 10 * Math.sin(p.ph), p.y - uy * L * 0.5 + ux * 10 * Math.sin(p.ph), p.x - ux * L, p.y - uy * L); ctx.stroke();
+        }
+        ctx.globalAlpha = 1; break;
+      }
+      case 'leaves': case 'petals': { const cs = def.sw.includes(col) ? def.sw : [col]; for (const p of by(k)) this.leaf(ctx, p, cs[Math.floor(p.cv * cs.length)] || col, gmA, k === 'petals'); break; }
+      case 'fireflies': dots(by('fireflies'), col, 1, p => Math.pow(Math.max(0, Math.sin(t * p.f + p.ph)), 3)); break;
+      case 'underwater': {
+        ctx.strokeStyle = col; ctx.lineWidth = 1.1; ctx.globalAlpha = 0.55 * gmA; ctx.beginPath();
+        for (const p of by('underwater')) { ctx.moveTo(p.x + p.s, p.y); ctx.arc(p.x, p.y, p.s, 0, TAU); } ctx.stroke();
+        ctx.fillStyle = '#ffffff'; ctx.globalAlpha = 0.5 * gmA; ctx.beginPath(); for (const p of by('underwater')) { const s = p.s * 0.28; ctx.moveTo(p.x - p.s * 0.35 + s, p.y - p.s * 0.35); ctx.arc(p.x - p.s * 0.35, p.y - p.s * 0.35, s, 0, TAU); } ctx.fill(); ctx.globalAlpha = 1; break;
+      }
+      case 'arcane': {
+        const cs = def.sw.includes(col) ? [col, '#7af0ff'] : [col];
+        ctx.globalCompositeOperation = 'lighter';
+        for (const p of by('arcane')) {
+          const a = Math.pow(Math.max(0, Math.sin(t * p.f + p.ph)), 2) * gmA; if (a < 0.02) continue; const c = cs[p.cv < 0.7 ? 0 : cs.length - 1];
+          ctx.globalAlpha = a * 0.7; const g = this.glowOf(c), s = p.s * 4; ctx.drawImage(g, p.x - s, p.y - s, s * 2, s * 2);
+          ctx.globalAlpha = a; ctx.fillStyle = '#fff'; const q = p.s * 1.8; ctx.beginPath(); ctx.moveTo(p.x, p.y - q); ctx.lineTo(p.x + q * 0.22, p.y - q * 0.22); ctx.lineTo(p.x + q, p.y); ctx.lineTo(p.x + q * 0.22, p.y + q * 0.22); ctx.lineTo(p.x, p.y + q); ctx.lineTo(p.x - q * 0.22, p.y + q * 0.22); ctx.lineTo(p.x - q, p.y); ctx.lineTo(p.x - q * 0.22, p.y - q * 0.22); ctx.closePath(); ctx.fill();
+        }
+        ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; break;
+      }
+      case 'meteors': for (const p of by('meteors')) if (!(p.wait > 0)) this.meteor(ctx, p, col, gmA); break;
+      case 'hurricane': {
+        ctx.strokeStyle = col; ctx.lineWidth = 1.2; ctx.lineCap = 'round'; ctx.globalAlpha = 0.5 * gmA; ctx.beginPath();
+        for (const p of by('hurricane')) { if (p.dx === undefined) continue; const v = Math.hypot(p.dx, p.dy) || 1, L = Math.min(26, 6 + v * 1.6); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.dx / v * L, p.y - p.dy / v * L); }
+        ctx.stroke(); ctx.globalAlpha = 1; break;
+      }
+      case 'tornado': {
+        const cs = def.sw.includes(col) ? def.sw : [col];
+        for (let j = 0; j < cs.length; j++) { const L = by('tornado').filter(p => Math.floor(p.cv * cs.length) === j); ctx.fillStyle = cs[j]; ctx.globalAlpha = 0.75 * gmA; ctx.beginPath(); for (const p of L) { ctx.moveTo(p.x + p.s, p.y); ctx.arc(p.x, p.y, p.s, 0, TAU); } ctx.fill(); }
+        ctx.globalAlpha = 1; break;
+      }
+    }
+    /* respingos */
+    if (this.splash.length) {
+      ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.beginPath();
+      for (const s of this.splash) { const f = s.t / 0.28, rr = 1 + f * 5; ctx.moveTo(s.x + rr, s.y); ctx.ellipse(s.x, s.y, rr, rr * 0.4, 0, 0, TAU); }
+      ctx.globalAlpha = 0.35 * gmA; ctx.stroke(); ctx.globalAlpha = 1;
+    }
+  },
+  leaf(ctx, p, c, a, petal) {
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(1, 0.55 + 0.45 * Math.abs(Math.sin(p.rot * 1.7)));
+    ctx.globalAlpha = 0.9 * a; ctx.fillStyle = c; const s = p.s || 4; ctx.beginPath();
+    if (petal) ctx.ellipse(0, 0, s, s * 0.6, 0, 0, TAU); else { ctx.moveTo(-s, 0); ctx.quadraticCurveTo(0, -s * 0.8, s, 0); ctx.quadraticCurveTo(0, s * 0.8, -s, 0); }
+    ctx.fill(); ctx.restore();
+  },
+  meteor(ctx, p, c, a) {
+    const v = Math.hypot(p.vx, p.vy) || 1, ux = p.vx / v, uy = p.vy / v, f = Math.min(1, p.t * 6) * Math.max(0, 1 - p.t / p.life);
+    const g = ctx.createLinearGradient(p.x, p.y, p.x - ux * p.len, p.y - uy * p.len); g.addColorStop(0, c); g.addColorStop(1, c + '00');
+    ctx.globalAlpha = f * a; ctx.strokeStyle = g; ctx.lineWidth = p.s * 1.4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - ux * p.len, p.y - uy * p.len); ctx.stroke();
+    ctx.globalCompositeOperation = 'lighter'; const gl = this.glowOf(c), s = p.s * 7; ctx.drawImage(gl, p.x - s, p.y - s, s * 2, s * 2); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+  },
+  /* ---------- camadas de atmosfera ---------- */
+  haze(ctx, rc, col, a, t, V, sp) {
+    const tex = Mist.noise(col), p = ctx.createPattern(tex, 'repeat'); if (!p) return;
+    const dir = V.s > 0.05 ? V : { x: 1, y: 0.1, s: 1 }, z = 3.2, ox = dir.x / Math.max(0.2, dir.s) * t * 160 * sp, oy = dir.y / Math.max(0.2, dir.s) * t * 160 * sp;
+    if (p.setTransform) p.setTransform(new DOMMatrix().translateSelf(ox, oy).scaleSelf(z, z));
+    ctx.globalAlpha = a; ctx.fillStyle = p; ctx.fillRect(rc.x, rc.y, rc.w, rc.h);
+    if (p.setTransform) p.setTransform(new DOMMatrix().translateSelf(ox * 1.7 + 90, oy * 1.7 + 40).rotateSelf(31).scaleSelf(1.6, 1.6));
+    ctx.globalAlpha = a * 0.6; ctx.fillRect(rc.x, rc.y, rc.w, rc.h); ctx.globalAlpha = 1;
+  },
+  caustic(ctx, rc, t, a) {
+    const tex = Mist.noise('#bff6ff'), p = ctx.createPattern(tex, 'repeat'); if (!p) return;
+    ctx.globalCompositeOperation = 'screen';
+    for (const [z, sx, sy, al] of [[1.4, 14, 9, 0.16], [0.9, -11, 16, 0.12]]) { if (p.setTransform) p.setTransform(new DOMMatrix().translateSelf(t * sx, t * sy).scaleSelf(z, z)); ctx.globalAlpha = al * a; ctx.fillStyle = p; ctx.fillRect(rc.x, rc.y, rc.w, rc.h); }
+    ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+  },
+  rays(ctx, rc, t, a) {
+    const ox = rc.x - rc.w * 0.1, oy = rc.y - rc.h * 0.25, L = Math.hypot(rc.w, rc.h) * 1.3;
+    ctx.globalCompositeOperation = 'screen';
+    for (let j = 0; j < 6; j++) {
+      const ang = 0.35 + j * 0.16 + Math.sin(t * 0.15 + j) * 0.03, wd = 0.035 + (j % 3) * 0.018, al = (0.06 + 0.04 * Math.sin(t * 0.5 + j * 1.7)) * a;
+      const g = ctx.createLinearGradient(ox, oy, ox + Math.cos(ang) * L, oy + Math.sin(ang) * L); g.addColorStop(0, `rgba(255,236,180,${al * 2})`); g.addColorStop(1, 'rgba(255,236,180,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox + Math.cos(ang - wd) * L, oy + Math.sin(ang - wd) * L); ctx.lineTo(ox + Math.cos(ang + wd) * L, oy + Math.sin(ang + wd) * L); ctx.closePath(); ctx.fill();
+    }
+    ctx.globalCompositeOperation = 'source-over';
+  },
+  waves(ctx, rc, t, a) {
+    ctx.strokeStyle = '#fff3dc'; ctx.lineWidth = 1.2;
+    for (let j = 0; j < 9; j++) {
+      const y0 = rc.y + ((j / 9 + t * 0.03) % 1) * rc.h, fade = Math.sin(Math.PI * ((y0 - rc.y) / rc.h));
+      ctx.globalAlpha = 0.07 * a * fade; ctx.beginPath();
+      for (let x = rc.x; x <= rc.x + rc.w; x += 14) { const y = y0 + Math.sin(x * 0.02 + t * 2 + j) * 4; if (x === rc.x) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  },
+  clouds(ctx, rc, w, t, a, size, W, H) {
+    const c = this.vortexC(w), tex = Mist.noise(size >= 1 ? '#c9d3e0' : '#8a7f70');
+    const q = 0.5, cw = Math.max(1, Math.ceil(W * q)), ch = Math.max(1, Math.ceil(H * q));
+    if (!this.cc) this.cc = document.createElement('canvas'); const C = this.cc; if (C.width !== cw) C.width = cw; if (C.height !== ch) C.height = ch;
+    const x = C.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.clearRect(0, 0, cw, ch);
+    const p = x.createPattern(tex, 'repeat'); if (!p) return;
+    const Rr = Math.max(rc.w, rc.h) * (size >= 1 ? 0.95 : 0.4) * q;
+    x.translate(c.x * q, c.y * q);
+    for (const [sp, al, z] of [[0.35, 0.75, 1.5], [0.6, 0.45, 0.9]]) {
+      x.save(); x.rotate(t * sp * (size >= 1 ? 0.5 : 1.8)); if (p.setTransform) p.setTransform(new DOMMatrix().scaleSelf(z, z)); x.fillStyle = p; x.globalAlpha = al; x.fillRect(-Rr, -Rr, Rr * 2, Rr * 2); x.restore();
+    }
+    /* olho limpo no meio, borda suave */
+    const m = x.createRadialGradient(0, 0, Rr * (size >= 1 ? 0.06 : 0.02), 0, 0, Rr);
+    m.addColorStop(0, 'rgba(0,0,0,0)'); m.addColorStop(size >= 1 ? 0.16 : 0.1, 'rgba(0,0,0,1)'); m.addColorStop(0.8, 'rgba(0,0,0,.7)'); m.addColorStop(1, 'rgba(0,0,0,0)');
+    x.globalCompositeOperation = 'destination-in'; x.fillStyle = m; x.fillRect(-Rr, -Rr, Rr * 2, Rr * 2); x.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = a; ctx.drawImage(C, 0, 0, cw, ch, 0, 0, W, H); ctx.globalAlpha = 1;
+  },
+  /* ---------- raios ---------- */
+  strike(rc, k) {
+    if (!rc) return; const r = Math.random, x0 = rc.x + r() * rc.w, y1 = rc.y + rc.h * (0.35 + r() * 0.5), pts = [[x0, rc.y - 10]], br = [];
+    let x = x0, y = rc.y - 10; while (y < y1) { y += 18 + r() * 34; x += (r() - 0.5) * 60; pts.push([x, y]); if (r() < 0.22) { const b = [[x, y]]; let bx = x, by = y; for (let j = 0; j < 4; j++) { by += 14 + r() * 24; bx += (r() - 0.5) * 70 + (r() < 0.5 ? -18 : 18); b.push([bx, by]); } br.push(b); } }
+    this.bolt = { pts, br, t: performance.now() }; this.flashT = performance.now(); this.flashK = clamp(k, 0.3, 1);
+  },
+  /* ---------- eventos para a mesa toda ---------- */
+  fire(k) {
+    const w = this.of(), sc = S.scene; if (!sc) return;
+    const ev = { id: uid('wx'), k, from: w.from || 'w', dur: clamp(num(w.dur, 6), 2, 20), str: clamp(num(w.str, 0.6), 0.1, 1), ts: Date.now() };
+    sc.weather = Object.assign(this.def(), sc.weather || {}, { ev }); this.seen[sc.id] = ev.id; this.play(ev);
+    if (k === 'bolt' && typeof Light !== 'undefined') Light.flash(); else Store.mark();
+  },
+  /** Confere se chegou um evento novo da mesa (o primeiro que se vê só é anotado). */
+  check() {
+    const sc = S.scene, ev = sc && sc.weather && sc.weather.ev; if (!ev || !ev.id) return;
+    if (this.seen[sc.id] === undefined) { this.seen[sc.id] = ev.id; if (Date.now() - num(ev.ts) < 8000) this.play(ev); return; }
+    if (this.seen[sc.id] !== ev.id) { this.seen[sc.id] = ev.id; this.play(ev); }
+  },
+  play(ev) {
+    const now = performance.now(), e = Object.assign({}, ev, { t0: now });
+    if (ev.k === 'bolt') { const rc = this.rect(R.W, R.H) || { x: 0, y: 0, w: R.W, h: R.H }; this.strike(rc, 1); e.dur = 1.2; }
+    if (ev.k === 'tsunami') e.dur = 7.5;
+    if (ev.k === 'meteor') { e.dur = 3.2; e.seed = Math.random(); }
+    if (ev.k === 'quake') { e.cracks = this.cracks(); e.dust = []; }
+    this.ev.push(e); try { if (navigator.vibrate && ev.k !== 'bolt') navigator.vibrate(ev.k === 'quake' ? [80, 40, 120, 40, 80] : [60, 40, 60]); } catch { /* ok */ }
+    R.req();
+  },
+  cracks() {
+    const c = R.s2w(R.W / 2, R.H / 2), gs = S.scene.grid.size, out = [], r = Math.random;
+    for (let j = 0; j < 4; j++) {
+      let x = c.x + (r() - 0.5) * R.W / R.cam.z * 0.6, y = c.y + (r() - 0.5) * R.H / R.cam.z * 0.6, a = r() * TAU; const pts = [x, y];
+      for (let s = 0; s < 9; s++) { a += (r() - 0.5) * 0.9; x += Math.cos(a) * gs * (0.4 + r() * 0.5); y += Math.sin(a) * gs * (0.4 + r() * 0.5); pts.push(x, y); }
+      out.push(pts);
+    }
+    return out;
+  },
+  /** Avança os eventos; devolve true se algum ainda está acontecendo. */
+  evStep(now) {
+    this.check();
+    this.ev = this.ev.filter(e => (now - e.t0) / 1000 < num(e.dur, 6) + (e.k === 'quake' ? 3 : 0.2));
+    const q = this.ev.find(e => e.k === 'quake' || e.k === 'tsunami'), cv = R.cv;
+    if (q && S.camp.settings.anim !== false) {
+      const s = (now - q.t0) / 1000, D = num(q.dur, 6), env = q.k === 'tsunami' ? Math.max(0, Math.sin(Math.PI * clamp((s - 1.2) / 3.2, 0, 1))) * 0.5 : s < D ? Math.min(1, s * 2) * Math.min(1, (D - s) * 0.8) : 0;
+      const A = (q.k === 'tsunami' ? 9 : 16) * num(q.str, 0.6) * env;
+      cv.style.transform = A > 0.2 ? `translate(${(Math.sin(now * 0.061) + Math.sin(now * 0.037)) * A * 0.5}px,${(Math.sin(now * 0.053 + 1) + Math.sin(now * 0.029)) * A * 0.5}px)` : '';
+    } else if (cv.style.transform) cv.style.transform = '';
+    return this.ev.length > 0 || now - this.flashT < 900;
+  },
+  drawEvents(ctx, W, H, dpr, now) {
+    ctx.save(); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    /* clarão e raio */
+    const fe = (now - this.flashT) / 1000;
+    if (fe >= 0 && fe < 0.9) {
+      const k = this.flashK || 1, f = (Math.max(0, 1 - Math.abs(fe - 0.04) / 0.07) + Math.max(0, 1 - Math.abs(fe - 0.26) / 0.1) * 0.7 + Math.max(0, 1 - (fe - 0.3) / 0.6) * 0.18 * (fe > 0.3 ? 1 : 0)) * k;
+      ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = `rgba(215,228,255,${Math.min(0.8, 0.55 * f)})`; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = 'source-over';
+      const b = this.bolt;
+      if (b && fe < 0.45) {
+        const a = fe < 0.12 ? 1 : Math.max(0, 1 - (fe - 0.12) / 0.33);
+        for (const [lw, c, al] of [[9, 'rgba(160,190,255,.25)', 1], [3.2, '#eef4ff', 1], [1.4, '#ffffff', 1]]) {
+          ctx.strokeStyle = c; ctx.lineWidth = lw; ctx.lineJoin = 'round'; ctx.globalAlpha = a * al; ctx.beginPath();
+          b.pts.forEach(([x, y], j) => j ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+          for (const br of b.br) br.forEach(([x, y], j) => j ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      }
+    }
+    const rc = this.rect(W, H); if (rc && this.ev.some(e => e.k === 'tsunami' || e.k === 'meteor')) { ctx.beginPath(); ctx.rect(rc.x, rc.y, rc.w, rc.h); ctx.clip(); }
+    for (const e of this.ev) {
+      const s = (now - e.t0) / 1000;
+      if (e.k === 'tsunami') this.tsunami(ctx, W, H, s, e);
+      else if (e.k === 'quake') this.quake(ctx, W, H, s, e, dpr);
+      else if (e.k === 'meteor') this.bigMeteor(ctx, W, H, s, e);
+    }
+    ctx.restore();
+  },
+  tsunami(ctx, W, H, s, e) {
+    const ang = { w: 0, e: Math.PI, n: Math.PI / 2, s: -Math.PI / 2 }[e.from || 'w'] || 0, L = Math.hypot(W, H), T = 3.6;
+    const p = s / T, front = -L * 0.65 + p * L * 1.5, fade = s > T ? Math.max(0, 1 - (s - T) / 3.6) : 1;
+    ctx.save(); ctx.translate(W / 2, H / 2); ctx.rotate(ang);
+    const wav = y => front + Math.sin(y * 0.012 + s * 3) * 26 + Math.sin(y * 0.031 - s * 5) * 12 + Math.sin(y * 0.005 + 1.3) * 40;
+    /* massa d'água atrás da frente */
+    const g = ctx.createLinearGradient(front - L * 0.9, 0, front, 0);
+    g.addColorStop(0, `rgba(10,52,84,${0.62 * fade * num(e.str, 0.6) + 0.12 * fade})`); g.addColorStop(0.85, `rgba(24,96,140,${0.5 * fade})`); g.addColorStop(1, `rgba(120,200,230,${0.55 * fade})`);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-L, -L / 2 - 20);
+    for (let y = -L / 2 - 20; y <= L / 2 + 20; y += 16) ctx.lineTo(Math.min(wav(y), L), y);
+    ctx.lineTo(-L, L / 2 + 20); ctx.closePath(); ctx.fill();
+    /* espuma na crista */
+    if (p < 1.25) {
+      for (const [o, lw, al] of [[0, 16, 0.85], [-22, 6, 0.55], [-48, 3, 0.4]]) {
+        ctx.strokeStyle = `rgba(240,250,255,${al * fade})`; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.beginPath();
+        for (let y = -L / 2 - 20; y <= L / 2 + 20; y += 12) { const x = wav(y) + o + Math.sin(y * 0.09 + s * 9) * 5; if (y === -L / 2 - 20) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
+        ctx.stroke();
+      }
+      ctx.fillStyle = `rgba(255,255,255,${0.7 * fade})`; ctx.beginPath();
+      for (let j = 0; j < 140; j++) { const y = -L / 2 + ((j * 97.3) % L), x = wav(y) + 8 + ((j * 53.1 + s * 400) % 90), r = 1 + (j % 4); ctx.moveTo(x + r, y); ctx.arc(x, y + Math.sin(j + s * 6) * 8, r, 0, TAU); }
+      ctx.fill();
+    }
+    ctx.restore();
+  },
+  quake(ctx, W, H, s, e, dpr) {
+    const D = num(e.dur, 6), a = s < D ? 1 : Math.max(0, 1 - (s - D) / 3);
+    /* rachaduras no chão (no mundo) */
+    ctx.save(); const k = dpr * R.cam.z; ctx.setTransform(k, 0, 0, k, -R.cam.x * k, -R.cam.y * k);
+    const grow = clamp(s / Math.min(2.5, D * 0.5), 0, 1);
+    for (const pts of e.cracks || []) {
+      const n = Math.max(2, Math.floor(pts.length / 2 * grow)) * 2;
+      for (const [lw, c] of [[6 / R.cam.z, 'rgba(20,14,10,.55)'], [2.2 / R.cam.z, 'rgba(8,6,4,.9)']]) { ctx.strokeStyle = c; ctx.globalAlpha = a; ctx.lineWidth = lw; ctx.lineJoin = 'round'; ctx.beginPath(); for (let j = 0; j < n; j += 2) j ? ctx.lineTo(pts[j], pts[j + 1]) : ctx.moveTo(pts[j], pts[j + 1]); ctx.stroke(); }
+    }
+    ctx.restore();
+    /* poeira caindo */
+    if (s < D) { const r = Math.random; for (let j = 0; j < 4 * num(e.str, 0.6); j++) if (e.dust.length < 260) e.dust.push({ x: r() * W, y: -5, vy: 60 + r() * 120, s: 0.8 + r() * 2, t: 0 }); }
+    ctx.fillStyle = '#b9a58a'; ctx.globalAlpha = 0.6 * a; ctx.beginPath();
+    for (const d of e.dust) { d.t += 0.016; d.y += d.vy * 0.016; if (d.y < H) { ctx.moveTo(d.x + d.s, d.y); ctx.arc(d.x, d.y, d.s, 0, TAU); } }
+    ctx.fill(); ctx.globalAlpha = 1; e.dust = e.dust.filter(d => d.y < H);
+  },
+  bigMeteor(ctx, W, H, s, e) {
+    const T = 1.4, p = clamp(s / T, 0, 1), r = e.seed || 0.5, sx = W * (0.05 + r * 0.3), sy = -60, ex = W * (0.45 + r * 0.35), ey = H * (0.45 + (1 - r) * 0.2);
+    if (p < 1) {
+      const x = sx + (ex - sx) * p, y = sy + (ey - sy) * p, ux = (ex - sx), uy = (ey - sy), l = Math.hypot(ux, uy), L = 260;
+      const g = ctx.createLinearGradient(x, y, x - ux / l * L, y - uy / l * L); g.addColorStop(0, '#fff3c9'); g.addColorStop(0.3, '#ff9b4a'); g.addColorStop(1, 'rgba(255,120,40,0)');
+      ctx.strokeStyle = g; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - ux / l * L, y - uy / l * L); ctx.stroke();
+      ctx.globalCompositeOperation = 'lighter'; const gl = this.glowOf('#ffb35a'); ctx.drawImage(gl, x - 40, y - 40, 80, 80); ctx.globalCompositeOperation = 'source-over';
+    } else {
+      const q = (s - T) / (num(e.dur, 3.2) - T), rr = 20 + q * 220;
+      ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = `rgba(255,210,150,${Math.max(0, 0.7 - q * 0.9)})`; ctx.fillRect(0, 0, W, H);
+      ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = `rgba(255,190,120,${Math.max(0, 0.9 - q)})`; ctx.lineWidth = 6 * (1 - q) + 1; ctx.beginPath(); ctx.arc(ex, ey, rr, 0, TAU); ctx.stroke();
+    }
+  },
+  /* ---------- ferramenta ---------- */
+  opts() {
+    const w = this.of(), def = WX[w.k] || WX.none, col = w.c || def.c || '#ffffff';
+    const dirs = [[0, '→'], [45, '↘'], [90, '↓'], [135, '↙'], [180, '←'], [225, '↖'], [270, '↑'], [315, '↗']];
+    const groups = WX_GROUPS.map(([g, l]) => `<optgroup label="${esc(l)}">${Object.entries(WX).filter(([, v]) => v.g === g).map(([k, v]) => `<option value="${k}" ${k === w.k ? 'selected' : ''}>${esc(v.l)}</option>`).join('')}</optgroup>`).join('');
+    const quick = [['none', 'Limpo'], ['rain', 'Chuva'], ['storm', 'Tempestade'], ['snow', 'Neve'], ['sun', 'Sol'], ['sand', 'Areia'], ['hurricane', 'Furacão']];
+    return `<select data-wx="k" aria-label="Clima" style="width:auto;height:30px;max-width:200px"><option value="none" ${w.k === 'none' ? 'selected' : ''}>Céu limpo</option>${groups}</select>
+      <span class="wxq hide-m">${quick.map(([k, l]) => `<button class="chip" data-o="wxk" data-k="${k}" aria-pressed="${w.k === k}">${esc(l)}</button>`).join('')}</span><span class="sep"></span>
+      <label class="row nowrap" title="Intensidade"><span class="lbl">Força</span><input type="range" min="0.05" max="1" step="0.05" value="${esc(w.i)}" data-wx="i" style="width:80px" aria-label="Intensidade"></label>
+      <label class="row nowrap" title="Direção do vento"><span class="lbl">Vento</span><select data-wx="wd" style="width:auto;height:30px">${optHTML(dirs, Math.round(num(w.wd, 60) / 45) * 45 % 360)}</select></label>
+      <input type="range" min="0" max="1" step="0.05" value="${esc(w.ws)}" data-wx="ws" style="width:70px" aria-label="Força do vento" title="Força do vento"><span class="sep"></span>
+      ${(def.sw || []).map(c => `<button class="swatch" style="background:${c}" aria-pressed="${col === c}" data-o="wxc" data-c="${c}" title="${c}" aria-label="Cor ${c}"></button>`).join('')}<input type="color" class="swpick" value="${esc(col)}" data-wx="c" aria-label="Outra cor" title="Escolher outra cor">
+      <button class="btn sm ${w.tint !== false ? '' : 'ghost'}" aria-pressed="${w.tint !== false}" data-o="wxtint" title="Escurece ou colore o mapa conforme o clima">Colorir o mapa</button>
+      ${def.vortex ? '<span class="hint">toque no mapa para pôr o centro</span>' : ''}<span class="sep"></span>
+      <span class="lbl">Eventos</span>${WX_EVENTS.map(([k, l]) => `<button class="btn sm" data-o="wxev" data-k="${k}">${esc(l)}</button>`).join('')}
+      <label class="row nowrap" title="De onde vem o tsunami"><select data-wx="from" style="width:auto;height:30px" aria-label="Tsunami vem de">${optHTML([['w', 'do oeste'], ['e', 'do leste'], ['n', 'do norte'], ['s', 'do sul']], w.from || 'w')}</select></label>
+      <label class="row nowrap" title="Duração e força do terremoto"><input type="range" min="0.1" max="1" step="0.05" value="${esc(w.str)}" data-wx="str" style="width:60px" aria-label="Força do terremoto"></label>
+      <button class="btn sm ghost" aria-pressed="${this.meShow()}" data-o="wxme" title="Ver o clima na sua tela (os jogadores sempre veem)">${this.meShow() ? 'Vendo' : 'Escondido para mim'}</button>`;
+  },
+  click(k, b) {
+    switch (k) {
+      case 'wxk': this.set({ k: b.dataset.k, c: '' }); if (b.dataset.k !== 'none') UI.toast(`${WX[b.dataset.k].l} na cena`); return true;
+      case 'wxc': this.set({ c: b.dataset.c }, true); return true;
+      case 'wxtint': this.set({ tint: !(this.of().tint !== false) }, true); return true;
+      case 'wxev': this.fire(b.dataset.k); return true;
+      case 'wxme': Prefs.set('wxMe', !this.meShow()); return true;
+    }
+    return false;
+  },
+  input(el) {
+    const k = el.dataset.wx; if (!k) return false;
+    if (k === 'k') { this.set({ k: el.value, c: '' }); UI.opts(); return true; }
+    if (k === 'c' || k === 'from') { this.set({ [k]: el.value }, true); return true; }
+    this.set({ [k]: num(el.value, 0) }, true); return true;
+  }
+};
+
+Tools.def('weather', {
+  down(d) { const w = Weather.of(); d.mode = 'none'; if (WX[w.k] && WX[w.k].vortex) { Weather.set({ cx: Math.round(d.wx), cy: Math.round(d.wy) }); } },
+  hover() { R.cv.style.cursor = WX[Weather.of().k] && WX[Weather.of().k].vortex ? 'crosshair' : 'default'; }
+});
+/* ============================================================
+   Paredes livres e régua melhor.
+   Paredes: ponto a ponto, traço à mão livre, sala retangular, sala
+   redonda e "ajustar" (arrastar pontas e paredes). Grade ou livre
+   (Ctrl inverte), ímã nas pontas e nas paredes, Shift trava ângulos.
+   Régua: no grid, livre ou raio; distância de cada trecho, total,
+   partindo do centro do token e visível para a mesa toda.
+   ============================================================ */
+const WallEd = {
+  /** Ponta (todas as pontas no mesmo lugar) ou parede inteira sob o ponteiro. */
+  hit(x, y) {
+    const tol = 11 / R.cam.z, W = S.scene.walls; let best = null, bd = tol;
+    for (const w of W) for (const e of [1, 2]) { const d = Math.hypot(w['x' + e] - x, w['y' + e] - y); if (d < bd) { bd = d; best = { x: w['x' + e], y: w['y' + e] }; } }
+    if (best) return { t: 'pt', x0: best.x, y0: best.y, refs: this.at(best.x, best.y) };
+    const w = W.find(k => distSeg(x, y, k.x1, k.y1, k.x2, k.y2) <= tol * 0.8); if (!w) return null;
+    return { t: 'seg', w, x0: x, y0: y, o: [w.x1, w.y1, w.x2, w.y2], refs: [...this.at(w.x1, w.y1), ...this.at(w.x2, w.y2)].filter(r => r[0] !== w) };
+  },
+  at(x, y) { const out = []; for (const w of S.scene.walls) for (const e of [1, 2]) if (Math.abs(w['x' + e] - x) < 0.6 && Math.abs(w['y' + e] - y) < 0.6) out.push([w, e]); return out; },
+  drag(d, p, free) {
+    const h = d.we;
+    if (h.t === 'pt') { const s = Tools.wallSnap(p.x, p.y, free, new Set(h.refs.map(r => r[0]))); for (const [w, e] of h.refs) { w['x' + e] = s.x; w['y' + e] = s.y; } }
+    else {
+      const a = Tools.wallSnap(h.o[0] + p.x - h.x0, h.o[1] + p.y - h.y0, free, new Set([h.w, ...h.refs.map(r => r[0])])), dx = a.x - h.o[0], dy = a.y - h.o[1];
+      const w = h.w, ox1 = w.x1, oy1 = w.y1, ox2 = w.x2, oy2 = w.y2;
+      w.x1 = h.o[0] + dx; w.y1 = h.o[1] + dy; w.x2 = h.o[2] + dx; w.y2 = h.o[3] + dy;
+      for (const [k, e] of h.refs) { if (Math.abs(k['x' + e] - ox1) < 0.6 && Math.abs(k['y' + e] - oy1) < 0.6) { k['x' + e] = w.x1; k['y' + e] = w.y1; } else if (Math.abs(k['x' + e] - ox2) < 0.6 && Math.abs(k['y' + e] - oy2) < 0.6) { k['x' + e] = w.x2; k['y' + e] = w.y2; } }
+    }
+    Vision.bump(); R.req();
+  },
+  /** Trava o ângulo de b em relação a a em passos de 15°. */
+  angle(a, b) { const ang = Math.atan2(b.y - a.y, b.x - a.x), st = Math.PI / 12, q = Math.round(ang / st) * st, L = Math.hypot(b.x - a.x, b.y - a.y); return { x: a.x + Math.cos(q) * L, y: a.y + Math.sin(q) * L }; },
+  addPoly(pts, closed, door) {
+    const n = pts.length / 2; if (n < 2) return 0; let c = 0;
+    for (let i = 0; i < n - 1; i++) if (Math.hypot(pts[i * 2 + 2] - pts[i * 2], pts[i * 2 + 3] - pts[i * 2 + 1]) > 1) { Walls.add(pts[i * 2], pts[i * 2 + 1], pts[i * 2 + 2], pts[i * 2 + 3], door); c++; }
+    if (closed && n > 2) { Walls.add(pts[(n - 1) * 2], pts[(n - 1) * 2 + 1], pts[0], pts[1], door); c++; }
+    return c;
+  }
+};
+
+/* ímã: pontas, depois a própria parede (para fazer um T), depois o grid se estiver em "grade" */
+Tools.wallSnap = function (x, y, free, skip) {
+  const tol = 12 / R.cam.z; let best = null, bd = tol;
+  for (const w of S.scene.walls) { if (skip && skip.has(w)) continue; for (const [px, py] of [[w.x1, w.y1], [w.x2, w.y2]]) { const dd = Math.hypot(px - x, py - y); if (dd < bd) { bd = dd; best = { x: px, y: py }; } } }
+  if (best) return best;
+  const gridMode = (S.sub.wsnap || 'grid') === 'grid', useGrid = gridMode ? !free : !!free;
+  if (useGrid && S.scene.grid.snap && S.scene.grid.type !== 'none') return Grid.snap(x, y, 'vertex');
+  let bs = null, bsd = tol * 0.7;
+  for (const w of S.scene.walls) {
+    if (skip && skip.has(w)) continue;
+    const dx = w.x2 - w.x1, dy = w.y2 - w.y1, l2 = dx * dx + dy * dy; if (!l2) continue;
+    const t = clamp(((x - w.x1) * dx + (y - w.y1) * dy) / l2, 0, 1), px = w.x1 + t * dx, py = w.y1 + t * dy, dd = Math.hypot(px - x, py - y);
+    if (dd < bsd) { bsd = dd; bs = { x: px, y: py }; }
+  }
+  return bs || { x, y };
+};
+
+Tools.def('walls', {
+  down(d) {
+    const sub = S.sub.wall || 'wall';
+    if (sub === 'erase') { d.mode = 'werase'; Walls.eraseAt(d.wx, d.wy, d); return; }
+    const door = Input.hitDoor(d.wx, d.wy);
+    if (sub === 'toggle') { d.mode = 'none'; if (door) Walls.toggleDoor(door); return; }
+    if (sub === 'edit') { const h = WallEd.hit(d.wx, d.wy); if (h) { Hist.push(); d.mode = 'wedit'; d.we = h; } else d.mode = 'none'; return; }
+    const p = Tools.wallSnap(d.wx, d.wy, d.ctrl);
+    if (sub === 'rect') { d.mode = 'wrect'; d.p0 = p; d.wrect = { x: p.x, y: p.y, w: 0, h: 0 }; return; }
+    if (sub === 'circ') { d.mode = 'wcirc'; d.p0 = p; d.wcirc = { x: p.x, y: p.y, r: 0 }; return; }
+    if (sub === 'pen') { d.mode = 'wpen'; d.wpen = [p.x, p.y]; return; }
+    d.mode = 'wall'; d.p0 = p;
+  },
+  move(d, w, e) {
+    const free = e && (e.ctrlKey || e.metaKey), sh = e && e.shiftKey;
+    if (d.mode === 'werase') { Walls.eraseAt(w.x, w.y, d); return; }
+    if (d.mode === 'wedit') { WallEd.drag(d, w, free); return; }
+    if (d.mode === 'wpen') { const P = d.wpen, n = P.length; if (Math.hypot(w.x - P[n - 2], w.y - P[n - 1]) > 4 / R.cam.z) P.push(w.x, w.y); R.req(); return; }
+    let p = Tools.wallSnap(w.x, w.y, free);
+    if (d.mode === 'wrect') d.wrect = { x: Math.min(d.p0.x, p.x), y: Math.min(d.p0.y, p.y), w: Math.abs(p.x - d.p0.x), h: Math.abs(p.y - d.p0.y) };
+    else if (d.mode === 'wcirc') d.wcirc = { x: d.p0.x, y: d.p0.y, r: Math.hypot(p.x - d.p0.x, p.y - d.p0.y) };
+    else if (d.mode === 'wall') { if (sh) p = WallEd.angle(d.p0, p); d.wseg = { x1: d.p0.x, y1: d.p0.y, x2: p.x, y2: p.y, door: S.sub.wall === 'door' }; }
+    R.req();
+  },
+  up(d, w, e) {
+    const free = e && (e.ctrlKey || e.metaKey), door = S.sub.wall === 'door';
+    let p = Tools.wallSnap(w.x, w.y, free);
+    if (d.mode === 'werase') { if (d.erased) Store.mark(); return; }
+    if (d.mode === 'wedit') { d.we = null; Vision.bump(); Store.mark(); R.req(); return; }
+    if (d.mode === 'wrect') {
+      const r = d.wrect; d.wrect = null;
+      if (r && r.w > 2 && r.h > 2) { Hist.push(); WallEd.addPoly([r.x, r.y, r.x + r.w, r.y, r.x + r.w, r.y + r.h, r.x, r.y + r.h], true); Vision.bump(); Store.mark(); }
+      R.req(); return;
+    }
+    if (d.mode === 'wcirc') {
+      const c = d.wcirc; d.wcirc = null;
+      if (c && c.r > 6) {
+        const gs = S.scene.grid.size, n = clamp(Math.round(TAU * c.r / (gs * 0.6)), 10, 72), pts = [];
+        for (let i = 0; i < n; i++) { const a = i / n * TAU; pts.push(c.x + Math.cos(a) * c.r, c.y + Math.sin(a) * c.r); }
+        Hist.push(); WallEd.addPoly(pts, true); Vision.bump(); Store.mark(); UI.toast(`Sala redonda: ${n} trechos de parede`);
+      }
+      R.req(); return;
+    }
+    if (d.mode === 'wpen') {
+      const P = d.wpen; d.wpen = null; P.push(w.x, w.y);
+      const gs = S.scene.grid.size, pts = simplify(P, Math.max(3 / R.cam.z, gs * 0.07));
+      if (pts.length >= 4) {
+        const s0 = Tools.wallSnap(pts[0], pts[1], true), n = pts.length; pts[0] = s0.x; pts[1] = s0.y;
+        const closed = Math.hypot(pts[n - 2] - pts[0], pts[n - 1] - pts[1]) < 14 / R.cam.z && n > 6;
+        if (closed) pts.length = n - 2; else { const s1 = Tools.wallSnap(pts[n - 2], pts[n - 1], true); pts[n - 2] = s1.x; pts[n - 1] = s1.y; }
+        Hist.push(); WallEd.addPoly(pts, closed, door); Vision.bump(); Store.mark();
+      }
+      R.req(); return;
+    }
+    if (d.mode !== 'wall') return;
+    d.wseg = null; if (e && e.shiftKey) p = WallEd.angle(d.p0, p);
+    if (d.moved) { if (Math.hypot(p.x - d.p0.x, p.y - d.p0.y) > 2) { Hist.push(); Walls.add(d.p0.x, d.p0.y, p.x, p.y, door); S.wallChain = { x: p.x, y: p.y }; } }
+    else if (!S.wallChain) S.wallChain = { x: p.x, y: p.y };
+    else { if (e && e.shiftKey) p = WallEd.angle(S.wallChain, p); if (Math.hypot(p.x - S.wallChain.x, p.y - S.wallChain.y) > 2) { Hist.push(); Walls.add(S.wallChain.x, S.wallChain.y, p.x, p.y, door); S.wallChain = { x: p.x, y: p.y }; } }
+    Vision.bump(); Store.mark(); R.req();
+  },
+  dbl() { S.wallChain = null; R.req(); },
+  cancel(d) { if (d.mode === 'wedit' && d.we && Hist.u.length) { Hist.apply(Hist.u.pop()); Hist.ui(); Vision.bump(); } d.wseg = null; d.wrect = null; d.wcirc = null; d.wpen = null; d.we = null; R.req(); },
+  hover(w) {
+    const sub = S.sub.wall || 'wall';
+    if (sub === 'edit') { const h = WallEd.hit(w.x, w.y); R.cv.style.cursor = h ? (h.t === 'pt' ? 'move' : 'grab') : 'default'; S.wallHover = h; R.req(); return; }
+    R.cv.style.cursor = 'crosshair'; if (S.wallChain || sub === 'pen' || sub === 'circ') R.req();
+  }
+});
+/** Prévias das paredes novas (chamado pelo desenho de sobreposições). */
+function drawWallPreviews(x, z, d) {
+  if (d && d.wpen && d.wpen.length >= 4) { const P = d.wpen; x.strokeStyle = S.sub.wall === 'door' ? '#e3b54b' : '#ff9a4d'; x.lineWidth = 3 / z; x.lineCap = 'round'; x.lineJoin = 'round'; x.beginPath(); x.moveTo(P[0], P[1]); for (let i = 2; i < P.length; i += 2) x.lineTo(P[i], P[i + 1]); x.stroke(); }
+  if (d && d.wcirc && d.wcirc.r > 0) { const c = d.wcirc; x.strokeStyle = '#ff9a4d'; x.lineWidth = 3 / z; x.setLineDash([6 / z, 4 / z]); x.beginPath(); x.arc(c.x, c.y, c.r, 0, TAU); x.stroke(); x.setLineDash([]); tag(x, U.fmt(c.r / S.scene.grid.size * S.scene.grid.step, { single: true }), c.x, c.y, z, { size: 12, anchor: 'center' }); }
+  if (d && d.wseg) { const s = d.wseg, L = Math.hypot(s.x2 - s.x1, s.y2 - s.y1) / S.scene.grid.size * S.scene.grid.step; if (L > 0) tag(x, U.fmt(L, { single: true }), (s.x1 + s.x2) / 2, (s.y1 + s.y2) / 2 - 12 / z, z, { size: 11, anchor: 'bottom' }); }
+  if (S.tool === 'walls' && (S.sub.wall || 'wall') === 'edit' && S.wallHover && !(d && d.we)) {
+    const h = S.wallHover; x.strokeStyle = '#ffffff'; x.lineWidth = 2 / z;
+    if (h.t === 'pt') { x.beginPath(); x.arc(h.x0, h.y0, 8 / z, 0, TAU); x.stroke(); }
+    else { x.lineWidth = 6 / z; x.globalAlpha = 0.35; x.beginPath(); x.moveTo(h.w.x1, h.w.y1); x.lineTo(h.w.x2, h.w.y2); x.stroke(); x.globalAlpha = 1; }
+  }
+}
+
+/* ---------- régua ---------- */
+const Ruler = {
+  mode() { return S.sub.ruler || 'grid'; },
+  /** Ponto da régua: centro do token sob o ponteiro, ou conforme o modo. */
+  pt(x, y, e) {
+    const free = e && (e.ctrlKey || e.metaKey), m = this.mode();
+    const t = Input.hit(x, y); if (t && !free) return { x: t.x, y: t.y };
+    if (m === 'free' || free || S.scene.grid.type === 'none') return { x, y };
+    return Grid.snap(x, y, m === 'vertex' ? 'vertex' : 'center');
+  },
+  /** Distância de um trecho em unidades. */
+  len(ax, ay, bx, by, st) {
+    const g = S.scene.grid;
+    if (this.mode() === 'free' || this.mode() === 'radius' || g.type === 'none') return Math.hypot(bx - ax, by - ay) / g.size * g.step;
+    return Grid.seg(ax, ay, bx, by, st) * g.step;
+  },
+  share: () => Prefs.get('rulerShare', true),
+  send() {
+    if (!Net.live || !Net.room || !this.share()) return;
+    const ru = S.ruler, now = Date.now(); if (now - (this._st || 0) < 70 && ru && !ru.done) { clearTimeout(this._tt); this._tt = setTimeout(() => this.send(), 80); return; }
+    this._st = now;
+    let pts = null; if (ru) { pts = ru.pts.slice(); if (!ru.done && ru.cur) pts.push(ru.cur.x, ru.cur.y); pts = pts.slice(0, 60).map(v => Math.round(v)); }
+    Net.room.presence({ ru: pts && pts.length >= 4 ? { p: pts, m: this.mode(), s: S.scene.id } : null }).catch(() => {});
+  },
+  /** Desenha uma régua (a minha ou a de alguém). */
+  draw(x, z, pts, color, mode, who) {
+    if (pts.length < 4) { if (pts.length === 2) { x.fillStyle = color; x.beginPath(); x.arc(pts[0], pts[1], 5 / z, 0, TAU); x.fill(); } return; }
+    const g = S.scene.grid, n = pts.length;
+    if (mode === 'radius') {
+      const r = Math.hypot(pts[2] - pts[0], pts[3] - pts[1]);
+      x.save(); x.globalAlpha = 0.12; x.fillStyle = color; x.beginPath(); x.arc(pts[0], pts[1], r, 0, TAU); x.fill(); x.globalAlpha = 1; x.strokeStyle = color; x.lineWidth = 2 / z; x.setLineDash([8 / z, 6 / z]); x.stroke(); x.restore();
+      drawPolyline(x, pts.slice(0, 4), z, color);
+      tag(x, `raio ${U.fmt(r / g.size * g.step, { single: true })}`, pts[2], pts[3] - 14 / z, z, { size: 13, anchor: 'bottom' });
+      return;
+    }
+    drawPolyline(x, pts, z, color);
+    const st = {}; let tot = 0;
+    for (let i = 2; i < n; i += 2) {
+      const L = mode === 'free' || g.type === 'none' ? Math.hypot(pts[i] - pts[i - 2], pts[i + 1] - pts[i - 1]) / g.size * g.step : Grid.seg(pts[i - 2], pts[i - 1], pts[i], pts[i + 1], st) * g.step;
+      tot += L;
+      if (n > 4 && L > 0) tag(x, U.fmt(L, { single: true }), (pts[i] + pts[i - 2]) / 2, (pts[i + 1] + pts[i - 1]) / 2, z, { size: 10.5, anchor: 'center', bg: 'rgba(12,14,20,.7)' });
+    }
+    const cells = tot / g.step;
+    tag(x, `${who ? who + ': ' : ''}${U.fmt(tot)}${mode !== 'free' && g.type !== 'none' ? ` · ${fmtNum(cells, 1)} □` : ''}`, pts[n - 2], pts[n - 1] - 14 / z, z, { size: 13, anchor: 'bottom' });
+  },
+  others(x, z) {
+    for (const o of Net.rulers || []) if (o.s === S.scene.id && Array.isArray(o.p)) this.draw(x, z, o.p, o.c, o.m, o.n);
+  }
+};
+Tools.def('ruler', {
+  down(d, e) {
+    const p = Ruler.pt(d.wx, d.wy, { ctrlKey: d.ctrl }), ru0 = S.ruler;
+    /* o segundo clique de um clique duplo não começa outra régua */
+    if (ru0 && ru0.done && performance.now() - (ru0.doneT || 0) < 450 && Math.hypot(ru0.pts[ru0.pts.length - 2] - p.x, ru0.pts[ru0.pts.length - 1] - p.y) < 12 / R.cam.z) { d.mode = 'none'; return; }
+    if (!S.ruler || S.ruler.done || Ruler.mode() === 'radius') { S.ruler = { pts: [p.x, p.y], cur: p, done: false }; d.fresh = true; }
+    d.mode = 'ruler'; Ruler.send(); R.req();
+  },
+  move(d, w, e) { if (S.ruler) { S.ruler.cur = Ruler.pt(w.x, w.y, e); Ruler.send(); R.req(); } },
+  hover(w) { R.cv.style.cursor = 'crosshair'; if (S.ruler && !S.ruler.done) { S.ruler.cur = Ruler.pt(w.x, w.y); Ruler.send(); R.req(); } },
+  up(d, w, e) {
+    const ru = S.ruler; if (!ru) return; const p = Ruler.pt(w.x, w.y, e), n = ru.pts.length;
+    const same = Math.abs(ru.pts[n - 2] - p.x) < 0.5 && Math.abs(ru.pts[n - 1] - p.y) < 0.5;
+    if (Ruler.mode() === 'radius') { if (!same) ru.pts.push(p.x, p.y); ru.done = true; ru.cur = null; if (ru.pts.length < 4) S.ruler = null; }
+    else if (d.moved) { if (!same) ru.pts.push(p.x, p.y); ru.done = true; ru.cur = null; }
+    else if (!d.fresh) { if (same) { ru.done = true; ru.cur = null; } else ru.pts.push(p.x, p.y); }
+    if (ru.done) ru.doneT = performance.now();
+    Ruler.send(); R.req();
+  },
+  dbl() { if (S.ruler) { if (!S.ruler.done) S.ruler.doneT = performance.now(); S.ruler.done = true; S.ruler.cur = null; if (S.ruler.pts.length < 4) S.ruler = null; Ruler.send(); R.req(); } },
+  cancel() { S.ruler = null; Ruler.send(); R.req(); }
+});
+/* ============================================================
+   Aparência: tema claro/escuro, paleta da interface, cor de
+   destaque (qualquer cor), fonte dos títulos, tamanho da
+   interface, painéis de vidro e cor da mesa. Fica salvo neste
+   aparelho; cada pessoa da mesa escolhe a sua.
+   ============================================================ */
+const LOOK_BASES = {
+  ardosia: { l: 'Ardósia', h: '#5d6b86', d: null },
+  meianoite: { l: 'Meia-noite', h: '#3d5aa8', d: ['#0b1020', '#111830', '#18213d', '#212c4d', '#26304f', '#34406a', '#e7ebf7', '#93a0c0', '#66729a', '#060a16'] },
+  oceano: { l: 'Grand Line', h: '#2a8aa0', d: ['#0a161c', '#0f1f27', '#152a34', '#1d3744', '#1f3a47', '#2b4d5e', '#e4f1f3', '#8fb0b8', '#5f8089', '#05121a'] },
+  floresta: { l: 'Floresta', h: '#4b8a57', d: ['#0d1510', '#131d16', '#1a271e', '#233328', '#243529', '#304636', '#e6efe3', '#97ab98', '#6a7d6c', '#070d09'] },
+  carmesim: { l: 'Carmesim', h: '#a8434f', d: ['#160c0e', '#1e1114', '#29171b', '#351e23', '#3a2328', '#4d2f35', '#f2e6e6', '#b09497', '#806669', '#0e0608'] },
+  ametista: { l: 'Ametista', h: '#7a5aa8', d: ['#120d1a', '#191224', '#221830', '#2c2040', '#2f2443', '#3e3058', '#eee8f6', '#a69bbd', '#776c8e', '#0a0712'] },
+  pergaminho: { l: 'Pergaminho', h: '#a8844a', d: ['#17130d', '#1f1a12', '#2a2318', '#362d1f', '#3a3122', '#4d412d', '#f1e7d2', '#b2a385', '#85775c', '#0f0b06'], li: ['#efe6d2', '#f8f1e1', '#efe5cf', '#e3d6b9', '#d6c7a6', '#c2b08b', '#2b2216', '#6b5b40', '#8d7d60', '#d9cba9'] },
+  grafite: { l: 'Grafite', h: '#808080', d: ['#121212', '#1a1a1a', '#222222', '#2c2c2c', '#303030', '#3d3d3d', '#ececec', '#a0a0a0', '#707070', '#0a0a0a'] }
+};
+const LOOK_ACCENTS = [['#d9a64e', 'Latão'], ['#e8c04a', 'Ouro'], ['#ff7a59', 'Coral'], ['#e0565b', 'Rubi'], ['#ec6fb0', 'Rosa'], ['#a77bf0', 'Ametista'], ['#4d8ef0', 'Safira'], ['#35c2e0', 'Ciano'], ['#2fb3a0', 'Jade'], ['#3fbf7f', 'Esmeralda'], ['#b8c2d0', 'Prata']];
+const LOOK_FONTS = [['classic', 'Clássica', '"Alegreya SC",Georgia,serif'], ['pirate', 'Pirata', '"Pirata One","Alegreya SC",Georgia,serif'], ['elegant', 'Elegante', '"Cinzel","Alegreya SC",Georgia,serif'], ['modern', 'Moderna', '"Barlow",system-ui,sans-serif']];
+const LOOK_VARS = ['--bg', '--surface', '--surface-2', '--surface-3', '--line', '--line-2', '--fg', '--muted', '--faint', '--table'];
+const Look = {
+  def() { return { mode: 'auto', base: 'ardosia', accent: '#d9a64e', font: 'classic', scale: 1, glass: false, table: '' }; },
+  get() { return Object.assign(this.def(), Prefs.get('look', {})); },
+  save(o) { Prefs.set('look', o); this.apply(o); },
+  hexRGB(h) { h = String(h || '#888').replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); const n = parseInt(h, 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; },
+  rgbHex(r, g, b) { return '#' + [r, g, b].map(v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join(''); },
+  mix(a, b, t) { const A = this.hexRGB(a), B = this.hexRGB(b); return this.rgbHex(A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t, A[2] + (B[2] - A[2]) * t); },
+  lum(h) { const c = this.hexRGB(h).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; },
+  contrast(a, b) { const x = this.lum(a), y = this.lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); },
+  /** Cor de destaque legível sobre o fundo (escurece ou clareia até dar contraste). */
+  readable(acc, bg, min) { let c = acc; for (let i = 0; i < 24 && this.contrast(c, bg) < min; i++) c = this.mix(c, this.lum(bg) > 0.4 ? '#000000' : '#ffffff', 0.12); return c; },
+  /** Paleta clara gerada a partir do tom da base. */
+  lightOf(B) {
+    if (B.li) return B.li; const h = B.h;
+    return [this.mix('#e8eaee', h, 0.07), this.mix('#f7f7f9', h, 0.04), this.mix('#eceef2', h, 0.07), this.mix('#dfe3e9', h, 0.1), this.mix('#d0d5dd', h, 0.12), this.mix('#b9c0cb', h, 0.14), this.mix('#1b1f28', h, 0.1), this.mix('#586070', h, 0.15), this.mix('#7d8594', h, 0.15), this.mix('#c9ced6', h, 0.12)];
+  },
+  dark() { const m = this.get().mode; return m === 'dark' || (m === 'auto' && !(window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches)); },
+  apply(o) {
+    o = o || this.get(); const root = document.documentElement;
+    if (o.mode === 'light' || o.mode === 'dark') root.dataset.theme = o.mode; else delete root.dataset.theme;
+    const dark = o.mode === 'dark' || (o.mode !== 'light' && !(window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches));
+    const B = LOOK_BASES[o.base] || LOOK_BASES.ardosia, vals = dark ? B.d : (o.base === 'ardosia' ? null : this.lightOf(B));
+    let css = '';
+    if (vals) css += LOOK_VARS.map((k, i) => `${k}:${vals[i]}`).join(';') + ';';
+    const surf = vals ? vals[1] : (dark ? '#171b24' : '#f7f7f9');
+    if (o.accent && o.accent.toLowerCase() !== '#d9a64e') {
+      const acc = dark ? this.readable(o.accent, surf, 4.2) : this.readable(o.accent, surf, 4.5), [r, g, b] = this.hexRGB(acc);
+      const ink = this.lum(acc) > 0.35 ? this.mix(acc, '#000000', 0.85) : '#ffffff';
+      css += `--brass:${acc};--brass-ink:${ink};--brass-soft:rgba(${r},${g},${b},${dark ? 0.16 : 0.13});--brass-line:rgba(${r},${g},${b},.45);`;
+    }
+    const F = LOOK_FONTS.find(f => f[0] === o.font); if (F && o.font !== 'classic') css += `--font-display:${F[2]};`;
+    if (o.table) css += `--table:${o.table};`;
+    let st = document.getElementById('lookCss'); if (!st) { st = document.createElement('style'); st.id = 'lookCss'; document.head.appendChild(st); }
+    const sc = clamp(num(o.scale, 1), 0.8, 1.35);
+    st.textContent = (css ? `:root:root:root{${css}}` : '') + (sc !== 1 ? `#top,#rail,#dock,#opts,.mcard,.toast{zoom:${sc}}` : '');
+    root.classList.toggle('glass', !!o.glass);
+    try { Theme.read(); Sprites.clear(); R.inv(); } catch { /* ainda carregando */ }
+  },
+  open() {
+    let o = this.get();
+    const sw = (k, list, v) => list.map(([c, l]) => `<button type="button" class="swatch lg" style="background:${c}" data-lk="${k}" data-v="${c}" aria-pressed="${String(v).toLowerCase() === c.toLowerCase()}" title="${esc(l)}" aria-label="${esc(l)}"></button>`).join('');
+    const body = () => `<div class="look">
+      <div class="fld"><span>Tema</span><div class="seg wide" role="group">${[['auto', 'Automático'], ['dark', 'Escuro'], ['light', 'Claro']].map(([v, l]) => `<button type="button" data-lk="mode" data-v="${v}" aria-pressed="${o.mode === v}">${l}</button>`).join('')}</div></div>
+      <div class="fld"><span>Paleta da interface</span><div class="lookbases">${Object.entries(LOOK_BASES).map(([k, B]) => { const d = B.d || ['#11141b', '#171b24', '#1f2431', '#29303f']; return `<button type="button" class="lookbase" data-lk="base" data-v="${k}" aria-pressed="${o.base === k}"><span class="lb-sw" style="background:linear-gradient(135deg,${d[0]} 0 40%,${d[2]} 40% 70%,${B.h} 70%)"></span>${esc(B.l)}</button>`; }).join('')}</div></div>
+      <div class="fld"><span>Cor de destaque</span><div class="row">${sw('accent', LOOK_ACCENTS, o.accent)}<label class="swpick-l" title="Qualquer cor"><input type="color" class="swpick" data-lk="accent" value="${esc(o.accent)}" aria-label="Escolher cor de destaque"></label></div></div>
+      <div class="grid2">
+        <label class="fld">Fonte dos títulos<select data-lk="font">${optHTML(LOOK_FONTS.map(f => [f[0], f[1]]), o.font)}</select></label>
+        <label class="fld">Tamanho da interface<select data-lk="scale">${optHTML([[0.9, 'Compacto (90%)'], [1, 'Normal'], [1.1, 'Grande (110%)'], [1.25, 'Maior (125%)']], o.scale)}</select></label>
+        <label class="fld">Cor da mesa (em volta do mapa)<div class="row nowrap"><input type="color" data-lk="table" value="${esc(o.table || (this.dark() ? '#0a0c11' : '#c9ced6'))}" style="width:44px;flex:none"><button type="button" class="btn xs ghost" data-lk="table0">Padrão</button></div></label>
+        <label class="chk" style="align-self:end"><input type="checkbox" data-lk="glass" ${o.glass ? 'checked' : ''}> Painéis de vidro sobre o mapa</label>
+      </div>
+      <div class="lookprev"><div class="lp-top"><b style="font-family:var(--font-display)">Tabuleiro Arcano</b><span class="pill brass">Prévia</span></div><div class="row"><button class="btn primary sm" type="button">Rolar</button><button class="btn sm" type="button">Ficha</button><span class="chip" aria-pressed="true">Selecionado</span><span class="hint">texto de apoio</span></div></div>
+      <p class="hint" style="margin:0">Fica salvo neste aparelho. Cada pessoa da mesa escolhe a sua aparência.</p></div>`;
+    UI.dialog({
+      title: 'Aparência', cls: 'mid', body: body(),
+      buttons: [{ label: 'Voltar ao padrão', value: 'reset' }, { label: 'Pronto', primary: true, value: null }],
+      onOpen: dlg => {
+        const set = (k, v) => { o = Object.assign({}, o, { [k]: v }); this.save(o); const mb = dlg.querySelector('.mbody'); const top = mb.scrollTop; mb.innerHTML = body(); mb.scrollTop = top; };
+        dlg.querySelector('.mbody').addEventListener('click', e => {
+          const b = e.target.closest('button[data-lk]'); if (!b) return;
+          if (b.dataset.lk === 'table0') set('table', ''); else set(b.dataset.lk, b.dataset.v);
+        });
+        dlg.querySelector('.mbody').addEventListener('change', e => {
+          const el = e.target, k = el.dataset && el.dataset.lk; if (!k) return;
+          set(k, el.type === 'checkbox' ? el.checked : k === 'scale' ? num(el.value, 1) : el.value);
+        });
+        dlg.querySelector('.mbody').addEventListener('input', e => {
+          const el = e.target, k = el.dataset && el.dataset.lk; if (!k || el.type !== 'color') return;
+          o = Object.assign({}, o, { [k]: el.value }); this.save(o);
+        });
+      }
+    }).then(v => { if (v === 'reset') { this.save(this.def()); UI.toast('Aparência padrão'); } });
+  }
+};
+Look.apply();
+try { matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => Look.apply()); } catch { /* antigo */ }
 /* ============================================================
    Inicialização
    ============================================================ */
