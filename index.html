@@ -469,6 +469,22 @@ pre.code{margin:0;padding:10px 12px;border-radius:10px;background:var(--bg);bord
 button.opout{cursor:pointer;font:inherit}
 button.opout:hover{border-color:var(--brass-line)}
 .opres{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+.opstat{display:flex;flex-wrap:wrap;gap:6px;padding:8px 16px;border-bottom:1px solid var(--line);background:var(--surface);flex:none}
+.opstat .osr{display:flex;flex-direction:row;align-items:center;gap:5px;padding:4px 8px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2)}
+.opstat .osr>span{font:800 12px var(--font-ui);letter-spacing:.06em}
+.opstat .os-pv>span{color:#e3655d}.opstat .os-pp>span{color:#70aaea}.opstat .os-esc>span{color:#c9a227}.opstat .os-dv>span{color:#a58be0}
+.opstat .os-pv.low{border-color:#e3b54b}.opstat .os-pv.down{border-color:#e3655d;background:rgba(227,101,93,.12)}
+.opstat input{width:54px;height:30px;text-align:center;font:700 15px var(--font-mono);padding:0 4px}
+.opstat input.tmp{width:60px;font-size:13px}
+.opstat i{color:var(--faint);font-style:normal}
+.opstat b{font:700 15px var(--font-mono);min-width:22px;text-align:center}
+.opstat .osc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:3px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);min-width:58px;font:inherit;color:inherit}
+.opstat .osc>span{font:700 10px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.opstat .osc b{font-size:14px}
+.opstat .osc.roll{cursor:pointer}.opstat .osc.roll:hover{border-color:var(--brass)}
+.opstat .osc select{height:24px;padding:0 4px;font:700 13px var(--font-mono);width:auto}
+.opstat .os-chips{display:contents}
+@media (max-width:760px){.opstat .os-chips{display:flex;gap:5px;width:100%;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}.opstat .os-chips>*{flex:none}.opstat{padding:6px 10px;gap:5px}.opstat .osr{padding:3px 6px}.opstat input{width:46px;height:28px;font-size:14px}.opstat input.tmp{width:42px}.opstat .osc{min-width:50px;padding:2px 7px}}
 .opbar{display:grid;grid-template-columns:52px 64px 10px minmax(36px,auto) 64px;gap:6px;align-items:center;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2)}
 .opbar>span:first-child{font:800 12px var(--font-ui);letter-spacing:.06em}
 .opbar.pv>span:first-child{color:#e3655d}.opbar.pp>span:first-child{color:#70aaea}.opbar.esc>span:first-child{color:#c9a227}.opbar.dv>span:first-child{color:#a58be0}
@@ -606,6 +622,9 @@ html.alone body{overflow:auto}
 .swatch.lg{width:30px;height:30px}
 .swatch[aria-pressed="true"]{box-shadow:0 0 0 2px var(--fg)}
 .swpick-l{display:inline-flex}
+.gridlook .row{gap:8px}
+.gridlook .gl-a{gap:10px;margin-top:4px}
+.gridlook .gl-a input[type=range]{flex:1;min-width:0;max-width:260px}
 .lookprev{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface-2);display:flex;flex-direction:column;gap:10px}
 .lp-top{display:flex;align-items:center;justify-content:space-between;font-size:18px;color:var(--brass)}
 /* painéis de vidro sobre o mapa */
@@ -662,6 +681,16 @@ html.alone body{overflow:auto}
 .stu-btn.on{background:var(--brass-soft);border-color:var(--brass);color:var(--brass)}
 .stu-btn:active{transform:scale(.97)}
 .stu-item{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2)}
+.cs-block{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2)}
+.cs-t{font:700 15px var(--font-ui)}
+.cs-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cs-row .cs-l{flex:0 0 96px;font-size:13px;color:var(--muted)}
+.cs-row select{flex:1 1 120px;min-width:0;width:auto}
+.cs-row input[type=range]{flex:1 1 140px}
+.stu-slide .thumb.vid{display:grid;place-items:center;color:var(--muted)}
+.cut-slide.vid,.cut-slide.vid.on{animation:none;transform:none;background:#000}
+.cut-slide.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.cut-slide.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .stu-item input[type=text]{flex:1;min-width:120px}
 .stu-item select{width:auto}
 .stu-item input[type=range]{width:90px}
@@ -924,7 +953,8 @@ const num = (v, d = 0) => { const n = typeof v === 'number' ? v : parseFloat(Str
 const fmtMod = n => (n >= 0 ? '+' + n : '−' + Math.abs(n));
 const fmtNum = (n, d = 1) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString('pt-BR');
 const icon = (id, cls = '') => `<svg class="ic ${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
-const isPhone = () => window.matchMedia('(max-width: 760px)').matches;
+const PHONE_MQ = window.matchMedia('(max-width: 760px)');
+const isPhone = () => PHONE_MQ.matches;
 const isTyping = el => !!el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable);
 const timeStr = ts => new Date(ts).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
 const initials = name => {
@@ -2919,14 +2949,31 @@ const Store = {
 
 /* ---------- desfazer / refazer (instantâneos da cena + fichas) ---------- */
 const Hist = {
-  u: [], r: [], max: 60,
-  snap() { return JSON.stringify({ sc: S.scene, ch: S.camp.chars }); },
+  u: [], r: [], max: 60, touched: new Map(),
+  snap() { return JSON.stringify({ sc: S.scene, ch: S.camp.chars, t: performance.now() }); },
+  /** Algo mudou por outra pessoa da mesa (jogador ou outro mestre): o desfazer não volta isso atrás. */
+  touch(kind, id) { if (id) this.touched.set(kind + ':' + id, performance.now()); },
+  /** Junta a foto do desfazer com o que os outros mudaram depois dela. */
+  keepRemote(d) {
+    const te = num(d.t, 0); if (!this.touched.size || !te) return;
+    const newer = (k, id) => (this.touched.get(k + ':' + id) || 0) > te;
+    const cur = S.camp.scenes.find(s => s.id === d.sc.id);
+    const merge = (k, old, now) => {
+      const nowM = new Map(now.map(o => [o.id, o])), out = [];
+      for (const o of old) { if (!newer(k, o.id)) out.push(o); else if (nowM.has(o.id)) out.push(nowM.get(o.id)); }
+      for (const o of now) if (newer(k, o.id) && !old.some(x => x.id === o.id)) out.push(o);
+      return out;
+    };
+    if (cur) { d.sc.tokens = merge('tok', d.sc.tokens || [], cur.tokens || []); d.sc.draws = merge('drw', d.sc.draws || [], cur.draws || []); d.sc.tpls = merge('tpl', d.sc.tpls || [], cur.tpls || []); d.sc.lights = merge('lgt', d.sc.lights || [], cur.lights || []); }
+    d.ch = merge('chr', d.ch || [], S.camp.chars || []);
+  },
   push() { if (!S.scene) return; this.u.push(this.snap()); if (this.u.length > this.max) this.u.shift(); this.r.length = 0; this.ui(); },
   undo() { if (!this.u.length) return; this.r.push(this.snap()); this.apply(this.u.pop()); UI.toast('Desfeito'); },
   redo() { if (!this.r.length) return; this.u.push(this.snap()); this.apply(this.r.pop()); UI.toast('Refeito'); },
   apply(json) {
     const d = JSON.parse(json);
     const i = S.camp.scenes.findIndex(s => s.id === d.sc.id); if (i < 0) return;
+    this.keepRemote(d);
     d.sc.seen = S.camp.scenes[i].seen; /* a exploração não volta atrás */
     if (S.selLight && !(d.sc.lights || []).some(l => l.id === S.selLight)) S.selLight = null;
     S.camp.scenes[i] = d.sc; S.scene = d.sc; S.camp.chars = d.ch;
@@ -3375,9 +3422,37 @@ function tplCells(t) {
   const cells = Grid.cellsIn(t); tplCache.set(t, { key, cells }); return cells;
 }
 
+/* ---------- desempenho deste aparelho ----------
+   Automático: efeitos na medida do aparelho; se o relógio das animações
+   começa a atrasar (aparelho sem fôlego), entra no modo leve sozinho.
+   Leve: tela em 1×, efeitos em resolução menor e menos quadros por segundo.
+   Máximo: tudo no capricho, até no celular. */
+const Perf = {
+  m: null, autoLite: false, late: [], bad: 0, warned: false,
+  mode() { if (this.m == null) this.m = Prefs.get('perf', 'auto'); return this.m; },
+  lite() { const m = this.mode(); return m === 'lite' || (m === 'auto' && this.autoLite); },
+  max() { return this.mode() === 'max'; },
+  /** Multiplica os intervalos das animações (maior = menos quadros). */
+  slow() { return this.lite() ? 1.8 : isPhone() && !this.max() ? 1.4 : 1; },
+  dpr() { const d = window.devicePixelRatio || 1; return this.lite() ? Math.min(d, 1) : Math.min(d, 2); },
+  set(m) { this.m = m; Prefs.set('perf', m); this.autoLite = false; this.late = []; this.bad = 0; R.resize(); },
+  /** Atraso do relógio de animação (ms). Atraso alto e constante = o aparelho não está dando conta. */
+  sample(late) {
+    if (this.mode() !== 'auto' || this.autoLite || document.hidden) { this.late.length = 0; return; }
+    const L = this.late; L.push(late); if (L.length < 40) return;
+    L.sort((a, b) => a - b); const med = L[20]; L.length = 0;
+    if (med > 40) this.bad++; else this.bad = 0;
+    if (this.bad >= 2) {
+      this.autoLite = true; R.resize();
+      if (!this.warned) { this.warned = true; try { UI.toast('O mapa estava pesado neste aparelho: liguei o modo leve. Dá para mudar em Aparência → Desempenho.'); } catch { /* sem interface */ } }
+    }
+  }
+};
+
 /* ---------- renderizador principal ---------- */
 const R = {
-  cv: null, ctx: null, dpr: 1, W: 1, H: 1, cam: { x: 0, y: 0, z: 1 }, raf: 0, fx: [], zoomUntil: 0, MINZ: 0.08, MAXZ: 6, pulseT: 0,
+  cv: null, ctx: null, dpr: 1, W: 1, H: 1, cam: { x: 0, y: 0, z: 1 }, raf: 0, fx: [], zoomUntil: 0, MINZ: 0.08, MAXZ: 6,
+  dirty: true, U: null, Ux: null, Uok: false, fullT: 0, overT: 0, fullAt: 0, lightT: 0,
   init() {
     this.cv = $('#board'); this.ctx = this.cv.getContext('2d', { alpha: false });
     this.base = new Layer(drawBase); this.fogL = new Layer(drawFog, 0.6); this.darkL = new Layer(drawDark, 0.5); this.tintL = new Layer(drawTint, 0.5);
@@ -3388,15 +3463,27 @@ const R = {
     try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', reTheme); } catch { /* antigo */ }
     new MutationObserver(reTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { Sprites.clear(); this.inv(); });
+    /* aba escondida: nada anima; ao voltar, um quadro novo retoma o relógio */
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) this.req(); });
   },
   resize() {
     const r = this.cv.getBoundingClientRect();
-    this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+    this.dpr = Perf.dpr();
     this.W = Math.max(1, r.width); this.H = Math.max(1, r.height);
     this.cv.width = Math.round(this.W * this.dpr); this.cv.height = Math.round(this.H * this.dpr);
     this.inv(); Bus.emit('cam');
   },
-  req() { if (!this.raf) this.raf = requestAnimationFrame(t => this.frame(t)); },
+  /** Quadro completo (algo mudou). */
+  req() { this.dirty = true; if (!this.raf) this.raf = requestAnimationFrame(t => this.frame(t)); },
+  /** Só o que anima por cima (neblina, nuvens, clima, efeitos): o resto do quadro anterior é reaproveitado. */
+  tick() { if (!this.raf) this.raf = requestAnimationFrame(t => this.frame(t)); },
+  /** Tela de baixo (mapa, luz colorida, áreas, paredes, tokens) guardada para os quadros só de animação. */
+  under(cw, ch) {
+    if (!this.U) { this.U = document.createElement('canvas'); this.Ux = this.U.getContext('2d', { alpha: false }); }
+    if (this.U.width !== cw) this.U.width = cw;
+    if (this.U.height !== ch) this.U.height = ch;
+    return this.Ux;
+  },
   inv(which) { if (!which || which === 'base') this.base.valid = false; if (!which || which === 'fog') { this.fogL.valid = false; this.darkL.valid = false; this.tintL.valid = false; } this.req(); },
   s2w(sx, sy) { const c = this.cam; return { x: sx / c.z + c.x, y: sy / c.z + c.y }; },
   w2s(wx, wy) { const c = this.cam; return { x: (wx - c.x) * c.z, y: (wy - c.y) * c.z }; },
@@ -3422,60 +3509,90 @@ const R = {
   },
   frame(now) {
     this.raf = 0; if (!S.scene) return;
-    const { ctx, dpr, W, H, cam } = this;
-    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
-    ctx.fillStyle = Theme.table; ctx.fillRect(0, 0, this.cv.width, this.cv.height);
+    const { ctx, dpr, W, H, cam } = this, cw = this.cv.width, ch = this.cv.height;
+    const anim = S.camp.settings.anim !== false, cal = S.tool === 'calib', f = S.scene.fog;
     const stale = now < this.zoomUntil || Input.pinching;
-    this.base.ensure(cam, W, H, dpr, stale); this.base.blit(ctx, cam, dpr);
+    /* o que se mexe sozinho por cima do mapa: com isso ligado, o resto do quadro fica guardado */
+    const mistAnim = !cal && anim && Mist.on() && num(S.scene.mist.sp, 1) > 0;
+    const fogAnim = !cal && (f.on || f.vision) && FogFX.style() !== 'dark' && FogFX.animated();
+    const wxAnim = !cal && Weather.live();
     Light.frameKey(); Light.t = now / 1000;
-    /* luz viva: chamas e pulsos redesenham só a camada de luz, ~30 vezes por segundo */
+    /* luz viva: chamas e pulsos redesenham só a escuridão algumas vezes por segundo (o brilho colorido fica parado) */
     const vb0 = { x: cam.x, y: cam.y, w: W / cam.z, h: H / cam.z }, lanim = Light.animating(vb0);
-    this.darkL.anim = this.tintL.anim = lanim;
-    if (lanim && now - (this.lightT || 0) > 33) { this.darkL.valid = false; this.tintL.valid = false; this.lightT = now; }
+    const useU = (mistAnim || fogAnim || wxAnim || lanim) && !stale;
+    this.darkL.anim = lanim; this.tintL.anim = lanim && !useU;
+    let full = this.dirty || !useU || !this.Uok || !this.U || this.U.width !== cw || this.U.height !== ch;
+    this.dirty = false;
+    if (lanim && now - this.lightT > 38 * Perf.slow()) { this.darkL.valid = false; this.lightT = now; if (!useU) { this.tintL.valid = false; full = true; } }
     const fl = Light.flashK(now), dark = Light.shown(now) * (1 - 0.88 * fl);
-    if (dark >= 0.3) { this.tintL.ensure(cam, W, H, dpr, stale); ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = clamp(0.25 + dark * 0.4, 0, 0.6); this.tintL.blit(ctx, cam, dpr); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; }
-    const k = dpr * cam.z, world = () => ctx.setTransform(k, 0, 0, k, -cam.x * k, -cam.y * k);
-    world();
+    const k = dpr * cam.z, world = c => c.setTransform(k, 0, 0, k, -cam.x * k, -cam.y * k);
     const vb = { x: cam.x, y: cam.y, w: W / cam.z, h: H / cam.z };
-    drawTemplates(ctx, cam.z);
-    drawAuras(ctx, vb, cam.z);
-    if (!S.pv) drawWalls(ctx, cam.z); else drawDoors(ctx, cam.z);
-    const cal = S.tool === 'calib';
-    drawTokens(ctx, vb, cam.z, now);
-    ctx.globalAlpha = 1;
+    if (full) {
+      const u = useU ? this.under(cw, ch) : ctx;
+      u.setTransform(1, 0, 0, 1, 0, 0); u.globalAlpha = 1; u.globalCompositeOperation = 'source-over';
+      u.fillStyle = Theme.table; u.fillRect(0, 0, cw, ch);
+      this.base.ensure(cam, W, H, dpr, stale); this.base.blit(u, cam, dpr);
+      if (dark >= 0.3) { this.tintL.ensure(cam, W, H, dpr, stale); u.globalCompositeOperation = 'screen'; u.globalAlpha = clamp(0.25 + dark * 0.4, 0, 0.6); this.tintL.blit(u, cam, dpr); u.globalAlpha = 1; u.globalCompositeOperation = 'source-over'; }
+      world(u);
+      drawTemplates(u, cam.z);
+      drawAuras(u, vb, cam.z);
+      if (!S.pv) drawWalls(u, cam.z); else drawDoors(u, cam.z);
+      drawTokens(u, vb, cam.z, now, useU);
+      u.globalAlpha = 1;
+      this.Uok = useU;
+    }
+    if (useU) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.drawImage(this.U, 0, 0); }
+    else if (this.U && !(mistAnim || fogAnim || wxAnim || lanim)) { this.U.width = this.U.height = 1; this.U = this.Ux = null; this.Uok = false; }
+    else this.Uok = false;
+    world(ctx);
     const mist = !cal && Mist.draw(ctx, cam, W, H, dpr, now);
-    if (mist) world();
+    if (mist) world(ctx);
     if (dark > 0.02 && !cal) {
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       this.darkL.ensure(cam, W, H, dpr, stale);
       ctx.globalAlpha = S.pv ? dark : dark * 0.5; this.darkL.blit(ctx, cam, dpr); ctx.globalAlpha = 1;
-      world();
+      world(ctx);
     }
     if (!S.pv) drawLightMarks(ctx, cam.z);
-    const f = S.scene.fog;
-    let fogAnim = false;
     if ((f.on || f.vision) && !cal) {
       ctx.setTransform(1, 0, 0, 1, 0, 0);
-      const fr = this.fogL.ensure(cam, W, H, dpr, stale);
+      this.fogL.ensure(cam, W, H, dpr, stale);
       ctx.globalAlpha = S.pv ? 1 : clamp(num(f.gmAlpha, 0.5), 0.05, 1);
       /* a névoa fica só dentro do mapa: fora dele, a mesa aparece limpa */
       ctx.save(); FogFX.clip(ctx, cam, dpr);
-      if (FogFX.style() === 'dark') this.fogL.blit(ctx, cam, dpr); else { FogFX.draw(ctx, this.fogL, this.base, cam, W, H, dpr, now, fr); fogAnim = FogFX.animated(); }
+      if (FogFX.style() === 'dark') this.fogL.blit(ctx, cam, dpr); else FogFX.draw(ctx, this.fogL, this.base, cam, W, H, dpr, now);
       ctx.restore();
       ctx.globalAlpha = 1;
-      world();
+      world(ctx);
     }
     const wx = !cal && Weather.draw(ctx, W, H, dpr, now);
-    if (wx) world();
+    if (wx) world(ctx);
     if (cal) MapFit.draw(ctx, cam.z);
-    if (fl > 0.01) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = `rgba(210,225,255,${0.3 * fl})`; ctx.fillRect(0, 0, this.cv.width, this.cv.height); ctx.globalCompositeOperation = 'source-over'; world(); }
+    if (fl > 0.01) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = `rgba(210,225,255,${0.3 * fl})`; ctx.fillRect(0, 0, cw, ch); ctx.globalCompositeOperation = 'source-over'; world(ctx); }
     drawOverlays(ctx, cam.z, now);
-    if (fl > 0 || Light.settling()) this.req();
-    else if (lanim && !this.lightRaf) this.lightRaf = setTimeout(() => { this.lightRaf = 0; this.req(); }, 30);
-    if (wx && (S.camp.settings.anim !== false || Weather.ev.length)) { if (isPhone()) { if (!this.wxT) this.wxT = setTimeout(() => { this.wxT = 0; this.req(); }, 30); } else this.req(); }
-    else if (stale || this.fx.length) this.req();
-    else if (((mist && S.camp.settings.anim && num(S.scene.mist.sp, 1) > 0) || fogAnim) && !this.mistT && !document.hidden) this.mistT = setTimeout(() => { this.mistT = 0; this.req(); }, mist ? 50 : 90);
-    else if (Combat.current() && S.camp.settings.anim && !this.pulseT) this.pulseT = setTimeout(() => { this.pulseT = 0; this.req(); }, 60);
+    this.plan(now, { full, useU, stale, fl, lanim, mistAnim: mistAnim && !!mist, fogAnim, wxAnim: !!wx && (anim || Weather.ev.length > 0) });
+  },
+  /** Um relógio só para tudo que se mexe sozinho. Luz viva e o anel do turno pedem o quadro inteiro;
+      neblina, nuvens, clima e efeitos só redesenham a parte de cima. */
+  plan(now, o) {
+    if (o.fl > 0 || Light.settling() || o.stale) { this.req(); return; }
+    if (this.fx.length) { if (FX.shake.size || !o.useU) this.req(); else this.tick(); return; }
+    if (document.hidden) return;
+    const sl = Perf.slow(), anim = S.camp.settings.anim !== false;
+    let fullMs = 0, overMs = 0;
+    if (Combat.current() && anim && !o.useU) fullMs = 60 * sl;
+    if (o.lanim) overMs = 45 * sl;
+    if (o.wxAnim) overMs = Math.min(overMs || 1e9, (isPhone() ? 33 : 16) * sl);
+    if (o.mistAnim) overMs = Math.min(overMs || 1e9, 50 * sl);
+    if (o.fogAnim) overMs = Math.min(overMs || 1e9, 90 * sl);
+    if (overMs && !o.useU) { fullMs = Math.min(fullMs || 1e9, overMs); overMs = 0; }
+    if (o.full && this.fullT) { clearTimeout(this.fullT); this.fullT = 0; }
+    if (this.overT) { clearTimeout(this.overT); this.overT = 0; }
+    if (fullMs && !this.fullT) { this.fullAt = now + fullMs; this.fullT = setTimeout(() => { this.fullT = 0; Perf.sample(performance.now() - this.fullAt); this.req(); }, fullMs); }
+    if (overMs && (!this.fullT || this.fullAt - now > overMs)) {
+      if (overMs < 17) this.tick();
+      else { const at = now + overMs; this.overT = setTimeout(() => { this.overT = 0; Perf.sample(performance.now() - at); this.tick(); }, overMs); }
+    }
   }
 };
 
@@ -3578,12 +3695,46 @@ function fogOp(x, op) {
     x.beginPath(); x.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) x.lineTo(p[i], p[i + 1]); if (p.length === 2) x.lineTo(p[0] + 0.1, p[1]); x.stroke();
   }
 }
+/** Névoa pintada guardada num bitmap do tamanho do mapa: com muitas pinceladas, a camada se refaz sem
+    repintar tudo; pincelada nova só acrescenta (ou refaz a última, que cresce enquanto se pinta). */
+const FogBits = {
+  c: null, x: null, sig: [], base: '',
+  /** Assinatura pelo conteúdo (vale também para a névoa que chega pela rede como objetos novos). */
+  sigOf(op) {
+    const mix = (h, v) => (Math.imul(h, 31) + ((num(v) * 8) | 0)) | 0, p = op.pts;
+    let h = mix(mix(7, op.m === 'r' ? 1 : 2), op.t === 'all' ? 1 : op.t === 'rect' ? 2 : 3);
+    h = mix(mix(mix(mix(mix(h, op.x), op.y), op.w), op.h), op.bw);
+    if (p) { h = mix(h, p.length); for (let i = 0; i < p.length; i += 5) h = mix(h, p[i]); }
+    return h;
+  },
+  draw(x, vb, f) {
+    const r = FogFX.rect(), ops = f.ops, k = Math.min(1, (isPhone() ? 1400 : 2048) / Math.max(r.w, r.h, 1));
+    const base = `${S.scene.id}|${r.x},${r.y},${r.w},${r.h}|${k}|${Theme.fog}`, sig = ops.map(op => this.sigOf(op));
+    if (!this.c) { this.c = document.createElement('canvas'); this.x = this.c.getContext('2d'); }
+    const c = this.c, cx = this.x, old = this.sig;
+    let from = 0;
+    if (base === this.base && old.length && old.length <= sig.length) {
+      let same = 0; while (same < old.length && old[same] === sig[same]) same++;
+      from = same === old.length ? same : same === old.length - 1 ? same : -1;
+    } else from = -1;
+    if (from < 0) {
+      from = 0; c.width = Math.max(2, Math.round(r.w * k)); c.height = Math.max(2, Math.round(r.h * k));
+      cx.setTransform(1, 0, 0, 1, 0, 0); cx.globalCompositeOperation = 'source-over'; cx.fillStyle = Theme.fog; cx.fillRect(0, 0, c.width, c.height);
+    }
+    if (from < ops.length) { cx.setTransform(k, 0, 0, k, -r.x * k, -r.y * k); for (let i = from; i < ops.length; i++) fogOp(cx, ops[i]); cx.globalCompositeOperation = 'source-over'; }
+    this.base = base; this.sig = sig;
+    /* fora do mapa continua tudo coberto; dentro, o bitmap */
+    x.save(); x.fillStyle = Theme.fog; x.beginPath(); x.rect(vb.x, vb.y, vb.w, vb.h); x.rect(r.x, r.y, r.w, r.h); x.fill('evenodd'); x.restore();
+    x.imageSmoothingEnabled = true; x.drawImage(c, r.x, r.y, r.w, r.h);
+  }
+};
 function drawFog(x, vb, z, layer) {
   const f = S.scene.fog;
-  x.fillStyle = Theme.fog; x.fillRect(vb.x, vb.y, vb.w, vb.h);
+  if (f.on && f.ops.length > 6) FogBits.draw(x, vb, f);
+  else { x.fillStyle = Theme.fog; x.fillRect(vb.x, vb.y, vb.w, vb.h); }
   if (!f.on) { x.globalCompositeOperation = 'destination-out'; x.fillRect(vb.x, vb.y, vb.w, vb.h); }
   else {
-    for (const op of f.ops) fogOp(x, op);
+    if (f.ops.length <= 6) for (const op of f.ops) fogOp(x, op);
     /* abrir ao explorar: por onde os personagens passaram, a névoa pintada some */
     if (f.auto !== false && Explore.on() && Explore.ensure() && Explore.n) { x.globalCompositeOperation = 'destination-out'; x.imageSmoothingEnabled = true; x.drawImage(Explore.cv, 0, 0, Explore.w * Explore.res, Explore.h * Explore.res); }
   }
@@ -3683,7 +3834,7 @@ function drawDoors(x, z) {
 
 /* ---------- tokens ---------- */
 function hpColor(p) { return p > 0.5 ? '#58b780' : p > 0.25 ? '#e3b54b' : '#e3655d'; }
-function drawTokens(x, vb, z, now) {
+function drawTokens(x, vb, z, now, still) {
   const sc = S.scene, gs = sc.grid.size, set = S.camp.settings, cur = Combat.current(), labels = [];
   for (const tk0 of Layers.order(sc.tokens)) {
     if (S.pv && (tk0.hidden || !Light.tokVisible(tk0))) continue;
@@ -3700,7 +3851,7 @@ function drawTokens(x, vb, z, now) {
       x.beginPath(); x.arc(tk.x, tk.y, rr, 0, TAU); x.stroke(); if (on) { x.globalAlpha = 0.07; x.fillStyle = '#f2d27a'; x.fill(); } x.restore(); x.globalAlpha = a;
     }
     if (cur && cur.tid === tk.id) {
-      const p = set.anim ? (Math.sin(now / 300) + 1) / 2 : 0.6;
+      const p = set.anim && !still ? (Math.sin(now / 300) + 1) / 2 : 0.6;
       x.strokeStyle = Theme.brass; x.lineWidth = 5 / z; x.globalAlpha = a * (0.3 + 0.45 * p);
       x.beginPath(); x.arc(tk.x, tk.y, r + (5 + p * 3) / z, 0, TAU); x.stroke(); x.globalAlpha = a;
     }
@@ -6172,7 +6323,8 @@ const Panes = {
         <label class="fld">Diagonais${sel('diag', [['equal', 'Iguais (D&D 5e)'], ['alt', 'Alternadas 1-2-1 (PF2e, 3.5)'], ['euclid', 'Distância real'], ['manhattan', 'Sem diagonal']])}</label>
         <label class="fld">Linhas${sel('style', GRID_STYLES)}</label>
         <label class="fld">Espessura${sel('lw', [[1, 'Fina'], [2, 'Média'], [3, 'Grossa']])}</label>
-        <label class="fld">Cor e opacidade<div class="row nowrap"><input type="color" data-g="color" value="${esc(g.color)}" style="width:44px;flex:none" aria-label="Cor das linhas"><input type="range" data-g="alpha" min="0" max="1" step="0.05" value="${g.alpha}" style="flex:1;min-width:0" aria-label="Opacidade das linhas"></div></label></div>
+      </div>
+      ${GridLook.html()}
       <div class="row"><label class="chk"><input type="checkbox" data-g="show" ${g.show !== false ? 'checked' : ''}> Mostrar linhas (G)</label><label class="chk" title="As linhas passam da cena e cobrem a mesa toda, até onde der para ver"><input type="checkbox" data-g="inf" ${g.inf ? 'checked' : ''}> Linhas na mesa toda</label><label class="chk"><input type="checkbox" data-g="snap" ${g.snap ? 'checked' : ''}> Encaixar no grid</label>${g.type === 'square' ? `<label class="chk" title="Uma linha mais forte a cada 5 células, para contar distâncias"><input type="checkbox" data-g="major" ${g.major ? 'checked' : ''}> Destacar a cada 5</label>` : ''}</div>
       <h3 class="sec">Mapa</h3>
       ${m ? (() => {
@@ -6374,6 +6526,37 @@ const Panes = {
     }
   }
 };
+
+/* ---------- cor do grid (na aba Cena e em Aparência): qualquer cor, para a mesa toda ---------- */
+const GRID_COLORS = [['#000000', 'Preto'], ['#ffffff', 'Branco'], ['#d9a64e', 'Dourado'], ['#e0565b', 'Vermelho'], ['#4d8ef0', 'Azul'], ['#3fbf7f', 'Verde'], ['#a77bf0', 'Roxo'], ['#35c2e0', 'Ciano'], ['#ff7a59', 'Laranja'], ['#ec6fb0', 'Rosa']];
+const GridLook = {
+  hex(c) { let h = String(c || '#000000').trim(); if (/^#[0-9a-f]{3}$/i.test(h)) h = '#' + h.slice(1).split('').map(x => x + x).join(''); return /^#[0-9a-f]{6}$/i.test(h) ? h.toLowerCase() : '#000000'; },
+  html() {
+    const g = S.scene.grid, cur = this.hex(g.color);
+    return `<div class="fld gridlook"><span>Cor das linhas do grid</span><div class="row">${GRID_COLORS.map(([c, l]) => `<button type="button" class="swatch lg" style="background:${c}" data-gc="${c}" aria-pressed="${cur === c}" title="${l}" aria-label="Grid ${l}"></button>`).join('')}
+        <label class="swpick-l" title="Qualquer cor"><input type="color" class="swpick" data-gcp="1" value="${cur}" aria-label="Escolher qualquer cor para o grid"></label></div>
+        <label class="row nowrap gl-a"><span class="hint">Opacidade</span><input type="range" data-gca="1" min="0" max="1" step="0.05" value="${num(g.alpha, 0.3)}" aria-label="Opacidade das linhas do grid"><b class="tabnum" data-gcv="1">${Math.round(num(g.alpha, 0.3) * 100)}%</b></label>
+        <span class="hint">Vale para a mesa toda, nesta cena.${g.show === false ? ' As linhas estão escondidas: ligue “Mostrar linhas”.' : ''}</span></div>`;
+  },
+  apply(patch, quiet) {
+    const g = S.scene && S.scene.grid; if (!g || Net.player) return;
+    if (!quiet && !this._t) Hist.push();
+    clearTimeout(this._t); this._t = setTimeout(() => { this._t = 0; }, 600);
+    Object.assign(g, patch); Store.mark(); R.inv('base');
+  },
+  sync() {
+    const g = S.scene.grid, cur = this.hex(g.color);
+    $$('[data-gc]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.gc === cur)));
+    $$('[data-gcp]').forEach(i => { if (document.activeElement !== i) i.value = cur; });
+    $$('[data-gcv]').forEach(b => { b.textContent = Math.round(num(g.alpha, 0.3) * 100) + '%'; });
+  }
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-gc]'); if (!b) return; e.preventDefault(); const g = S.scene.grid; GridLook.apply({ color: b.dataset.gc, show: true, alpha: num(g.alpha, 0.3) < 0.12 ? 0.35 : g.alpha }); GridLook.sync(); });
+document.addEventListener('input', e => {
+  const el = e.target; if (!el.dataset) return;
+  if (el.dataset.gcp) { GridLook.apply({ color: GridLook.hex(el.value), show: true }); GridLook.sync(); }
+  else if (el.dataset.gca) { GridLook.apply({ alpha: clamp(num(el.value, 0.3), 0, 1) }); GridLook.sync(); }
+});
 /* ============================================================
    Ficha de personagem gerada a partir do módulo do sistema
    ============================================================ */
@@ -6503,6 +6686,11 @@ const Sheet = {
       el.textContent = a.kind === 'save' ? 'CD ' + b : S.sys.outcome === 'under' ? String(b) : S.sys.ladder && k ? `−${(a.light ? [0, 1, 1, 2] : [0, 1, 2, 3])[k]}` : fmtMod(b + pen);
     });
     $$('[data-prof]', m).forEach(el => { const [store, id] = el.dataset.prof.split(':'); const lv = (this.ch[store] || {})[id] | 0; const L = S.sys.prof.levels[lv]; el.textContent = (L && L.short) || '–'; el.title = (L ? L.label : '') + ' (toque para trocar)'; });
+    /* PV e recursos acompanham o que acontece na mesa (dano, cura, outro aparelho) com a ficha aberta */
+    $$('[data-rv],[data-rm],[data-rt]', m).forEach(el => {
+      if (el === document.activeElement) return; const id = el.dataset.rv || el.dataset.rm || el.dataset.rt, o = (this.ch.res || {})[id] || {};
+      const v = el.dataset.rv ? num(o.v) : el.dataset.rm ? num(o.max) : (num(o.t) || ''); if (el.value !== String(v)) el.value = String(v);
+    });
     if (S.sys.sheet && S.sys.sheet.refresh) S.sys.sheet.refresh(m, this.ch, g, this.tk);
     const vars = $('#shVars', m);
     if (vars) {
@@ -6602,6 +6790,14 @@ const Sheet = {
     const [k, id] = q.split(':'); Rules.rollCheck(tk, k, id);
   }
 };
+
+/* ficha aberta: o que muda na mesa aparece nela na hora */
+Bus.on('tokens chars', debounce(() => {
+  const m = $('#modal'); if (!Sheet.ch || !m || m.hidden) return;
+  const cur = chr(Sheet.ch.id); if (!cur) return;
+  if (cur !== Sheet.ch) { Sheet.ch = cur; if (typeof OPS !== 'undefined' && OPS.ch && OPS.ch.id === cur.id) OPS.ch = cur; }
+  Sheet.refresh();
+}, 150));
 /* ============================================================
    Campanha de exemplo: masmorra gerada no canvas, paredes e portas,
    fichas do SRD 5.1 e tokens prontos para testar tudo.
@@ -7012,10 +7208,10 @@ const Net = {
     }
     for (const ch of snap.docChanges()) {
       const id = ch.doc.id, p = this.path(kind, id);
-      if (ch.type === 'removed') { if (!this.last.has(p) && !this.findLocal(kind, id)) continue; this.last.delete(p); this.removeLocal(kind, id); any = true; continue; }
+      if (ch.type === 'removed') { if (!this.last.has(p) && !this.findLocal(kind, id)) continue; this.last.delete(p); this.removeLocal(kind, id); Hist.touch(kind, id); any = true; continue; }
       const d = ch.doc.data(); if (!d) continue;
       const j = canon(d), oldJ = this.last.get(p); if (oldJ === j) continue;
-      this.last.set(p, j); if (this.upsert(kind, id, JSON.parse(j), oldJ)) this.schedule(); any = true;
+      this.last.set(p, j); if (this.upsert(kind, id, JSON.parse(j), oldJ)) this.schedule(); Hist.touch(kind, id); any = true;
     }
     if (!any || !this.live) return;
     if (kind === 'scene' || kind === 'drw') R.inv('base');
@@ -7348,7 +7544,7 @@ const Net = {
     const [kind, id] = String(op.path || '').split('/');
     if (op.t === 'del') {
       if (kind !== 'drw' && kind !== 'tpl') return;
-      for (const sc of S.camp.scenes) { const i = sc[ARR[kind]].findIndex(x => x.id === id && x.by && x.by === u); if (i >= 0) sc[ARR[kind]].splice(i, 1); }
+      for (const sc of S.camp.scenes) { const i = sc[ARR[kind]].findIndex(x => x.id === id && x.by && x.by === u); if (i >= 0) { sc[ARR[kind]].splice(i, 1); Hist.touch(kind, id); } }
       if (kind === 'drw') R.inv('base'); return;
     }
     if (op.t !== 'p') return;
@@ -7358,17 +7554,17 @@ const Net = {
       if (!t || !(own || mv) || !PLAYER_TOK_KEYS.has(op.k)) return;
       if (op.k === 'img' && op.v != null && !/^db:[\w-]{3,60}$/.test(String(op.v))) return;
       t[op.k] = deep(op.v); if (op.k === 'x' || op.k === 'y') Vision.bump();
-      return;
+      Hist.touch('tok', t.id); return;
     }
     if (kind === 'chr') {
       const ch = chr(id); if (!ch || !u || ch.owner !== u || ['id', 'owner', 'kind', 'sys'].includes(op.k)) return;
       if (op.k === 'img' && op.v != null && !/^db:[\w-]{3,60}$/.test(String(op.v))) return;
-      ch[op.k] = deep(op.v);
+      ch[op.k] = deep(op.v); Hist.touch('chr', ch.id);
       if (op.k === 'img' || op.k === 'icon') for (const sc of S.camp.scenes) for (const t of sc.tokens) if (t.char === ch.id && t.link) { t[op.k] = deep(op.v); Sprites.drop(t.id); }
       return;
     }
     if (kind === 'drw' || kind === 'tpl') {
-      const key = ARR[kind];
+      const key = ARR[kind]; Hist.touch(kind, id);
       if (op.k === '*') {
         const v = deep(op.v || {}), sc = this.sceneOf(v.sid) || S.scene; delete v.sid; v.id = id; v.by = u;
         const ex = sc[key].find(x => x.id === id); if (ex) { if (ex.by !== u) return; replaceObj(ex, v); } else sc[key].push(kind === 'drw' ? Draws.finish(v) : v);
@@ -7402,7 +7598,7 @@ const Net = {
   takeLight(op, u) {
     if (!u || !S.camp.settings.plLight) return;
     const sc = this.sceneOf(op.sid) || S.scene; if (!sc) return;
-    if (op.t === 'lgtdel') { const i = (sc.lights || []).findIndex(l => l.id === op.id); if (i >= 0) sc.lights.splice(i, 1); }
+    if (op.t === 'lgtdel') { const i = (sc.lights || []).findIndex(l => l.id === op.id); if (i >= 0) { sc.lights.splice(i, 1); Hist.touch('lgt', op.id); } }
     else if (op.t === 'lscn') {
       if (typeof op.on === 'boolean') sc.light.on = op.on;
       if (op.dark != null) sc.light.dark = clamp(num(op.dark, 0.75), 0, 1);
@@ -7412,7 +7608,7 @@ const Net = {
       const cl = { id: v.id, x: num(v.x), y: num(v.y), b: clamp(num(v.b), 0, 600), d: clamp(num(v.d), 0, 600), color: /^#[0-9a-f]{6}$/i.test(v.color) ? v.color : '#ffcf7a', p: String(v.p || 'custom').slice(0, 20), on: v.on !== false,
         an: LANIM.some(a => a[0] === v.an) ? v.an : '', sp: clamp(num(v.sp, 1), 0.2, 4), cone: clamp(num(v.cone, 360), 10, 360), dir: ((num(v.dir) % 360) + 360) % 360, by: u };
       const ls = (sc.lights ||= []), i = ls.findIndex(l => l.id === cl.id);
-      if (i >= 0) ls[i] = Object.assign(ls[i], cl); else ls.push(cl);
+      if (i >= 0) ls[i] = Object.assign(ls[i], cl); else ls.push(cl); Hist.touch('lgt', cl.id);
       if (!sc.light.on) sc.light.on = true;
     }
     if (sc === S.scene) Light.bump();
@@ -7431,7 +7627,7 @@ const Net = {
   takeImage(op, u) {
     const key = String(op.key || ''), n = num(op.n), i = num(op.i, -1);
     if (!u || !/^[\w-]{6,40}$/.test(key) || n < 1 || n > 60 || i < 0 || i >= n || typeof op.d !== 'string') return;
-    const all = (this.inImg ||= {}), st = all[key] ||= { n, parts: [], type: /^image\/[\w.+-]+$/.test(op.type) ? op.type : 'image/webp', u, got: 0 };
+    const all = (this.inImg ||= {}), st = all[key] ||= { n, parts: [], type: /^(image|audio)\/[\w.+-]+$/.test(op.type) ? op.type : 'image/webp', u, got: 0 };
     if (st.u !== u || st.n !== n || st.parts[i] != null) return;
     st.parts[i] = op.d; st.got++;
     if (st.got < n) return;
@@ -10904,6 +11100,7 @@ const OPS = {
     return `<div class="mcard opsheet" role="dialog" aria-modal="${this.alone ? 'false' : 'true'}" aria-label="Ficha de ${esc(ch.name)}">
       <div class="mhead"><h2 id="shTitle">${esc(ch.name)}</h2><span class="pill ${ch.kind === 'pc' ? 'brass' : ''}">${ch.kind === 'pc' ? 'Pirata' : 'Ameaça'}</span><span class="pill">OP RPG</span><span class="spacer"></span>${this.alone ? '' : `<button class="btn icon ghost" data-sh="close" aria-label="Fechar">${icon('close')}</button>`}</div>
       <div class="optabs" role="tablist" aria-label="Páginas da ficha">${tabs.map(([k, l]) => `<button role="tab" data-optab="${k}" aria-selected="${this.tab === k}">${esc(l)}</button>`).join('')}</div>
+      ${this.stat(ch)}
       <div class="mbody" id="opBody">${this.body(ch)}</div>
       ${this.alone ? `<div id="opRolls" class="oprolls" aria-live="polite"></div>` : ''}
       <div class="mfoot">${foot}</div></div>`;
@@ -10914,6 +11111,7 @@ const OPS = {
   rerender() {
     const b = $('#opBody'); if (!b || !this.ch) return;
     const st = b.scrollTop; b.innerHTML = this.body(this.ch); b.scrollTop = st;
+    const bar = $('#opStat'); if (bar && !bar.contains(document.activeElement)) bar.outerHTML = this.stat(this.ch);
     $$('.optabs [data-optab]').forEach(el => el.setAttribute('aria-selected', String(el.dataset.optab === this.tab)));
     this.refresh();
   },
@@ -10934,19 +11132,26 @@ const OPS = {
         ${this.sel(ch, 'estilo', 'Estilo de combate', Object.keys(OP_EST))}${this.sel(ch, 'profissao', 'Profissão', OP_PROFS)}${this.tx(ch, 'antecedente', 'Antecedente')}
         <label class="fld">Nível<input type="number" data-of="lvl" min="1" max="30" value="${esc(f.lvl || 1)}"></label><label class="fld">Pontos de Experiência<input type="number" data-of="xp" min="0" value="${esc(this.F(ch, 'xp'))}"></label>${this.out('prevPE', 'Próximo nível')}</div>
       <div class="opouts">${this.out('estagio', 'Estágio do jogo')}${this.out('pb', 'Bônus de proficiência')}${this.out('akuma', 'Akuma no Mi')}${this.out('cr', 'CR')}</div>
-      ${this.resHTML(ch)}
       ${Net.live && Net.gm && ch.kind === 'pc' && !this.alone ? `<label class="fld" style="max-width:280px">Jogador da mesa<select data-p="owner">${optHTML(Sheet.ownerOpts(ch), ch.owner || '')}</select></label>` : ''}
       ${this.alone ? '' : `<div class="row"><label class="fld" style="width:auto">Cor do token<input type="color" data-p="color" value="${esc(ch.color || '#8e1b12')}"></label>${Net.player ? '' : `<label class="fld" style="width:auto">Tipo<select data-p="kind">${optHTML([['pc', 'Personagem'], ['npc', 'Criatura / NPC']], ch.kind)}</select></label>`}<button class="btn sm" data-sh="icon" style="align-self:end">${icon('smile', 'sm')} Ícone do token</button></div>`}`;
   },
-  resHTML(ch) {
-    const R = ch.res, inp = (r, k, lab) => `<input type="number" data-ores="${r}:${k}" value="${esc(R[r] && R[r][k] != null && R[r][k] !== 0 ? R[r][k] : (k === 'v' ? 0 : ''))}" aria-label="${esc(lab)}">`;
-    const ex = OP.exa(ch, this.tk);
-    return `<div class="opres">
-      <div class="opbar pv"><span>PV</span>${inp('pv', 'v', 'PV atuais')}<i>/</i><b data-oc="pvMax"></b>${inp('pv', 't', 'PV temporários').replace('>', ' placeholder="temp">')}</div>
-      <div class="opbar esc" title="Pontos de Escudo do Endurecimento Defensivo: gastos antes dos PV temporários"><span>Escudo</span>${inp('escudo', 'v', 'Pontos de Escudo')}<i>/</i><b data-oc="escMax"></b><span></span></div>
-      <div class="opbar pp"><span>PP</span>${inp('pp', 'v', 'Pontos de Poder')}<i>/</i><b data-oc="ppMax"></b>${inp('pp', 't', 'PP temporários').replace('>', ' placeholder="temp">')}</div>
-      <div class="opbar dv"><span>DV</span>${inp('dv', 'v', 'Dados de Vida disponíveis')}<i>/</i><b data-oc="lvl"></b><button class="btn xs" data-ops="spendhd" title="Gastar 1 Dado de Vida (descanso curto)">Gastar</button></div>
-      <label class="fld opexa">Exaustão<select data-oexa="1">${optHTML([0, 1, 2, 3, 4, 5, 6].map(v => [v, v ? `${v} (−${2 * v} no d20)` : 'Nenhuma']), ex)}</select></label>
+  /** Recursos que esta ficha mostra: os do token (criatura com PV próprios) ou os da ficha. */
+  resOf(ch) { return this.tk && !this.tk.link && !this.alone ? Actor.res(this.tk) : ch.res; },
+  /** Barra fixa no topo da ficha, em todas as páginas: PV, PP, Escudo, DV, CR, iniciativa, deslocamento e exaustão. */
+  stat(ch) {
+    const R = this.resOf(ch), val = (r, k) => { const v = R[r] && R[r][k]; return v != null && v !== 0 ? v : (k === 'v' ? 0 : ''); };
+    const inp = (r, k, lab, ph) => `<input type="number" data-ores="${r}:${k}" value="${esc(val(r, k))}" aria-label="${esc(lab)}"${ph ? ` placeholder="${ph}" class="tmp"` : ''}>`;
+    const C = OP.calc(ch, this.tk), ex = OP.exa(ch, this.tk), esc0 = C.escMax > 0 || OP.n(R.escudo && R.escudo.v) > 0;
+    return `<div class="opstat" id="opStat">
+      <div class="osr os-pv" title="Pontos de Vida (atuais / máximos, temporários)"><span>PV</span>${inp('pv', 'v', 'PV atuais')}<i>/</i><b data-oc="pvMax"></b>${inp('pv', 't', 'PV temporários', 'temp')}</div>
+      <div class="osr os-pp" title="Pontos de Poder (atuais / máximos, temporários)"><span>PP</span>${inp('pp', 'v', 'PP atuais')}<i>/</i><b data-oc="ppMax"></b>${inp('pp', 't', 'PP temporários', 'temp')}</div>
+      ${esc0 ? `<div class="osr os-esc" title="Pontos de Escudo do Endurecimento Defensivo: gastos antes dos PV temporários"><span>Escudo</span>${inp('escudo', 'v', 'Pontos de Escudo')}<i>/</i><b data-oc="escMax"></b></div>` : ''}
+      <div class="os-chips"><div class="osr os-dv" title="Dados de Vida disponíveis / nível"><span>DV</span>${inp('dv', 'v', 'Dados de Vida disponíveis')}<i>/</i><b data-oc="lvl"></b><button class="btn xs" data-ops="spendhd" title="Gastar 1 Dado de Vida (descanso curto)">Gastar</button></div>
+      <div class="osc"><span>CR</span><b data-oc="cr"></b></div>
+      ${this.alone ? '' : `<button class="osc roll" data-oroll="init" title="Rolar iniciativa"><span>Iniciativa</span><b data-oc="init"></b></button>`}
+      <div class="osc"><span>Desl.</span><b data-oc="desl"></b></div>
+      <div class="osc"><span>Nível</span><b data-oc="lvl"></b></div>
+      <label class="osc exa"><span>Exaustão</span><select data-oexa="1" aria-label="Exaustão">${optHTML([0, 1, 2, 3, 4, 5, 6].map(v => [v, v ? `${v} (−${2 * v})` : '0']), ex)}</select></label></div>
     </div>`;
   },
   t_combate(ch) {
@@ -10959,7 +11164,6 @@ const OPS = {
       <div class="grid3">${this.sel(ch, 'cr_modo', 'Cálculo da CR', OP_CRM, { blank: false, def: OP_CRM[0] })}${this.tx(ch, 'cr_b', 'Bônus na CR', { type: 'number' })}${this.tx(ch, 'ini_b', 'Bônus de iniciativa', { type: 'number' })}${this.tx(ch, 'desl_b', 'Bônus de deslocamento (m)', { type: 'number' })}
         ${this.sel(ch, 'prim_sel', 'Atributo primário', OP_PRIM_SEL, { blank: false, def: 'Automático' })}${this.tx(ch, 'cd_b', 'Bônus na CD', { type: 'number' })}</div>
       <div class="row">${this.cb(ch, 'inefavel', 'Inefável (CD de Técnicas maior)')}${this.cb(ch, 'robusto', 'Robusto (+3 PV por nível)')}${OP.hkOn(ch, 'ho2') ? this.cb(ch, 'antevisao_on', 'Antevisão ativa (Haki)', 'Antevisão com Concentração: soma na CR') : ''}</div>
-      ${this.resHTML(ch)}
       <details class="opmore"><summary>Pontos de Vida, Dados de Vida e PP (cálculo)</summary><div class="grid3" style="margin-top:8px">${this.sel(ch, 'dv_sel', 'Dado de Vida', [['', 'Auto (do estilo)'], 'd6', 'd8', 'd10', 'd12'], { blank: false })}${this.sel(ch, 'pv_modo', 'PV por nível', [['', 'Média'], ['Rolagem', 'Rolagem']], { blank: false })}${this.tx(ch, 'pv_rol', 'Soma das rolagens', { type: 'number' })}${this.tx(ch, 'pv_b', 'Bônus em PV', { type: 'number' })}${this.tx(ch, 'pp_b', 'Bônus em PP', { type: 'number' })}${this.out('dvTxt', 'Dados de Vida')}</div></details>
       ${this.ta(ch, 'condicoes', 'Condições e notas de combate', { rows: 2 })}
       ${this.sec('Ataques')}<div class="opatks">${this.atkHTML(ch)}</div>
@@ -11066,8 +11270,7 @@ const OPS = {
       <div class="grid3"><label class="fld">Nível de Desafio<select data-of="nd">${optHTML([['', '—'], ...OP_ND.map(x => [x[0], 'ND ' + x[0]])], nd)}</select></label>${r ? `<div class="opout"><span>XP</span><b>${r[10].toLocaleString('pt-BR')}</b></div><div class="opout"><span>Dano por rodada</span><b>${r[7]}–${r[8]}</b></div>` : ''}</div>
       <div class="row"><button class="btn sm primary" data-ops="applynd" ${r ? '' : 'disabled'}>Aplicar ND ${esc(nd)}</button><span class="hint">Cria também um ataque com o dano da tabela.</span></div>
       <div class="grid3">${this.tx(ch, 'tipo_criatura', 'Tipo (humanoide, fera…)')}${this.sel(ch, 'tamanho', 'Tamanho', Object.keys(OP_TAM))}${this.tx(ch, 'pb_fixo', 'Proficiência fixa', { type: 'number' })}${this.tx(ch, 'cr_fixo', 'CR fixa', { type: 'number' })}${this.tx(ch, 'pv_fixo', 'PV máximos fixos', { type: 'number' })}${this.tx(ch, 'pp_fixo', 'PP máximos fixos', { type: 'number' })}${this.tx(ch, 'atk_fixo', 'Ataque de Técnica fixo', { type: 'number' })}${this.tx(ch, 'cd_fixo', 'CD fixa', { type: 'number' })}${this.tx(ch, 'desl_fixo', 'Deslocamento (m)', { type: 'number' })}</div>
-      <div class="grid2">${this.ta(ch, 'resist', 'Resistências, imunidades e vulnerabilidades', { rows: 2 })}${this.ta(ch, 'sentidos', 'Sentidos e idiomas', { rows: 2 })}</div>${this.ta(ch, 'lendarias', 'Características, ações poderosas, reações e ações lendárias', { rows: 4 })}
-      ${this.resHTML(ch)}`;
+      <div class="grid2">${this.ta(ch, 'resist', 'Resistências, imunidades e vulnerabilidades', { rows: 2 })}${this.ta(ch, 'sentidos', 'Sentidos e idiomas', { rows: 2 })}</div>${this.ta(ch, 'lendarias', 'Características, ações poderosas, reações e ações lendárias', { rows: 4 })}`;
   },
   /* ---------- valores calculados ---------- */
   vals(ch, C) {
@@ -11091,6 +11294,10 @@ const OPS = {
     const m = root || $('#modal'); if (!m || !this.ch) return;
     const C = OP.calc(this.ch, this.tk), V = this.vals(this.ch, C);
     $$('[data-oc]', m).forEach(el => { const v = V[el.dataset.oc]; el.textContent = v == null || v === '' ? '—' : String(v); });
+    const R = this.resOf(this.ch);
+    $$('[data-ores]', m).forEach(el => { if (el === document.activeElement) return; const [r, k] = el.dataset.ores.split(':'), v = R[r] && R[r][k]; const s2 = v != null && v !== 0 ? String(v) : (k === 'v' ? '0' : ''); if (el.value !== s2) el.value = s2; });
+    const ex = $('[data-oexa]', m); if (ex && ex !== document.activeElement) ex.value = String(OP.exa(this.ch, this.tk));
+    const pv = $('.opstat .os-pv', m); if (pv) { const v = OP.n(R.pv && R.pv.v); pv.classList.toggle('low', C.pvMax > 0 && v <= C.pvMax / 4); pv.classList.toggle('down', v <= 0 && C.pvMax > 0); }
     $$('[data-oskp]', m).forEach(el => { const id = el.dataset.oskp, auto = OP.skProf(this.ch, id) >= 1 && !((this.ch.sk[id] | 0) >= 1); el.indeterminate = auto; el.title = auto ? 'Proficiente pelo estágio Treinado do Haki' : 'Proficiente'; });
   },
   /* ---------- eventos ---------- */
@@ -11130,7 +11337,7 @@ const OPS = {
     }
     if (el.dataset.oskb) { const n = num(v, 0); if (n) ch.skb[el.dataset.oskb] = n; else delete ch.skb[el.dataset.oskb]; this.save(); return true; }
     if (el.dataset.ores) {
-      const [r, k] = el.dataset.ores.split(':'), R = (this.tk && !this.tk.link && !this.alone ? Actor.res(this.tk) : ch.res);
+      const [r, k] = el.dataset.ores.split(':'), R = this.resOf(ch);
       (R[r] ||= { v: 0, max: 0, t: 0 })[k] = num(v, 0); this.save(); return true;
     }
     if (el.dataset.oexa) { const n = clamp(num(v, 0) | 0, 0, 6); const L = this.tk && !this.alone ? Actor.conds(this.tk) : (ch.conds ||= []); const i = L.findIndex(c => c.id === 'exaustao'); if (n) { if (i >= 0) L[i].v = n; else L.push({ id: 'exaustao', v: n }); } else if (i >= 0) L.splice(i, 1); this.save(); if (!this.alone) Bus.emit('tokens'); return true; }
@@ -11439,7 +11646,7 @@ const OPComp = {
    ============================================================ */
 const MIST_COLORS = [['#e6ebf0', 'Branca'], ['#a9b3bf', 'Cinza'], ['#9fb88a', 'Pântano'], ['#b49ad6', 'Venenosa'], ['#d8c39a', 'Areia'], ['#7d8fa8', 'Noturna'], ['#c46a6a', 'Sangue'], ['#e6cf86', 'Dourada'], ['#8cc7e8', 'Mar'], ['#3b4150', 'Sombria']];
 const Mist = {
-  tex: new Map(), c: null, m: null, t0: 0,
+  tex: new Map(), c: null, M: null, mBase: '', mN: 0, mH: 0, mK: 1,
   def() { return { on: false, all: true, d: 0.6, c: '#e6ebf0', sp: 1, dir: 30, hide: 0, areas: [] }; },
   of(sc) { sc = sc || S.scene; if (!sc) return null; return sc.mist ? Object.assign(this.def(), sc.mist) : null; },
   on() { const m = S.scene && S.scene.mist; return !!(m && m.on && (m.all || (m.areas && m.areas.length))); },
@@ -11468,40 +11675,54 @@ const Mist = {
     }
     x.putImageData(im, 0, 0); if (this.tex.size > 24) this.tex.clear(); this.tex.set(color, cv); return cv;
   },
-  /** Desenha a neblina por cima do mapa e dos tokens (antes da escuridão e da névoa de guerra). */
+  /** Máscara das áreas pintadas: no espaço do mapa, em baixa resolução, refeita só quando as áreas mudam
+      (pincelando, só as áreas novas são acrescentadas). */
+  mask(m) {
+    const A = m.areas || [], r = FogFX.rect(), base = `${S.scene.id}|${r.x},${r.y},${r.w},${r.h}|${isPhone() ? 1 : 0}`;
+    const hash = n => { let h = 7; for (let i = 0; i < n; i++) { const a = A[i]; h = (Math.imul(h, 31) + a[0] * 3 + a[1] * 7 + a[2] * 13) | 0; } return h; };
+    const M = this.M || (this.M = document.createElement('canvas')), x = M.getContext('2d');
+    let from = 0;
+    if (this.mBase === base && this.mN <= A.length && this.mH === hash(this.mN)) { if (this.mN === A.length) return M; from = this.mN; }
+    else {
+      const max = isPhone() ? 384 : 512, k = Math.min(1, max / Math.max(r.w, r.h, 1));
+      M.width = Math.max(2, Math.round(r.w * k)); M.height = Math.max(2, Math.round(r.h * k)); this.mK = k;
+      x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, M.width, M.height);
+    }
+    const k = this.mK; x.setTransform(k, 0, 0, k, -r.x * k, -r.y * k);
+    for (let i = from; i < A.length; i++) {
+      const [ax, ay, ar] = A[i], g = x.createRadialGradient(ax, ay, ar * 0.25, ax, ay, ar);
+      g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(0.6, 'rgba(0,0,0,.85)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      x.fillStyle = g; x.beginPath(); x.arc(ax, ay, ar, 0, TAU); x.fill();
+    }
+    this.mBase = base; this.mN = A.length; this.mH = hash(A.length); return M;
+  },
+  /** Desenha a neblina por cima do mapa e dos tokens (antes da escuridão e da névoa de guerra).
+      Leve: ruído pronto em três padrões deslizando numa tela pequena, ampliada de uma vez. */
   draw(ctx, cam, W, H, dpr, now) {
     const sc = S.scene, m = this.of(sc); if (!m || !this.on()) return false;
-    const q = Math.min(1, dpr) * (isPhone() ? 0.4 : 0.5), cw = Math.max(1, Math.ceil(W * q)), ch = Math.max(1, Math.ceil(H * q));
-    if (!this.c) { this.c = document.createElement('canvas'); this.m = document.createElement('canvas'); }
-    for (const c of [this.c, this.m]) { if (c.width !== cw) c.width = cw; if (c.height !== ch) c.height = ch; }
+    const r = FogFX.rect(), vx = Math.max(r.x, cam.x), vy = Math.max(r.y, cam.y), vw = Math.min(r.x + r.w, cam.x + W / cam.z) - vx, vh = Math.min(r.y + r.h, cam.y + H / cam.z) - vy;
+    if (vw <= 0 || vh <= 0) return false;
+    const q = (isPhone() ? 0.36 : 0.42) * (Perf.lite() ? 0.7 : 1), cw = Math.max(1, Math.ceil(W * q)), ch = Math.max(1, Math.ceil(H * q));
+    if (!this.c) this.c = document.createElement('canvas');
+    if (this.c.width !== cw) this.c.width = cw;
+    if (this.c.height !== ch) this.c.height = ch;
     const x = this.c.getContext('2d'), k = cam.z * q, gs = sc.grid.size, d = clamp(num(m.d, 0.6), 0.05, 1);
     x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.clearRect(0, 0, cw, ch);
     x.setTransform(k, 0, 0, k, -cam.x * k, -cam.y * k);
-    /* só sobre o mapa: recorta a área visível pelo tamanho da cena */
-    const vx = Math.max(0, cam.x), vy = Math.max(0, cam.y), vw = Math.min(Grid.W(), cam.x + W / cam.z) - vx, vh = Math.min(Grid.H(), cam.y + H / cam.z) - vy;
-    if (vw <= 0 || vh <= 0) return false;
     /* véu de fundo + três camadas de ruído em escalas e ângulos diferentes, andando com o vento (assim a repetição não aparece) */
     x.globalAlpha = 0.2 * d; x.fillStyle = m.c; x.fillRect(vx, vy, vw, vh);
-    const t = (S.camp.settings.anim ? now / 1000 : 0) * clamp(num(m.sp, 1), 0, 4), ang = num(m.dir, 30) * Math.PI / 180, ux = Math.cos(ang), uy = Math.sin(ang), tex = this.noise(m.c);
-    for (const [cells, v, al, rot] of [[17, 0.22, 0.75, 23], [7.3, 0.5, 0.5, -41], [3.1, 0.95, 0.3, 67]]) {
-      const tile = cells * gs, s = tile / 256, ox = ux * v * gs * t, oy = uy * v * gs * t;
-      const p = x.createPattern(tex, 'repeat'); if (!p) continue;
-      if (p.setTransform) p.setTransform(new DOMMatrix().translateSelf(ox, oy).rotateSelf(rot).scaleSelf(s, s));
+    const t = (S.camp.settings.anim !== false ? now / 1000 : 0) * clamp(num(m.sp, 1), 0, 4), ang = num(m.dir, 30) * Math.PI / 180, ux = Math.cos(ang), uy = Math.sin(ang), tex = this.noise(m.c);
+    if (this.patTex !== tex || this.patCtx !== x) { this.patTex = tex; this.patCtx = x; this.pats = [0, 1, 2].map(() => x.createPattern(tex, 'repeat')); }
+    [[17, 0.22, 0.75, 23], [7.3, 0.5, 0.5, -41], [3.1, 0.95, 0.3, 67]].forEach(([cells, v, al, rot], i) => {
+      const p = this.pats[i]; if (!p) return;
+      const s = cells * gs / 256;
+      if (p.setTransform) p.setTransform(new DOMMatrix().translateSelf(ux * v * gs * t, uy * v * gs * t).rotateSelf(rot).scaleSelf(s, s));
       x.globalAlpha = al * d; x.fillStyle = p; x.fillRect(vx, vy, vw, vh);
-    }
-    if (!m.all) {
-      /* só nas áreas pintadas: máscara com bordas suaves */
-      const mx = this.m.getContext('2d');
-      mx.setTransform(1, 0, 0, 1, 0, 0); mx.clearRect(0, 0, cw, ch); mx.setTransform(k, 0, 0, k, -cam.x * k, -cam.y * k);
-      for (const [ax, ay, ar] of m.areas || []) {
-        if (ax + ar < vx || ax - ar > vx + vw || ay + ar < vy || ay - ar > vy + vh) continue;
-        const g = mx.createRadialGradient(ax, ay, ar * 0.25, ax, ay, ar);
-        g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(0.6, 'rgba(0,0,0,.85)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-        mx.fillStyle = g; mx.beginPath(); mx.arc(ax, ay, ar, 0, TAU); mx.fill();
-      }
-      x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'destination-in'; x.drawImage(this.m, 0, 0); x.globalCompositeOperation = 'source-over';
-    }
-    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = S.pv ? 1 : 0.55; ctx.imageSmoothingQuality = 'low';
+    });
+    x.globalAlpha = 1;
+    /* só nas áreas pintadas: uma máscara pronta, com bordas suaves */
+    if (!m.all) { x.globalCompositeOperation = 'destination-in'; x.imageSmoothingEnabled = true; x.drawImage(this.mask(m), r.x, r.y, r.w, r.h); x.globalCompositeOperation = 'source-over'; }
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = S.pv ? 1 : 0.55; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'low';
     ctx.drawImage(this.c, 0, 0, cw, ch, 0, 0, W * dpr, H * dpr); ctx.globalAlpha = 1;
     return true;
   },
@@ -11988,7 +12209,9 @@ const Weather = {
   def() { return { k: 'none', i: 0.6, c: '', wd: 60, ws: 0.25, tint: true, from: 'w', dur: 6, str: 0.6 }; },
   of(sc) { sc = sc || S.scene; return Object.assign(this.def(), (sc && sc.weather) || {}); },
   on() { const w = S.scene && S.scene.weather; return !!(w && w.k && w.k !== 'none' && WX[w.k]); },
-  meShow() { return Prefs.get('wxMe', true); },
+  meShow() { if (this.me == null) this.me = Prefs.get('wxMe', true); return this.me; },
+  /** Vai animar por cima do mapa neste quadro? */
+  live() { return (this.on() && (S.pv || this.meShow())) || this.ev.length > 0; },
   set(patch, quiet) {
     const sc = S.scene; if (!sc) return;
     if (!quiet) Hist.push();
@@ -12040,7 +12263,7 @@ const Weather = {
     return p;
   },
   /** Quantas partículas para a área e a intensidade. */
-  count(k, rc, i) { const d = (WX[k] || {}).d || 0; return Math.min(isPhone() ? 1000 : 2200, Math.round(d * clamp(i, 0.05, 1) * (rc.w * rc.h) / 1e6 * (isPhone() ? 0.6 : 1))); },
+  count(k, rc, i) { const d = (WX[k] || {}).d || 0, lite = Perf.lite() ? 0.5 : 1; return Math.min((isPhone() ? 1000 : 2200) * lite, Math.round(d * clamp(i, 0.05, 1) * (rc.w * rc.h) / 1e6 * (isPhone() ? 0.6 : 1) * lite)); },
   vortexC(w) { const cx = Number.isFinite(+w.cx) ? +w.cx : Grid.W() / 2, cy = Number.isFinite(+w.cy) ? +w.cy : Grid.H() / 2; return R.w2s(cx, cy); },
   /* ---------- desenho por quadro ---------- */
   draw(ctx, W, H, dpr, now) {
@@ -12419,7 +12642,7 @@ const Weather = {
       case 'wxc': this.set({ c: b.dataset.c }, true); return true;
       case 'wxtint': this.set({ tint: !(this.of().tint !== false) }, true); return true;
       case 'wxev': this.fire(b.dataset.k); return true;
-      case 'wxme': Prefs.set('wxMe', !this.meShow()); return true;
+      case 'wxme': this.me = !this.meShow(); Prefs.set('wxMe', this.me); return true;
     }
     return false;
   },
@@ -12734,6 +12957,9 @@ const Look = {
         <label class="fld">Cor da mesa (em volta do mapa)<div class="row nowrap"><input type="color" data-lk="table" value="${esc(o.table || (this.dark() ? '#0a0c11' : '#c9ced6'))}" style="width:44px;flex:none"><button type="button" class="btn xs ghost" data-lk="table0">Padrão</button></div></label>
         <label class="chk" style="align-self:end"><input type="checkbox" data-lk="glass" ${o.glass ? 'checked' : ''}> Painéis de vidro sobre o mapa</label>
       </div>
+      ${!Net.player && S.scene ? GridLook.html() : ''}
+      <div class="fld"><span>Desempenho neste aparelho</span><div class="seg wide" role="group">${[['auto', 'Automático'], ['lite', 'Leve'], ['max', 'Máximo']].map(([v, l]) => `<button type="button" data-pf="${v}" aria-pressed="${Perf.mode() === v}">${l}</button>`).join('')}</div>
+        <p class="hint" style="margin:4px 0 0">${Perf.mode() === 'lite' ? 'Leve: tela em resolução normal (sem nitidez extra), neblina, nuvens, chuva e chamas com menos quadros. Para celulares e PCs mais fracos.' : Perf.mode() === 'max' ? 'Máximo: tudo no capricho, até no celular. Pode esquentar e gastar bateria.' : `Automático: ajusta os efeitos ao aparelho e liga o modo leve sozinho se o mapa começar a travar.${Perf.autoLite ? ' <b>Modo leve ligado agora.</b>' : ''}`}</p></div>
       <div class="fld"><span>Roda do mouse no mapa</span><div class="seg wide" role="group">${[['zoom', 'Aproxima e afasta'], ['pan', 'Move o mapa']].map(([v, l]) => `<button type="button" data-wh="mode" data-v="${v}" aria-pressed="${Input.wheelPref().mode === v}">${l}</button>`).join('')}</div></div>
       <div class="grid2"><label class="fld">Velocidade da roda<select data-wh="speed">${optHTML([[0.5, 'Devagar'], [1, 'Normal'], [1.6, 'Rápida'], [2.4, 'Muito rápida']], Input.wheelPref().speed)}</select></label>
         <label class="chk" style="align-self:end"><input type="checkbox" data-wh="invert" ${Input.wheelPref().invert ? 'checked' : ''}> Inverter a direção</label></div>
@@ -12749,6 +12975,7 @@ const Look = {
         dlg.querySelector('.mbody').addEventListener('change', e => { const el = e.target; if (el.dataset && el.dataset.wh) wh(el.dataset.wh, el.type === 'checkbox' ? el.checked : num(el.value, 1)); });
         dlg.querySelector('.mbody').addEventListener('click', e => {
           const w = e.target.closest('button[data-wh]'); if (w) { wh(w.dataset.wh, w.dataset.v); return; }
+          const pf = e.target.closest('button[data-pf]'); if (pf) { Perf.set(pf.dataset.pf); const mb = dlg.querySelector('.mbody'); const top = mb.scrollTop; mb.innerHTML = body(); mb.scrollTop = top; return; }
           const b = e.target.closest('button[data-lk]'); if (!b) return;
           if (b.dataset.lk === 'table0') set('table', ''); else set(b.dataset.lk, b.dataset.v);
         });
@@ -12780,7 +13007,8 @@ const SYN_SFX = [
   ['gun', 'Tiro'], ['cannon', 'Canhão'], ['explosion', 'Explosão'], ['thunder', 'Trovão'], ['magic', 'Magia'], ['heal', 'Cura'],
   ['alarm', 'Alarme'], ['heart', 'Coração batendo'], ['suspense', 'Tambor de suspense'], ['gong', 'Gongo'], ['coins', 'Moedas'], ['whoosh', 'Vulto passando'],
   ['splash', 'Splash na água'], ['phone', 'Telefone-caracol'], ['growl', 'Rugido'], ['discover', 'Descoberta'], ['victory', 'Vitória'], ['defeat', 'Derrota'],
-  ['gust', 'Rajada de vento'], ['arrow', 'Flecha'], ['glass', 'Vidro quebrando'], ['wave', 'Onda quebrando']
+  ['gust', 'Rajada de vento'], ['arrow', 'Flecha'], ['glass', 'Vidro quebrando'], ['wave', 'Onda quebrando'],
+  ['critwin', 'Crítico! (fanfarra)'], ['levelup', 'Subiu de nível'], ['critfail', 'Falha crítica (trombone triste)'], ['rimshot', 'Ba-dum-tss'], ['boing', 'Boing']
 ];
 /** Temas compostos aqui (originais), tocados por um sequenciador simples. */
 const SYN_MUSIC = [['saga', 'Saga do Mar (tema pirata)'], ['battle', 'Batalha'], ['mystery', 'Mistério'], ['adventure', 'Aventura'], ['tavern', 'Taverna'], ['lament', 'Lamento'], ['boss', 'Chefe final']];
@@ -12986,6 +13214,33 @@ const Synth = {
       case 'defeat': [[0, 0.5], [-1, 0.5], [-2, 0.5], [-5, 1.6]].reduce((tt, [s, d]) => { this.osc(c, o, tt, 'triangle', 392 * 2 ** (s / 12), 0, d + 0.2, 0.16, 0.03, true); return tt + d; }, t); break;
       case 'gust': this.noise(c, o, t, 'pink', 'bandpass', 250, 900, 1.5, 2.2, 0.7, 0.8); break;
       case 'glass': this.noise(c, o, t, 'white', 'highpass', 5000, 3000, 0.7, 0.35, 0.5, 0.001); for (let k = 0; k < 16; k++) this.osc(c, o, t + r(0, 0.5), 'sine', r(2500, 7000), 0, r(0.1, 0.35), 0.06, 0.001, true); break;
+      case 'critwin': {
+        [[0, 0.1], [4, 0.1], [7, 0.1], [12, 0.6]].reduce((tt, [s, d]) => { const f = 523.25 * 2 ** (s / 12); this.osc(c, o, tt, 'sawtooth', f, 0, d + 0.25, 0.08, 0.008, true); this.osc(c, o, tt, 'square', f / 2, 0, d + 0.2, 0.045, 0.008); return tt + d; }, t);
+        [0, 4, 7, 12].forEach(s => this.osc(c, o, t + 0.3, 'triangle', 1046.5 * 2 ** (s / 12), 0, 1.2, 0.05, 0.01, true));
+        this.noise(c, o, t + 0.3, 'white', 'highpass', 7000, 9000, 1, 1.0, 0.07, 0.02, true); break;
+      }
+      case 'levelup': [0, 4, 7, 12, 16, 19, 24].forEach((s, k) => this.osc(c, o, t + k * 0.055, 'square', 523.25 * 2 ** (s / 12), 0, k === 6 ? 0.7 : 0.09, 0.055, 0.003, k === 6)); [12, 16, 19].forEach(s => this.osc(c, o, t + 0.4, 'triangle', 523.25 * 2 ** (s / 12), 0, 0.9, 0.06, 0.01, true)); break;
+      case 'critfail': {
+        let tt = t;
+        [[233.08, 0.32], [220, 0.32], [207.65, 0.32], [196, 1.3]].forEach(([f, d], k) => {
+          const s = c.createOscillator(), lp = c.createBiquadFilter(), gg = c.createGain(); s.type = 'sawtooth'; s.frequency.setValueAtTime(f, tt);
+          lp.type = 'lowpass'; lp.Q.value = 6; lp.frequency.setValueAtTime(350, tt); lp.frequency.linearRampToValueAtTime(1500, tt + d * 0.35); lp.frequency.linearRampToValueAtTime(500, tt + d);
+          gg.gain.setValueAtTime(0.0001, tt); gg.gain.linearRampToValueAtTime(0.22, tt + 0.04); gg.gain.setValueAtTime(0.2, tt + d - 0.06); gg.gain.exponentialRampToValueAtTime(0.0001, tt + d + 0.05);
+          if (k === 3) { const lf = c.createOscillator(), lg = c.createGain(); lf.frequency.value = 5.5; lg.gain.value = f * 0.025; lf.connect(lg); lg.connect(s.frequency); lf.start(tt); lf.stop(tt + d + 0.1); }
+          s.connect(lp); lp.connect(gg); gg.connect(o); gg.connect(Snd.rev); s.start(tt); s.stop(tt + d + 0.1); tt += d + 0.04;
+        }); break;
+      }
+      case 'rimshot':
+        this.osc(c, o, t, 'sine', 210, 120, 0.16, 0.8); this.noise(c, o, t, 'white', 'bandpass', 1800, 1200, 0.9, 0.09, 0.25);
+        this.osc(c, o, t + 0.17, 'sine', 150, 80, 0.2, 0.85); this.noise(c, o, t + 0.17, 'white', 'bandpass', 1500, 900, 0.9, 0.1, 0.25);
+        this.noise(c, o, t + 0.42, 'white', 'highpass', 7000, 5000, 0.7, 1.4, 0.45, 0.002, true); this.osc(c, o, t + 0.42, 'square', 5400, 5200, 0.9, 0.015, 0.002); break;
+      case 'boing': {
+        const s = c.createOscillator(), gg = c.createGain(), lf = c.createOscillator(), lg = c.createGain(); s.type = 'triangle';
+        s.frequency.setValueAtTime(110, t); s.frequency.exponentialRampToValueAtTime(330, t + 0.12); s.frequency.exponentialRampToValueAtTime(220, t + 0.8);
+        lf.frequency.setValueAtTime(14, t); lf.frequency.linearRampToValueAtTime(8, t + 0.8); lg.gain.setValueAtTime(60, t); lg.gain.exponentialRampToValueAtTime(2, t + 0.85); lf.connect(lg); lg.connect(s.frequency);
+        gg.gain.setValueAtTime(0.0001, t); gg.gain.linearRampToValueAtTime(0.4, t + 0.02); gg.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
+        s.connect(gg); gg.connect(o); s.start(t); lf.start(t); s.stop(t + 0.95); lf.stop(t + 0.95); break;
+      }
     }
   }
 };
@@ -13103,19 +13358,42 @@ const Cut = {
     this.slides(stage, c);
   },
   slides(stage, c) {
-    const L = (c.slides || []).filter(s => s.img || s.text); const el = this.el;
+    const L = (c.slides || []).filter(s => s.img || s.text || s.vid); const el = this.el;
     if (!L.length) { this.slideT = setTimeout(() => this.el === el && this.close(), 5000); return; }
-    let i = 0;
-    const show = () => {
+    let i = 0, tok = 0;
+    const next = k => { if (this.el !== el || k !== tok) return; clearTimeout(this.slideT); i++; if (i >= L.length) this.close(); else show(); };
+    const show = async () => {
       if (this.el !== el) return;
-      const s = L[i], url = s.img ? Img.url(s.img) : '';
-      const d = document.createElement('div'); d.className = 'cut-slide' + (i % 2 ? ' alt' : '');
+      const s = L[i], my = ++tok, url = s.img ? Img.url(s.img) : '';
+      if (this.vid) { try { this.vid.pause(); } catch { /* ok */ } this.vid = null; }
+      const d = document.createElement('div'); d.className = 'cut-slide' + (i % 2 ? ' alt' : '') + (s.vid ? ' vid' : '');
       d.style.setProperty('--dur', clamp(num(s.dur, 5), 1, 60) + 's');
       if (s.img) { const setBg = k => { const u = Img.url(s.img); if (u) d.style.backgroundImage = `url("${u}")`; else if (k < 30 && this.el === el) setTimeout(() => setBg(k + 1), 200); }; if (url) d.style.backgroundImage = `url("${url}")`; else setBg(0); }
       stage.appendChild(d); requestAnimationFrame(() => d.classList.add('on'));
-      const old = [...stage.children].slice(0, -1); setTimeout(() => old.forEach(x => x.remove()), 1300);
+      const old = [...stage.children].slice(0, -1); setTimeout(() => old.forEach(x => { x.querySelectorAll('video').forEach(v => { try { v.pause(); } catch { /* ok */ } v.removeAttribute('src'); }); x.remove(); }), 1300);
       const cap = el.querySelector('.cut-cap'); cap.classList.remove('on'); setTimeout(() => { cap.textContent = s.text || ''; if (s.text) cap.classList.add('on'); }, 350);
-      this.slideT = setTimeout(() => { i++; if (i >= L.length) this.close(); else show(); }, clamp(num(s.dur, 5), 1, 60) * 1000);
+      if (s.vid) {
+        /* vídeo no meio da sequência: toca até o fim (ou pelos segundos escolhidos) */
+        const m = Snd.item(s.vid), ld = el.querySelector('.cut-load');
+        if (!m) { this.slideT = setTimeout(() => next(my), 600); return; }
+        ld.hidden = false; const prog = ev => { if (ev && this.el === el) el.querySelector('.cut-lt').textContent = `Carregando o vídeo… ${Math.round(ev.f * 100)}%`; }; Bus.on('fprog', prog);
+        const src = await Snd.src(m); Bus.off('fprog', prog); ld.hidden = true;
+        if (this.el !== el || my !== tok) return;
+        const lim = num(s.dur, 0) > 0 ? num(s.dur, 0) * 1000 : 0;
+        if (src && src.yt) {
+          d.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${src.yt}?autoplay=1&controls=0&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; fullscreen" title="${esc(m.n)}"></iframe>`;
+          this.slideT = setTimeout(() => next(my), lim || 60000); return;
+        }
+        if (!src || !src.url) { cap.textContent = 'Não consegui carregar o vídeo.'; cap.classList.add('on'); this.slideT = setTimeout(() => next(my), 2500); return; }
+        const v = this.vid = document.createElement('video'); v.src = src.url; v.playsInline = true; v.autoplay = true;
+        this.applyVol(); d.appendChild(v);
+        v.onended = () => next(my);
+        v.onerror = () => { this.slideT = setTimeout(() => next(my), 1500); };
+        if (lim) this.slideT = setTimeout(() => next(my), lim);
+        v.play().catch(() => { const b = document.createElement('button'); b.className = 'btn primary cut-tap'; b.textContent = '▶ Tocar'; b.onclick = () => { v.play(); b.remove(); }; el.appendChild(b); });
+        return;
+      }
+      this.slideT = setTimeout(() => next(my), clamp(num(s.dur, 5), 1, 60) * 1000);
     };
     show();
   },
@@ -13189,7 +13467,7 @@ Bus.on('tokens scene', () => Trig.queue());
 const Studio = {
   tab: 'play', edit: null, me: false,
   open(tab) {
-    if (Net.player) tab = 'mix'; if (tab) this.tab = tab;
+    if (Net.player && tab !== 'crit') tab = 'mix'; if (tab) this.tab = tab;
     UI.dialog({ title: Net.player ? 'Som' : 'Som, música e cutscenes', cls: 'mid', body: `<div id="stu">${this.html()}</div>`, buttons: [{ label: 'Fechar', value: null }],
       onOpen: dlg => {
         const B = dlg.querySelector('.mbody');
@@ -13201,12 +13479,12 @@ const Studio = {
   },
   re() { const s = $('#stu'); if (s) s.innerHTML = this.html(); },
   tabs() {
-    const T = Net.player ? [['mix', 'Volume']] : [['play', 'Tocar'], ['lib', 'Biblioteca'], ['cuts', 'Cutscenes'], ['mix', 'Volume']];
+    const T = Net.player ? [['mix', 'Volume'], ['crit', 'Críticos']] : [['play', 'Tocar'], ['lib', 'Biblioteca'], ['cuts', 'Cutscenes'], ['crit', 'Críticos'], ['mix', 'Volume']];
     return `<div class="seg wide" role="tablist">${T.map(([k, l]) => `<button data-stab="${k}" role="tab" aria-pressed="${this.tab === k}">${l}</button>`).join('')}</div>`;
   },
   html() {
-    const t = Net.player ? 'mix' : this.tab;
-    return this.tabs() + `<div class="stu-body">${t === 'play' ? this.playHTML() : t === 'lib' ? this.libHTML() : t === 'cuts' ? (this.edit ? this.cutEdHTML() : this.cutsHTML()) : this.mixHTML()}</div>`;
+    const t = Net.player && this.tab !== 'crit' ? 'mix' : this.tab;
+    return this.tabs() + `<div class="stu-body">${t === 'play' ? this.playHTML() : t === 'lib' ? this.libHTML() : t === 'cuts' ? (this.edit ? this.cutEdHTML() : this.cutsHTML()) : t === 'crit' ? CritSnd.studioHTML() : this.mixHTML()}</div>`;
   },
   now() { const m = Snd.mus; return m ? `<div class="stu-now">${icon('music', 'sm')} Tocando: <b>${esc(m.n || '')}</b><button class="btn xs" data-st="stopmus">${icon('stop', 'sm')} Parar</button></div>` : '<div class="stu-now muted">Nenhuma música tocando.</div>'; },
   playHTML() {
@@ -13247,19 +13525,20 @@ const Studio = {
         <label class="fld">Subtítulo<input type="text" data-ce="sub" value="${esc(c.sub || '')}" maxlength="120"></label>
         <label class="fld">Trilha sonora junto<select data-ce="music">${optHTML([['', 'Sem música (som do vídeo)']].concat(mus.map(m => [m.id, m.n])), c.music || '')}</select></label>
         <label class="fld">Quando acabar<select data-ce="after">${optHTML([['resume', 'Volta a música da mesa'], ['keep', 'Continua a trilha da cutscene']], c.after || 'resume')}</select></label></div>
+      <div class="row"><button class="btn sm" data-st="cutvid">${icon('upload', 'sm')} Enviar vídeo</button><button class="btn sm ghost" data-st="cutvidlink">${icon('link', 'sm')} Vídeo por link</button><span class="hint">${this.vidHint()}</span></div>
       <div class="row"><label class="chk"><input type="checkbox" data-ce="bars" ${c.bars !== false ? 'checked' : ''}> Faixas de cinema</label><label class="chk"><input type="checkbox" data-ce="skip" ${c.skip !== false ? 'checked' : ''}> Jogadores podem pular</label></div>
-      ${vids.length ? '' : `<p class="hint" style="margin:0">Para usar vídeo, adicione um arquivo ou link de vídeo na Biblioteca.</p>`}
-      ${c.video ? '' : `<h3 class="sec">Imagens</h3>
-      <div class="stack" style="gap:8px">${(c.slides || []).map((s, i) => `<div class="stu-slide"><span class="thumb" style="${s.img && Img.url(s.img) ? `background-image:url('${Img.url(s.img)}')` : ''}"></span>
-        <input type="text" data-cs="text" data-i="${i}" value="${esc(s.text || '')}" placeholder="Legenda (opcional)" maxlength="200">
-        <label class="row nowrap" title="Segundos na tela"><input type="number" data-cs="dur" data-i="${i}" value="${num(s.dur, 5)}" min="1" max="60" style="width:62px"><span class="hint">s</span></label>
-        <button class="btn xs icon ghost" data-st="sup" data-i="${i}" aria-label="Subir">↑</button><button class="btn xs icon ghost danger" data-st="sdel" data-i="${i}" aria-label="Tirar">${icon('trash', 'sm')}</button></div>`).join('')}</div>
-      <div class="row"><button class="btn sm" data-st="sadd">${icon('image', 'sm')} Adicionar imagem</button><button class="btn sm ghost" data-st="stext">Só texto</button></div>`}`;
+      ${c.video ? '' : `<h3 class="sec">Sequência (imagens, textos e vídeos)</h3>
+      <div class="stack" style="gap:8px">${(c.slides || []).map((s, i) => { const vm = s.vid ? Snd.item(s.vid) : null; return `<div class="stu-slide">${s.vid ? `<span class="thumb vid" title="${esc(vm ? vm.n : 'vídeo')}">${icon('play', 'sm')}</span>` : `<span class="thumb" style="${s.img && Img.url(s.img) ? `background-image:url('${Img.url(s.img)}')` : ''}"></span>`}
+        <input type="text" data-cs="text" data-i="${i}" value="${esc(s.text || '')}" placeholder="${s.vid ? esc(vm ? vm.n : 'Vídeo') + ': legenda (opcional)' : 'Legenda (opcional)'}" maxlength="200">
+        <label class="row nowrap" title="${s.vid ? 'Segundos de vídeo (0 = até o fim)' : 'Segundos na tela'}"><input type="number" data-cs="dur" data-i="${i}" value="${s.vid ? num(s.dur, 0) : num(s.dur, 5)}" min="${s.vid ? 0 : 1}" max="${s.vid ? 600 : 60}" style="width:62px"><span class="hint">${s.vid && !num(s.dur, 0) ? 'fim' : 's'}</span></label>
+        <button class="btn xs icon ghost" data-st="sup" data-i="${i}" aria-label="Subir">↑</button><button class="btn xs icon ghost danger" data-st="sdel" data-i="${i}" aria-label="Tirar">${icon('trash', 'sm')}</button></div>`; }).join('')}</div>
+      <div class="row"><button class="btn sm" data-st="sadd">${icon('image', 'sm')} Adicionar imagem</button><button class="btn sm" data-st="svid">${icon('play', 'sm')} Adicionar vídeo</button><button class="btn sm ghost" data-st="stext">Só texto</button></div>`}`;
   },
   mixHTML() {
     const v = Snd.vols(), r = (k, l, val) => `<label class="fld">${l}<input type="range" min="0" max="1" step="0.05" value="${val}" data-mx="${k}"></label>`;
     return `${this.now()}<div class="grid2">${r('all', 'Volume geral', v.all)}${r('mus', 'Música', v.mus)}${r('sfx', 'Efeitos', v.sfx)}${r('vid', 'Vídeos', num(v.vid, 0.9))}${r('amb', 'Ambiente', Amb.vol)}</div>
       <label class="chk"><input type="checkbox" data-mx="mute" ${v.mute ? 'checked' : ''}> Silenciar tudo neste aparelho</label>
+      <label class="chk"><input type="checkbox" data-mx="critme" ${CritSnd.me() ? 'checked' : ''}> Ouvir sons de crítico</label>
       <p class="hint" style="margin:0">Os volumes valem só para este aparelho.</p>`;
   },
   async click(e) {
@@ -13284,6 +13563,9 @@ const Studio = {
       case 'sadd': UI.pickFile('image/*', async f => { const im = await Img.fromFile(f, 1920); (this.edit.slides ||= []).push({ img: im.id, text: '', dur: 5 }); this.reopenEdit(); }); break;
       case 'stext': (this.edit.slides ||= []).push({ img: null, text: 'Enquanto isso…', dur: 4 }); this.re(); break;
       case 'sdel': this.edit.slides.splice(i, 1); this.re(); break;
+      case 'cutvid': this.pickVideo(m => { this.edit.video = m.id; if (!this.edit.n || this.edit.n === 'Nova cutscene') this.edit.n = m.n; this.reopenEdit(); }); break;
+      case 'cutvidlink': { const m = await this.videoLink(); if (m) this.edit.video = m.id; this.reopenEdit(); break; }
+      case 'svid': this.pickVideo(m => { (this.edit.slides ||= []).push({ vid: m.id, text: '', dur: 0 }); this.reopenEdit(); }); break;
       case 'sup': if (i > 0) { const s = this.edit.slides; [s[i - 1], s[i]] = [s[i], s[i - 1]]; this.re(); } break;
     }
   },
@@ -13294,14 +13576,41 @@ const Studio = {
     if (el.dataset.st === 'me') { this.me = el.checked; return; }
     if (el.dataset.sl) { const m = d.lib[+el.dataset.i]; if (!m) return; const k = el.dataset.sl; m[k] = k === 'vol' ? num(el.value, 1) : k === 'loop' ? el.checked : el.value; Store.mark(); if (k === 'k') this.re(); return; }
     if (el.dataset.ce && this.edit) { const k = el.dataset.ce; this.edit[k] = el.type === 'checkbox' ? el.checked : el.value; if (k === 'video') this.re(); return; }
-    if (el.dataset.cs && this.edit) { const s = this.edit.slides[+el.dataset.i]; if (s) s[el.dataset.cs] = el.dataset.cs === 'dur' ? clamp(num(el.value, 5), 1, 60) : el.value; return; }
+    if (el.dataset.cs && this.edit) { const s = this.edit.slides[+el.dataset.i]; if (s) s[el.dataset.cs] = el.dataset.cs === 'dur' ? (s.vid ? clamp(num(el.value, 0), 0, 600) : clamp(num(el.value, 5), 1, 60)) : el.value; return; }
     if (el.dataset.mx) this.input(e);
   },
   input(e) {
     const el = e.target, k = el.dataset && el.dataset.mx; if (!k) { if (el.dataset && el.dataset.ce && this.edit && el.type === 'text') this.edit[el.dataset.ce] = el.value; if (el.dataset && el.dataset.cs && this.edit && el.type === 'text') { const s = this.edit.slides[+el.dataset.i]; if (s) s.text = el.value; } return; }
     if (k === 'amb') { Amb.setVol(el.value); return; }
+    if (k === 'critme') { CritSnd.setMe(el.checked); return; }
     if (k === 'mute') { Snd.setVol('mute', el.checked); if (Amb.mute !== el.checked) Amb.toggleMute(); return; }
     Snd.setVol(k, num(el.value, 0.8));
+  },
+  vidHint() { return Net.live && !Net.p2p ? 'Mesa do claude.ai: vídeos de até 4 MB (maiores, por link ou YouTube).' : Net.live ? 'Mesa direta: os jogadores baixam o vídeo do mestre (até 60 MB).' : 'mp4 ou webm, até 60 MB; ou link/YouTube.'; },
+  /** Envia um arquivo de vídeo para a biblioteca e devolve o item. */
+  pickVideo(done) {
+    UI.pickFile('video/*', async f => {
+      if (!f) return;
+      if (!/^video\//.test(f.type || '') && !/\.(mp4|webm|mov|m4v|ogv)$/i.test(f.name || '')) { UI.toast('Escolha um arquivo de vídeo (mp4 ou webm).', 'bad'); this.reopenEdit(); return; }
+      if (Net.live && !Net.p2p && f.size > Media.LIMIT_DB) { UI.toast(`Vídeo de ${Media.size(f.size)}: a mesa do claude.ai aceita até 4 MB. Use um link (YouTube, Dropbox…).`, 'bad'); this.reopenEdit(); return; }
+      if (f.size > Media.LIMIT_P2P) { UI.toast(`Vídeo de ${Media.size(f.size)}: grande demais (até 60 MB). Use um link.`, 'bad'); this.reopenEdit(); return; }
+      const name = String(f.name || 'Vídeo').replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').slice(0, 60), t = UI.toast(`Guardando “${name}”…`, '', 60000);
+      try {
+        const id = await Media.put(f); t.remove && t.remove();
+        const m = { id: uid('snd'), n: name, k: 'video', file: id, size: f.size, vol: 1 };
+        Snd.data().lib.push(m); Store.mark(); UI.toast(`Vídeo “${name}” pronto`, 'ok'); done(m);
+      } catch (e) { t.remove && t.remove(); console.warn(e); UI.toast('Não consegui guardar o vídeo.', 'bad'); this.reopenEdit(); }
+    });
+  },
+  async videoLink() {
+    const keep = this.edit;
+    const v = await UI.dialog({ title: 'Vídeo por link', cls: 'narrow', body: `<label class="fld">Link<input type="url" id="vlU" placeholder="https://youtu.be/… ou https://…/video.mp4"></label><label class="fld">Nome<input type="text" id="vlN" maxlength="60" placeholder="Abertura do arco"></label><p class="hint" style="margin:0">YouTube ou link direto de arquivo (.mp4, .webm). Cada pessoa carrega o vídeo direto do link.</p>`,
+      buttons: [{ label: 'Cancelar', value: null }, { label: 'Usar', primary: true, value: d => ({ u: $('#vlU', d).value.trim(), n: $('#vlN', d).value.trim() }) }] });
+    this.edit = keep;
+    if (!v) return null;
+    if (!/^https?:\/\//i.test(v.u)) { UI.toast('Esse link não parece válido.', 'bad'); return null; }
+    const m = { id: uid('snd'), n: v.n || (Snd.ytId(v.u) ? 'YouTube' : v.u.split('/').pop().slice(0, 60)), k: 'video', url: v.u, vol: 1 };
+    Snd.data().lib.push(m); Store.mark(); return m;
   },
   addFile() {
     UI.pickFile('audio/*,video/*', async f => {
@@ -13327,6 +13636,166 @@ const Studio = {
   }
 };
 /* ============================================================
+   Sons de crítico: cada personagem escolhe um som para o acerto
+   crítico e outro para a falha crítica (prontos, da biblioteca da
+   mesa ou um arquivo curto enviado pelo próprio jogador). Quando a
+   rolagem dele dá crítico, a mesa inteira ouve. O mestre pode pôr
+   um som padrão para quem não escolheu (e para as criaturas) e
+   desligar tudo; cada pessoa pode silenciar só no seu aparelho.
+   ============================================================ */
+const CRIT_WIN = ['critwin', 'levelup', 'victory', 'magic', 'discover', 'gong', 'heal', 'thunder'];
+const CRIT_FAIL = ['critfail', 'rimshot', 'boing', 'defeat', 'glass', 'punch', 'splash', 'growl'];
+const CritSnd = {
+  REF: /^(syn:[a-z]{2,20}|snd[\w-]{2,40}|file:(?:db:|p2p:)?[\w-]{3,60})$/,
+  /** Arquivo de jogador: pequeno o bastante para viajar pela mesa. */
+  maxBytes() { return Net.live && Net.relay && !Net.gm && !Net.p2p ? 100e3 : 1e6; },
+  of(ch) { return Object.assign({ win: '', fail: '', winN: '', failN: '', vol: 1 }, (ch && ch.csnd) || {}); },
+  table() { return Object.assign({ win: '', fail: '', winN: '', failN: '', vol: 1 }, S.camp.settings.critDef || {}); },
+  on() { return S.camp.settings.critSnd !== false; },
+  me() { if (this._me == null) this._me = Prefs.get('critMe', true); return this._me; },
+  setMe(v) { this._me = !!v; Prefs.set('critMe', this._me); },
+  /** 1 = acerto crítico, -1 = falha crítica, 0 = nada. */
+  kind(m) {
+    if (!m || (m.kind !== 'roll' && m.kind !== 'attack')) return 0;
+    const rows = m.kind === 'attack' ? m.rows || [] : [m];
+    let win = false, fail = false;
+    for (const r of rows) {
+      const o = r.out;
+      if (o && o.crit) win = true;
+      else if (o && o.deg === 0 && !/autom|perdeu/i.test(String(o.label || ''))) fail = true;
+      /* 20 ou 1 natural no d20 também é "critar" para a mesa, se o resultado não disser o contrário */
+      else if (r.nat === 20 && (!o || o.hit !== false)) win = true;
+      else if (r.nat === 1 && (!o || !o.hit)) fail = true;
+    }
+    return win ? 1 : fail ? -1 : 0;
+  },
+  /** Quem rolou: o personagem do token, da ficha ou pelo nome. */
+  charOf(m) {
+    let t = null; if (m.src) for (const sc of S.camp.scenes) { t = sc.tokens.find(x => x.id === m.src); if (t) break; }
+    let ch = t && t.char ? chr(t.char) : null;
+    if (!ch && m.cid) ch = chr(m.cid);
+    if (!ch && !t && m.who) ch = S.camp.chars.find(c => c.name === m.who) || null;
+    return { t, ch };
+  },
+  /** Chegou uma rolagem (minha ou de outra pessoa). */
+  onLog(m) {
+    if (!this.on() || !this.me() || !m || Date.now() - num(m.ts, Date.now()) > 20000) return;
+    const k = this.kind(m); if (!k) return;
+    const { t, ch } = this.charOf(m);
+    if ((Net.player || S.pv) && (m.secret || (t && t.hidden))) return;
+    const own = this.of(ch), def = this.table(), key = k > 0 ? 'win' : 'fail';
+    const ref = own[key] || def[key]; if (!ref) return;
+    const vol = own[key] ? num(own.vol, 1) : num(def.vol, 1);
+    setTimeout(() => this.play(ref, vol), 260);
+  },
+  async play(ref, vol = 1) {
+    if (!ref || !this.REF.test(ref)) return;
+    if (!ref.startsWith('file:')) { Snd.sfx(ref, vol); return; }
+    try {
+      const s = await Snd.src({ file: ref.slice(5) }); if (!s || !s.url) return;
+      const a = new Audio(s.url), v = Snd.vols(); a.volume = clamp((v.mute ? 0 : v.all * v.sfx) * vol, 0, 1); a.play().catch(() => Snd.blocked());
+    } catch (e) { console.warn('som de crítico', e); }
+  },
+  /** Baixa antes os arquivos de crítico da mesa, para o primeiro crítico tocar na hora. */
+  prefetch() {
+    clearTimeout(this._pf); this._pf = setTimeout(async () => {
+      if (!Net.live) return;
+      const refs = new Set(); for (const c of S.camp.chars || []) { const o = this.of(c); for (const r of [o.win, o.fail]) if (r && r.startsWith('file:')) refs.add(r.slice(5)); }
+      const d = this.table(); for (const r of [d.win, d.fail]) if (r && r.startsWith('file:')) refs.add(r.slice(5));
+      for (const id of refs) { if (Snd.cache.has(id)) continue; try { await Snd.src({ file: id }); } catch { /* tenta de novo depois */ } }
+    }, 1500);
+  },
+  /* ---------- interface ---------- */
+  options(cur, name) {
+    const syn = new Map(SYN_SFX), g = (l, list) => list.length ? `<optgroup label="${esc(l)}">${list.map(([v, n]) => `<option value="${esc(v)}" ${v === cur ? 'selected' : ''}>${esc(n)}</option>`).join('')}</optgroup>` : '';
+    const win = CRIT_WIN.filter(k => syn.has(k)).map(k => ['syn:' + k, syn.get(k)]), fail = CRIT_FAIL.filter(k => syn.has(k)).map(k => ['syn:' + k, syn.get(k)]);
+    const rest = SYN_SFX.filter(([k]) => !CRIT_WIN.includes(k) && !CRIT_FAIL.includes(k)).map(([k, n]) => ['syn:' + k, n]);
+    const lib = ((S.camp.snd && S.camp.snd.lib) || []).filter(m => m.k === 'sfx').map(m => [m.id, m.n]);
+    const mine = cur && cur.startsWith('file:') ? [[cur, (name || 'Meu arquivo') + ' (arquivo)']] : [];
+    return `<option value="" ${cur ? '' : 'selected'}>— nenhum —</option>${g('Seu arquivo', mine)}${g('Para acerto crítico', win)}${g('Para falha crítica', fail)}${g('Biblioteca da mesa', lib)}${g('Outros efeitos', rest)}`;
+  },
+  /** Bloco de escolha para um personagem (cid) ou para o padrão da mesa (cid = '*'). */
+  block(cid, title) {
+    const ch = cid === '*' ? null : chr(cid), o = cid === '*' ? this.table() : this.of(ch);
+    const row = (k, l) => `<div class="cs-row"><span class="cs-l">${l}</span><select data-cs-sel="${k}" data-cs-cid="${esc(cid)}" aria-label="${l}">${this.options(o[k], o[k + 'N'])}</select>
+      <button class="btn xs icon ghost" data-cs-test="${k}" data-cs-cid="${esc(cid)}" aria-label="Ouvir" title="Ouvir">${icon('play', 'sm')}</button>
+      <button class="btn xs ghost" data-cs-up="${k}" data-cs-cid="${esc(cid)}" title="Enviar um áudio curto (até ${Media.size(this.maxBytes())})">${icon('upload', 'sm')} Arquivo</button></div>`;
+    return `<div class="cs-block">${title ? `<b class="cs-t">${esc(title)}</b>` : ''}${row('win', 'Acerto crítico')}${row('fail', 'Falha crítica')}
+      <label class="cs-row"><span class="cs-l">Volume</span><input type="range" min="0.1" max="1.5" step="0.05" value="${num(o.vol, 1)}" data-cs-vol="1" data-cs-cid="${esc(cid)}" aria-label="Volume do som de crítico"></label></div>`;
+  },
+  mine() { return (S.camp.chars || []).filter(c => Net.player ? c.owner === Net.me : c.kind === 'pc'); },
+  studioHTML() {
+    const L = this.mine(), gm = !Net.player;
+    return `<p class="hint" style="margin:0">Quando a rolagem do personagem dá acerto crítico ou falha crítica, a mesa inteira ouve o som escolhido. Dá para enviar um áudio curto seu (mp3, ogg, wav, m4a).</p>
+      ${!this.on() ? `<p class="hint" style="margin:0"><b>O mestre desligou os sons de crítico nesta mesa.</b></p>` : ''}
+      ${L.length ? L.map(c => this.block(c.id, c.name)).join('') : `<div class="empty">${Net.player ? 'Escolha seu personagem na mesa para configurar os sons dele.' : 'Nenhum personagem de jogador ainda.'}</div>`}
+      ${gm ? `<h3 class="sec">Mesa</h3><label class="chk"><input type="checkbox" data-cs-on="1" ${this.on() ? 'checked' : ''}> Tocar sons de crítico nesta mesa</label>${this.block('*', 'Padrão (criaturas e quem não escolheu)')}` : ''}
+      <label class="chk"><input type="checkbox" data-mx="critme" ${this.me() ? 'checked' : ''}> Ouvir sons de crítico neste aparelho</label>`;
+  },
+  /** Botão na ficha. */
+  inject(h, ch) {
+    if (!ch || (Net.player && ch.owner !== Net.me)) return h;
+    const b = `<button class="btn xs ghost cs-open" data-csnd="${esc(ch.id)}" title="Som que a mesa ouve quando este personagem tira crítico">${icon('vol', 'sm')}<span class="hide-m"> Sons de crítico</span></button>`;
+    const i = h.indexOf('class="mhead"'); if (i < 0) return h;
+    const j = h.indexOf('<span class="spacer"></span>', i); if (j < 0) return h;
+    return h.slice(0, j) + '<span class="spacer"></span>' + b + h.slice(j + '<span class="spacer"></span>'.length);
+  },
+  dialog(ch) {
+    if (!ch) return;
+    UI.dialog({ title: `Sons de crítico: ${ch.name}`, cls: 'narrow', body: `<div id="csDlg" data-cid="${esc(ch.id)}"><div class="cs-wrap">${this.block(ch.id)}</div><p class="hint" style="margin:0">A mesa inteira ouve quando ${esc(ch.name)} tira acerto crítico ou falha crítica.${this.on() ? '' : ' (O mestre desligou os sons de crítico nesta mesa.)'}</p></div>`, buttons: [{ label: 'Pronto', primary: true, value: null }] });
+  },
+  rerender() {
+    const s = $('#stu'); if (s && typeof Studio !== 'undefined' && Studio.tab === 'crit') { s.innerHTML = Studio.html(); return; }
+    const d = $('#csDlg .cs-wrap'); if (d) d.innerHTML = this.block($('#csDlg').dataset.cid);
+  },
+  target(cid) { if (cid === '*') { if (Net.player) return null; return (S.camp.settings.critDef ||= {}); } const ch = chr(cid); if (!ch || (Net.player && ch.owner !== Net.me)) return null; return (ch.csnd ||= {}); },
+  saved() { Store.mark(); Bus.emit('chars'); this.prefetch(); },
+  set(cid, k, v, n) { const o = this.target(cid); if (!o) return; o[k] = v; if (n !== undefined) o[k + 'N'] = n; this.saved(); },
+  upload(cid, k) {
+    UI.pickFile('audio/*', async f => {
+      if (!f) return;
+      if (!/^audio\//.test(f.type || '') && !/\.(mp3|ogg|oga|wav|m4a|aac|opus|webm|flac)$/i.test(f.name || '')) { UI.toast('Escolha um arquivo de áudio (mp3, ogg, wav, m4a).', 'bad'); return; }
+      const max = this.maxBytes();
+      if (f.size > max) { UI.toast(`Áudio de ${Media.size(f.size)}: o som de crítico aceita até ${Media.size(max)}. Use um trecho mais curto.`, 'bad'); return; }
+      const dur = await new Promise(r => { const a = new Audio(); a.preload = 'metadata'; a.onloadedmetadata = () => r(a.duration); a.onerror = () => r(0); a.src = URL.createObjectURL(f); setTimeout(() => r(0), 4000); });
+      if (dur > 15) { UI.toast('Esse áudio passa de 15 segundos: escolha um trecho curto, de efeito.', 'bad'); return; }
+      const name = String(f.name || 'Som').replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').slice(0, 40);
+      const blob = f.type ? f : new Blob([f], { type: 'audio/mpeg' });
+      try {
+        const id = Net.live && Net.relay && !Net.gm ? await Net.sendImage(blob) : await Media.put(blob);
+        this.set(cid, k, 'file:' + id, name);
+        UI.toast(`“${name}” é o seu som de ${k === 'win' ? 'acerto' : 'falha'} crítico.`, 'ok');
+      } catch (e) { console.warn(e); UI.toast('Não consegui enviar o áudio. Tente um arquivo menor.', 'bad'); }
+      this.rerender();
+      if (!$('#stu') && !$('#csDlg')) { const ch = chr(cid); if (ch) this.dialog(ch); else if (typeof Studio !== 'undefined') Studio.open('crit'); }
+    });
+  },
+  init() {
+    const cidOf = el => el.dataset.csCid;
+    document.addEventListener('click', e => {
+      const o = e.target.closest('[data-csnd]'); if (o) { e.preventDefault(); e.stopPropagation(); this.dialog(chr(o.dataset.csnd)); return; }
+      const t = e.target.closest('[data-cs-test]'); if (t) { const cid = cidOf(t), o2 = cid === '*' ? this.table() : this.of(chr(cid)), k = t.dataset.csTest; if (o2[k]) this.play(o2[k], num(o2.vol, 1)); else UI.toast('Nenhum som escolhido.'); return; }
+      const u = e.target.closest('[data-cs-up]'); if (u) { this.upload(cidOf(u), u.dataset.csUp); return; }
+    }, true);
+    document.addEventListener('change', e => {
+      const el = e.target;
+      if (el.dataset.csSel) { const k = el.dataset.csSel, v = el.value; if (v && !this.REF.test(v)) return; const cid = cidOf(el), cur = (cid === '*' ? this.table() : this.of(chr(cid))); this.set(cid, k, v, v.startsWith('file:') ? cur[k + 'N'] : ''); if (v) this.play(v, num(cur.vol, 1)); return; }
+      if (el.dataset.csVol) { this.set(cidOf(el), 'vol', clamp(num(el.value, 1), 0.1, 1.5)); return; }
+      if (el.dataset.csOn) { S.camp.settings.critSnd = el.checked; Store.mark(); this.rerender(); }
+    });
+    Bus.on('chars', () => this.prefetch());
+  }
+};
+CritSnd.init();
+
+/* toda mensagem nova passa por aqui (minha ou da mesa) */
+{
+  const fx0 = Log.fx;
+  Log.fx = function (m) { fx0.call(this, m); try { CritSnd.onLog(m); } catch (e) { console.warn('crítico', e); } };
+  const sh0 = Sheet.html;
+  Sheet.html = function () { return CritSnd.inject(sh0.call(this), this.ch); };
+}
+/* ============================================================
    Névoa de guerra com estilo: em vez de breu, o que não foi
    explorado aparece como o mapa todo borrado e apagado sob nuvens
    (Desfoque), ou como nuvens densas que se mexem (Nuvem). O antigo
@@ -13335,7 +13804,7 @@ const Studio = {
    ============================================================ */
 const FOG_STYLES = [['blur', 'Desfoque'], ['cloud', 'Nuvem'], ['dark', 'Breu']];
 const FogFX = {
-  A: null, M: null, P: null, key: '', pKey: '',
+  A: null, M: null, P: null, key: '', pKey: '', mKey: '',
   style() { const f = S.scene && S.scene.fog; return (f && f.style) || 'blur'; },
   animated() { return this.style() === 'cloud' && S.camp.settings.anim !== false; },
   /** Área do mapa (grid e imagem): a névoa nunca passa daqui. */
@@ -13388,11 +13857,11 @@ const FogFX = {
     this.pKey = key; return c;
   },
   draw(ctx, fogL, base, cam, W, H, dpr, now) {
-    const st = this.style(), anim = this.animated(), ph = isPhone(), q = ph ? 0.35 : 0.5;
+    const st = this.style(), anim = this.animated(), ph = isPhone(), q = (ph ? 0.35 : 0.5) * (Perf.lite() ? 0.7 : 1);
     const cw = Math.max(1, Math.ceil(W * dpr * q)), ch = Math.max(1, Math.ceil(H * dpr * q));
     const P = this.picture(st), r = this.rect(), k = cam.z * dpr * q;
-    const fr = anim ? Math.floor(now / 90) : 0;
-    const key = `${this.pKey}|${fogL.ver || 0}|${cam.x.toFixed(1)},${cam.y.toFixed(1)},${cam.z.toFixed(4)}|${cw}x${ch}|${fr}`;
+    const fr = anim ? Math.floor(now / (90 * Perf.slow())) : 0;
+    const mkey = `${fogL.ver || 0}|${cam.x.toFixed(1)},${cam.y.toFixed(1)},${cam.z.toFixed(4)}|${cw}x${ch}`, key = `${this.pKey}|${mkey}|${fr}`;
     if (!this.A) this.A = document.createElement('canvas');
     const A = this.A; if (A.width !== cw) A.width = cw; if (A.height !== ch) A.height = ch;
     if (key !== this.key) {
@@ -13407,11 +13876,14 @@ const FogFX = {
         this.clouds(x, k, ox, oy, '#a3abba', 2.9, 0.22, [t * 22, -t * 9], 64, ow, oh);
         x.restore();
       }
-      /* a máscara: a névoa pintada, copiada pequena e ampliada de volta (borda macia, sem filtro) */
+      /* a máscara: a névoa pintada, copiada pequena e ampliada de volta (borda macia, sem filtro); só muda quando a névoa ou a câmera mudam */
       const mq = q * 0.3, mw = Math.max(1, Math.ceil(W * dpr * mq)), mh = Math.max(1, Math.ceil(H * dpr * mq));
       if (!this.M) this.M = document.createElement('canvas');
-      const M = this.M; if (M.width !== mw) M.width = mw; if (M.height !== mh) M.height = mh;
-      const m = M.getContext('2d'); m.setTransform(1, 0, 0, 1, 0, 0); m.clearRect(0, 0, mw, mh); m.imageSmoothingEnabled = true; this.put(m, fogL, cam, dpr, mq);
+      const M = this.M;
+      if (mkey !== this.mKey || M.width !== mw || M.height !== mh) {
+        this.mKey = mkey; if (M.width !== mw) M.width = mw; if (M.height !== mh) M.height = mh;
+        const m = M.getContext('2d'); m.setTransform(1, 0, 0, 1, 0, 0); m.clearRect(0, 0, mw, mh); m.imageSmoothingEnabled = true; this.put(m, fogL, cam, dpr, mq);
+      }
       x.globalCompositeOperation = 'destination-in'; x.drawImage(M, 0, 0, mw, mh, 0, 0, cw, ch); x.globalCompositeOperation = 'source-over';
     }
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'medium';
@@ -13428,7 +13900,7 @@ const FogFX = {
   click(k, b) {
     const f = S.scene.fog;
     switch (k) {
-      case 'fogstyle': Hist.push(); f.style = b.dataset.k; Store.mark(); R.inv('fog'); this.key = ''; this.pKey = ''; return true;
+      case 'fogstyle': Hist.push(); f.style = b.dataset.k; Store.mark(); R.inv('fog'); this.key = ''; this.pKey = ''; this.mKey = ''; return true;
       case 'fogauto': Hist.push(); f.auto = f.auto === false; Store.mark(); R.inv('fog'); if (f.auto) { Explore.key = ''; Explore.schedule(); UI.toast('A névoa se abre por onde os personagens passam.'); } return true;
       case 'fogforget': Explore.reset(); return true;
       case 'fogpaint': Hist.push(); f.on = true; f.ops = [{ m: 'r', t: 'all' }]; S.sub.fog = 'hide-brush'; Store.mark(); R.inv('fog'); Bus.emit('scene'); UI.toast('Mapa limpo: pinte a névoa só onde quiser (pincel ou retângulo de Cobrir).', 'ok'); return true;
