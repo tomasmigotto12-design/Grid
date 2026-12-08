@@ -3458,7 +3458,10 @@ const R = {
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       const fr = this.fogL.ensure(cam, W, H, dpr, stale);
       ctx.globalAlpha = S.pv ? 1 : clamp(num(f.gmAlpha, 0.5), 0.05, 1);
+      /* a névoa fica só dentro do mapa: fora dele, a mesa aparece limpa */
+      ctx.save(); FogFX.clip(ctx, cam, dpr);
       if (FogFX.style() === 'dark') this.fogL.blit(ctx, cam, dpr); else { FogFX.draw(ctx, this.fogL, this.base, cam, W, H, dpr, now, fr); fogAnim = FogFX.animated(); }
+      ctx.restore();
       ctx.globalAlpha = 1;
       world();
     }
@@ -3471,7 +3474,7 @@ const R = {
     else if (lanim && !this.lightRaf) this.lightRaf = setTimeout(() => { this.lightRaf = 0; this.req(); }, 30);
     if (wx && (S.camp.settings.anim !== false || Weather.ev.length)) { if (isPhone()) { if (!this.wxT) this.wxT = setTimeout(() => { this.wxT = 0; this.req(); }, 30); } else this.req(); }
     else if (stale || this.fx.length) this.req();
-    else if (((mist && S.camp.settings.anim && num(S.scene.mist.sp, 1) > 0) || fogAnim) && !this.mistT) this.mistT = setTimeout(() => { this.mistT = 0; this.req(); }, 50);
+    else if (((mist && S.camp.settings.anim && num(S.scene.mist.sp, 1) > 0) || fogAnim) && !this.mistT && !document.hidden) this.mistT = setTimeout(() => { this.mistT = 0; this.req(); }, mist ? 50 : 90);
     else if (Combat.current() && S.camp.settings.anim && !this.pulseT) this.pulseT = setTimeout(() => { this.pulseT = 0; this.req(); }, 60);
   }
 };
@@ -5260,7 +5263,7 @@ const UI = {
       case 'fog': h = `<button class="btn sm" aria-pressed="${f.on}" data-o="fogon">${icon('fog', 'sm')} Névoa ${f.on ? 'ligada' : 'desligada'}</button><span class="sep"></span>
         ${sb('fog', 'reveal-rect', 'rect', 'Revelar área (retângulo)')}${sb('fog', 'hide-rect', 'square', 'Cobrir área (retângulo)')}${sb('fog', 'reveal-brush', 'brush', 'Revelar com pincel')}${sb('fog', 'hide-brush', 'pen', 'Cobrir com pincel')}
         <input type="range" min="0.5" max="8" step="0.5" value="${esc(sub.brush)}" data-oi="brush" style="width:80px" aria-label="Tamanho do pincel" title="Tamanho do pincel (células)"><span class="sep"></span>
-        <button class="btn sm ghost" data-o="fogall">Revelar tudo</button><button class="btn sm ghost" data-o="fognone">Cobrir tudo</button><span class="sep"></span>
+        <button class="btn sm ghost" data-o="fogall">Revelar tudo</button><button class="btn sm ghost" data-o="fognone">Cobrir tudo</button><button class="btn sm ghost" data-o="fogpaint" title="Tira a névoa do mapa inteiro e deixa o pincel Cobrir pronto: a névoa fica só onde você pintar">Só onde eu pintar</button><span class="sep"></span>
         <button class="btn sm" aria-pressed="${f.vision}" data-o="vision">${icon('eye', 'sm')} Visão dinâmica</button>${FogFX.opts()}`; break;
       case 'walls': { const ws = sub.wsnap || 'grid'; h = `${sb('wall', 'wall', 'wall', 'Parede ponto a ponto (Shift trava o ângulo)')}${sb('wall', 'pen', 'pen', 'Parede à mão livre')}${sb('wall', 'door', 'door', 'Porta')}${sb('wall', 'rect', 'rect', 'Sala retangular')}${sb('wall', 'circ', 'circle', 'Sala redonda')}${sb('wall', 'edit', 'select', 'Ajustar: arraste pontas e paredes')}${sb('wall', 'toggle', 'unlock', 'Abrir/fechar porta')}${sb('wall', 'erase', 'eraser', 'Apagar parede')}<span class="sep"></span>
         ${WallKind.opts()}<span class="sep"></span>
@@ -13332,53 +13335,84 @@ const Studio = {
    ============================================================ */
 const FOG_STYLES = [['blur', 'Desfoque'], ['cloud', 'Nuvem'], ['dark', 'Breu']];
 const FogFX = {
-  A: null, M: null, key: '', ver: 0,
+  A: null, M: null, P: null, key: '', pKey: '',
   style() { const f = S.scene && S.scene.fog; return (f && f.style) || 'blur'; },
   animated() { return this.style() === 'cloud' && S.camp.settings.anim !== false; },
+  /** Área do mapa (grid e imagem): a névoa nunca passa daqui. */
+  rect() {
+    const W = Grid.W(), H = Grid.H(), m = S.scene.map; let x0 = 0, y0 = 0, x1 = W, y1 = H;
+    if (m && m.img && m.w && m.h) { x0 = Math.min(x0, m.x || 0); y0 = Math.min(y0, m.y || 0); x1 = Math.max(x1, (m.x || 0) + m.w); y1 = Math.max(y1, (m.y || 0) + m.h); }
+    return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+  },
+  /** Recorta o desenho à área do mapa (em pixels da tela). */
+  clip(ctx, cam, dpr) { const r = this.rect(), k = cam.z * dpr; ctx.beginPath(); ctx.rect((r.x - cam.x) * k, (r.y - cam.y) * k, r.w * k, r.h * k); ctx.clip(); },
   /** Mapeia uma camada (Layer) para a tela reduzida por q. */
   put(x, L, cam, dpr, q) {
     const s = cam.z / L.z, dx = (L.wx - cam.x) * cam.z * dpr * q, dy = (L.wy - cam.y) * cam.z * dpr * q;
     x.drawImage(L.c, dx, dy, L.c.width * s / L.res * q, L.c.height * s / L.res * q);
   },
-  /** Padrão de nuvem preso ao mapa (anda junto quando a câmera anda). */
-  clouds(x, cam, dpr, q, color, cells, alpha, drift, rot) {
+  /** Padrão de nuvem preso ao mapa. k = pixels por unidade do mundo; o = canto do mapa na tela de destino. */
+  clouds(x, k, ox, oy, color, cells, alpha, drift, rot, w, h) {
     const tex = Mist.noise(color), p = x.createPattern(tex, 'repeat'); if (!p) return;
-    const gs = S.scene.grid.size, k = cam.z * dpr * q, tile = cells * gs * k, sc = tile / 256;
-    if (p.setTransform) p.setTransform(new DOMMatrix().translateSelf(-cam.x * k + drift[0] * k, -cam.y * k + drift[1] * k).rotateSelf(rot || 0).scaleSelf(sc, sc));
-    x.globalAlpha = alpha; x.fillStyle = p; x.fillRect(0, 0, x.canvas.width, x.canvas.height); x.globalAlpha = 1;
+    const tile = cells * S.scene.grid.size * k, sc = tile / 256;
+    if (p.setTransform) p.setTransform(new DOMMatrix().translateSelf(ox + drift[0] * k, oy + drift[1] * k).rotateSelf(rot || 0).scaleSelf(sc, sc));
+    x.globalAlpha = alpha; x.fillStyle = p; x.fillRect(ox, oy, w, h); x.globalAlpha = 1;
   },
-  draw(ctx, fogL, base, cam, W, H, dpr, now, redrawn) {
-    const st = this.style(), q = isPhone() ? 0.4 : 0.5, cw = Math.max(1, Math.ceil(W * dpr * q)), ch = Math.max(1, Math.ceil(H * dpr * q));
-    if (redrawn) this.ver++;
-    const anim = this.animated(), t = anim ? now / 1000 : 0;
-    const key = `${st}|${this.ver}|${base.ver || 0}|${cam.x.toFixed(2)},${cam.y.toFixed(2)},${cam.z.toFixed(4)}|${cw}x${ch}|${anim ? Math.floor(now / 50) : 0}|${Theme.table}`;
+  /** A "pintura" da névoa no espaço do mapa, feita uma vez só (muda quando o mapa muda), sem filtros: roda leve em qualquer aparelho. */
+  picture(st) {
+    const sc = S.scene, r = this.rect(), map = sc.map, im = map && map.img ? Img.get(map.img) : null;
+    const key = [sc.id, st, r.x, r.y, r.w, r.h, map ? [map.img, map.x, map.y, map.w, map.h, map.alpha].join(',') : '', im ? 1 : 0, sc.bg, sc.grid.size].join('|');
+    if (this.P && key === this.pKey) return this.P;
+    const max = isPhone() ? 900 : 1400, k = Math.min(1, max / Math.max(r.w, r.h, 1)), cw = Math.max(2, Math.round(r.w * k)), ch = Math.max(2, Math.round(r.h * k));
+    const c = this.P || (this.P = document.createElement('canvas')); c.width = cw; c.height = ch;
+    const x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.clearRect(0, 0, cw, ch);
+    if (st === 'blur') {
+      x.fillStyle = '#0b0d12'; x.fillRect(0, 0, cw, ch);
+      /* o mapa bem borrado: reduzido a poucos pixels e ampliado de volta (vale em qualquer navegador, sem filtro) */
+      const t = document.createElement('canvas'), tk = 64 / Math.max(r.w, r.h, 1); t.width = Math.max(2, Math.round(r.w * tk)); t.height = Math.max(2, Math.round(r.h * tk));
+      const tx = t.getContext('2d'); tx.imageSmoothingEnabled = true; tx.imageSmoothingQuality = 'high';
+      tx.fillStyle = sc.bg || '#23272f'; tx.fillRect((0 - r.x) * tk, (0 - r.y) * tk, Grid.W() * tk, Grid.H() * tk);
+      if (im) { try { tx.globalAlpha = clamp(num(map.alpha, 1), 0, 1); tx.drawImage(im, ((map.x || 0) - r.x) * tk, ((map.y || 0) - r.y) * tk, map.w * tk, map.h * tk); tx.globalAlpha = 1; } catch { /* imagem ainda carregando */ } }
+      const u = document.createElement('canvas'); u.width = t.width * 4; u.height = t.height * 4;
+      const ux = u.getContext('2d'); ux.imageSmoothingEnabled = true; ux.imageSmoothingQuality = 'high'; ux.drawImage(t, 0, 0, u.width, u.height);
+      x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; x.drawImage(u, 0, 0, cw, ch);
+      /* sem cor e escuro: dá para sentir o lugar, não para ler o que tem nele */
+      x.globalCompositeOperation = 'saturation'; x.fillStyle = 'rgba(128,128,128,.7)'; x.fillRect(0, 0, cw, ch);
+      x.globalCompositeOperation = 'source-over'; x.fillStyle = 'rgba(8,10,16,.5)'; x.fillRect(0, 0, cw, ch);
+      this.clouds(x, k, 0, 0, '#8e97a8', 11, 0.5, [0, 0], 17, cw, ch);
+      this.clouds(x, k, 0, 0, '#5f6878', 4.7, 0.3, [0, 0], -33, cw, ch);
+    } else {
+      x.fillStyle = '#12151c'; x.fillRect(0, 0, cw, ch);
+      this.clouds(x, k, 0, 0, '#4e5666', 13, 0.95, [0, 0], 21, cw, ch);
+    }
+    this.pKey = key; return c;
+  },
+  draw(ctx, fogL, base, cam, W, H, dpr, now) {
+    const st = this.style(), anim = this.animated(), ph = isPhone(), q = ph ? 0.35 : 0.5;
+    const cw = Math.max(1, Math.ceil(W * dpr * q)), ch = Math.max(1, Math.ceil(H * dpr * q));
+    const P = this.picture(st), r = this.rect(), k = cam.z * dpr * q;
+    const fr = anim ? Math.floor(now / 90) : 0;
+    const key = `${this.pKey}|${fogL.ver || 0}|${cam.x.toFixed(1)},${cam.y.toFixed(1)},${cam.z.toFixed(4)}|${cw}x${ch}|${fr}`;
     if (!this.A) this.A = document.createElement('canvas');
     const A = this.A; if (A.width !== cw) A.width = cw; if (A.height !== ch) A.height = ch;
     if (key !== this.key) {
       this.key = key;
-      const x = A.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.filter = 'none'; x.clearRect(0, 0, cw, ch);
-      if (st === 'blur') {
-        x.fillStyle = '#0b0d12'; x.fillRect(0, 0, cw, ch);
-        /* o mapa, bem borrado, sem cor e escuro: dá para sentir o lugar, não para ler o que tem nele */
-        const b = Math.max(6, Math.round(14 * q * Math.min(2, dpr) * Math.max(0.6, Math.min(1.6, cam.z))));
-        x.filter = `blur(${b}px) saturate(.3) brightness(.5)`; this.put(x, base, cam, dpr, q); x.filter = 'none';
-        this.clouds(x, cam, dpr, q, '#8e97a8', 11, 0.55, [0, 0], 17);
-        this.clouds(x, cam, dpr, q, '#5f6878', 4.7, 0.35, [0, 0], -33);
-        x.fillStyle = 'rgba(8,10,16,.28)'; x.fillRect(0, 0, cw, ch);
-      } else {
-        x.fillStyle = '#12151c'; x.fillRect(0, 0, cw, ch);
-        this.clouds(x, cam, dpr, q, '#4e5666', 13, 0.95, [t * 9, t * 4], 21);
-        this.clouds(x, cam, dpr, q, '#7b8496', 6.1, 0.6, [-t * 14, t * 6], -38);
-        this.clouds(x, cam, dpr, q, '#a3abba', 2.9, 0.22, [t * 22, -t * 9], 64);
+      const x = A.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.clearRect(0, 0, cw, ch);
+      const ox = (r.x - cam.x) * k, oy = (r.y - cam.y) * k, ow = r.w * k, oh = r.h * k;
+      x.imageSmoothingEnabled = true; x.drawImage(P, ox, oy, ow, oh);
+      if (anim) {
+        const t = now / 1000;
+        x.save(); x.beginPath(); x.rect(ox, oy, ow, oh); x.clip();
+        this.clouds(x, k, ox, oy, '#7b8496', 6.1, 0.6, [-t * 14, t * 6], -38, ow, oh);
+        this.clouds(x, k, ox, oy, '#a3abba', 2.9, 0.22, [t * 22, -t * 9], 64, ow, oh);
+        x.restore();
       }
-      /* a máscara da névoa, com a borda suave; fora do mapa ela é sempre cheia (a borda borrada não deixa o fundo da mesa vazar) */
+      /* a máscara: a névoa pintada, copiada pequena e ampliada de volta (borda macia, sem filtro) */
+      const mq = q * 0.3, mw = Math.max(1, Math.ceil(W * dpr * mq)), mh = Math.max(1, Math.ceil(H * dpr * mq));
       if (!this.M) this.M = document.createElement('canvas');
-      const M = this.M; if (M.width !== cw) M.width = cw; if (M.height !== ch) M.height = ch;
-      const m = M.getContext('2d'); m.setTransform(1, 0, 0, 1, 0, 0); m.globalCompositeOperation = 'source-over'; m.clearRect(0, 0, cw, ch);
-      m.filter = `blur(${Math.round(clamp(S.scene.grid.size * cam.z * dpr * q * 0.2, 2, 22))}px)`; this.put(m, fogL, cam, dpr, q); m.filter = 'none';
-      const k = cam.z * dpr * q, mx = -cam.x * k, my = -cam.y * k, mw = Grid.W() * k, mh = Grid.H() * k;
-      m.fillStyle = '#000'; m.beginPath(); m.rect(0, 0, cw, ch); m.rect(mx, my, mw, mh); m.fill('evenodd');
-      x.globalCompositeOperation = 'destination-in'; x.drawImage(M, 0, 0); x.globalCompositeOperation = 'source-over';
+      const M = this.M; if (M.width !== mw) M.width = mw; if (M.height !== mh) M.height = mh;
+      const m = M.getContext('2d'); m.setTransform(1, 0, 0, 1, 0, 0); m.clearRect(0, 0, mw, mh); m.imageSmoothingEnabled = true; this.put(m, fogL, cam, dpr, mq);
+      x.globalCompositeOperation = 'destination-in'; x.drawImage(M, 0, 0, mw, mh, 0, 0, cw, ch); x.globalCompositeOperation = 'source-over';
     }
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'medium';
     ctx.drawImage(A, 0, 0, cw, ch, 0, 0, W * dpr, H * dpr);
@@ -13394,9 +13428,10 @@ const FogFX = {
   click(k, b) {
     const f = S.scene.fog;
     switch (k) {
-      case 'fogstyle': Hist.push(); f.style = b.dataset.k; Store.mark(); R.inv('fog'); this.key = ''; return true;
+      case 'fogstyle': Hist.push(); f.style = b.dataset.k; Store.mark(); R.inv('fog'); this.key = ''; this.pKey = ''; return true;
       case 'fogauto': Hist.push(); f.auto = f.auto === false; Store.mark(); R.inv('fog'); if (f.auto) { Explore.key = ''; Explore.schedule(); UI.toast('A névoa se abre por onde os personagens passam.'); } return true;
       case 'fogforget': Explore.reset(); return true;
+      case 'fogpaint': Hist.push(); f.on = true; f.ops = [{ m: 'r', t: 'all' }]; S.sub.fog = 'hide-brush'; Store.mark(); R.inv('fog'); Bus.emit('scene'); UI.toast('Mapa limpo: pinte a névoa só onde quiser (pincel ou retângulo de Cobrir).', 'ok'); return true;
     }
     return false;
   },
