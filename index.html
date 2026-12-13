@@ -1609,6 +1609,31 @@ const PALETTE = ['#e3655d', '#e8954a', '#e3c24b', '#58b780', '#4fb3c8', '#5d8fe6
 
 /** Máximo de um recurso trocado à mão na ficha (r.mx); null = segue o cálculo. */
 function mxOf(r) { if (!r || r.mx == null || r.mx === '') return null; const n = Number(r.mx); return Number.isFinite(n) ? n : null; }
+
+/** Atualiza um pedaço da tela sem recriar os campos: o campo em que a pessoa está mexendo
+ *  continua o mesmo (foco, cursor e teclado do celular ficam), só muda o que mudou. */
+const Morph = {
+  /** troca os filhos de `live` pelos de `html` (texto ou elemento) */
+  kids(live, html) { const t = document.createElement(live.tagName === 'TBODY' ? 'tbody' : 'div'); if (typeof html === 'string') t.innerHTML = html; else t.appendChild(html); this.list(live, t); },
+  list(a, b) {
+    const ac = [...a.childNodes], bc = [...b.childNodes];
+    for (let i = 0; i < bc.length; i++) { if (i < ac.length) this.node(ac[i], bc[i]); else a.appendChild(bc[i]); }
+    for (let i = bc.length; i < ac.length; i++) ac[i].remove();
+  },
+  node(a, b) {
+    if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName || (a.nodeType === 1 && a.type !== b.type)) { a.replaceWith(b); return; }
+    if (a.nodeType !== 1) { if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue; return; }
+    const keepOpen = a.tagName === 'DETAILS'; /* o que a pessoa abriu continua aberto */
+    for (const at of [...a.attributes]) if (!b.hasAttribute(at.name) && !(keepOpen && at.name === 'open')) a.removeAttribute(at.name);
+    for (const at of [...b.attributes]) if (a.getAttribute(at.name) !== at.value) a.setAttribute(at.name, at.value);
+    const busy = a === document.activeElement, tag = a.tagName;
+    if (tag === 'TEXTAREA') { if (!busy && a.value !== b.value) a.value = b.value; return; }
+    const bSel = tag === 'SELECT' ? b.selectedIndex : -1;
+    this.list(a, b);
+    if (tag === 'INPUT') { if (a.type === 'checkbox' || a.type === 'radio') a.checked = b.checked; else if (!busy && a.value !== b.value) a.value = b.value; }
+    else if (tag === 'SELECT' && !busy && a.selectedIndex !== bSel) a.selectedIndex = bSel;
+  }
+};
 /* ============================================================
    Motor de dados: NdX, kh/kl/dh/dl, explosão (! !!), rerrolagem (r ro),
    min/max, contagem de sucessos (>=N), dF, d%, variáveis @x, funções.
@@ -3487,7 +3512,7 @@ const ORD = {
     sanA -= this.n(o.san, 0);
     const pdA = (est ? C.pd[0] + preE + (L - 1) * C.pd[1] : C.pd[0] + preE + (L - 1) * (C.pd[1] + preE)) + T.pe + ded;
     r.pvAuto = Math.max(1, pvA); r.peAuto = Math.max(0, peA); r.sanAuto = Math.max(0, sanA); r.pdAuto = Math.max(0, pdA);
-    const mx = id => { const R0 = (tk && !tk.link ? Actor.res(tk) : ch.res) || {}; const v = R0[id] && R0[id].max; return v == null || v === '' ? null : this.n(v, null); };
+    const mx = id => { const R0 = (tk && !tk.link ? Actor.res(tk) : ch.res) || {}; const v = R0[id] && R0[id].max; return v == null || v === '' || !+v ? null : this.n(v, null); }; /* 0 = valor de fábrica, segue o cálculo */
     r.pvMax = mx('pv') ?? r.pvAuto; r.peMax = mx('pe') ?? r.peAuto; r.sanMax = mx('san') ?? r.sanAuto; r.pdMax = mx('pd') ?? r.pdAuto;
     /* perícias */
     const grau = id => clamp(Math.round(this.n((ch.sk || {})[id], 0)), 0, 3);
@@ -6037,8 +6062,10 @@ const Combat = {
     this.turnStart(); Store.mark(); Bus.emit('combat'); R.req();
   },
   end() {
-    const c = this.c; c.on = false; c.turn = 0; c.round = 1; c.list.forEach(e => { e.moved = 0; e.eco = {}; e.acted = false; e.bonusAct = 0; });
+    const c = this.c; Hist.push(); c.on = false; c.turn = 0; c.round = 1; c.list.forEach(e => { e.moved = 0; e.eco = {}; e.acted = false; e.bonusAct = 0; });
     hook('combatEnd', null, c);
+    /* encerrar tira todo mundo do combate (Ctrl+Z traz a lista de volta) */
+    c.list = []; c.done = [];
     Log.post({ kind: 'turn', text: 'Combate encerrado' }); Store.mark(); Bus.emit('combat'); R.req(); Bus.emit('tokens');
   },
   clear() { const c = this.c; c.list = []; c.on = false; c.turn = 0; c.round = 1; Store.mark(); Bus.emit('combat'); R.req(); },
@@ -6250,7 +6277,7 @@ const UI = {
     if (nb) {
       const n = Net.peers.filter(p => p.presence && p.presence.role).length;
       nb.hidden = !(Net.live || (Net.T && (Net.owner || Net.edit)));
-      nb.innerHTML = `<span class="ndot ${Net.live ? (Net.conn === false ? 'warn' : 'on') : ''}"></span><span>${Net.live ? (Net.conn === false ? 'Reconectando' : n > 1 ? `Online · ${n}` : 'Online') : 'Mesa online'}</span>`;
+      nb.innerHTML = `<span class="ndot ${Net.live ? (Net.conn === false ? 'warn' : 'on') : ''}"></span><span>${Net.live ? (Net.conn === false ? (typeof P2P !== 'undefined' && P2P.kicked ? 'Em outra aba' : 'Reconectando') : n > 1 ? `Online · ${n}` : 'Online') : 'Mesa online'}</span>`;
     }
     const ab = $('#bAmb');
     if (ab) { ab.hidden = !Amb.want; ab.innerHTML = icon(Amb.mute ? 'mute' : 'vol'); ab.setAttribute('aria-pressed', String(!Amb.mute)); ab.title = `${Amb.label(Amb.want)}: ${Amb.mute ? 'ligar o som' : 'silenciar'} neste aparelho`; }
@@ -7338,6 +7365,7 @@ const Panes = {
           Store.flush(); location.hash = 'mesa=' + m[1].toLowerCase(); location.reload(); break;
         }
         case 'p2pvia': P2P.switchVia(); break;
+        case 'p2pback': P2P.unpark(); break;
         case 'p2pquit': Store.flush(); history.replaceState(null, '', location.href.split('#')[0]); location.reload(); break;
       }
       return;
@@ -11248,18 +11276,39 @@ const P2P = {
       this.listening = false; throw e;
     }
     if (!this.listening) return;
+    this.hostBC(); this._idTries = 0; this.claim(Peer);
+  },
+  /** Mestre: avisa as outras abas deste navegador e descobre se uma delas já é a mesa. */
+  hostBC() {
+    if (!window.BroadcastChannel) return;
+    if (!this._bc) { try { this._bc = new BroadcastChannel('tabarc-host'); } catch { return; } this._bc.onmessage = e => { const d = e.data || {}; if (d.code !== this.code || !this.host) return; if (d.k === 'who' && this.peer && this.state === 'online') this._bc.postMessage({ k: 'me', code: this.code }); if (d.k === 'me') this._otherTab = true; }; }
+    this._otherTab = false; try { this._bc.postMessage({ k: 'who', code: this.code }); } catch { /* ok */ }
+  },
+  /** Mestre: pega o endereço da mesa. Depois de recarregar a página, o servidor de encontro às vezes ainda
+   *  segura o endereço antigo por alguns segundos: tenta de novo sozinho em vez de travar a mesa. */
+  claim(Peer) {
+    if (!this.listening) return;
     const p = this.peer = new Peer(this.pid(), this.popts());
-    p.on('open', () => { if (this.peer !== p) return; this.selfEntry(); this.firePeers(); this.set('online'); });
+    p.on('open', () => { if (this.peer !== p) return; this._idTries = 0; this.selfEntry(); this.firePeers(); this.set('online'); });
     p.on('connection', c => { c.via = 'direct'; this.accept(c); });
     p.on('disconnected', () => { if (this.peer === p && !p.destroyed) setTimeout(() => { try { if (this.peer === p && !p.destroyed) p.reconnect(); } catch { /* tenta depois */ } }, 2500); });
     p.on('error', e => {
       const t = e && e.type;
-      if (t === 'unavailable-id') { this.set('busy', 'Esta mesa já está aberta em outra aba ou aparelho. Feche a outra e recarregue esta.'); try { p.destroy(); } catch { /* ok */ } this.peer = null; if (typeof Relay !== 'undefined') Relay.stopServe(); return; }
+      if (t === 'unavailable-id') {
+        try { p.destroy(); } catch { /* ok */ } if (this.peer === p) this.peer = null;
+        this._idTries = (this._idTries || 0) + 1;
+        if (!this._otherTab && this._idTries <= 18) {
+          if (!(typeof Relay !== 'undefined' && Relay.up())) this.set('connecting', '');
+          clearTimeout(this._ct); this._ct = setTimeout(() => { if (this.listening && !this.peer) this.claim(Peer); }, Math.min(8000, 2500 + this._idTries * 500));
+          return;
+        }
+        this.set('busy', 'Esta mesa já está aberta em outra aba ou aparelho. Feche a outra e recarregue esta.'); if (typeof Relay !== 'undefined') Relay.stopServe(); return;
+      }
       if (t === 'network' || t === 'server-error' || t === 'socket-error' || t === 'socket-closed') { if (!(typeof Relay !== 'undefined' && Relay.up())) this.set('error', 'Sem conexão com o servidor de encontro. Tentando de novo…'); setTimeout(() => { if (this.peer === p && !p.destroyed) { try { p.reconnect(); } catch { /* ok */ } } }, 5000); }
     });
   },
   stop() {
-    this.listening = false; clearTimeout(this._dt); clearTimeout(this._rk);
+    this.listening = false; clearTimeout(this._dt); clearTimeout(this._rk); clearTimeout(this._ct); clearTimeout(this._wd); clearTimeout(this._rr);
     if (typeof Relay !== 'undefined') Relay.stopServe();
     if (this.relayC) { try { this.relayC.close(); } catch { /* ok */ } this.relayC = null; }
     if (this.peer) { try { this.peer.destroy(); } catch { /* ok */ } this.peer = null; }
@@ -11284,7 +11333,7 @@ const P2P = {
     if (!m || typeof m !== 'object') return;
     if (m.t === 'hi') {
       st.uid = String(m.uid || '').replace(/[^\w-]/g, '').slice(0, 40) || ('u' + this.rid(8)); st.name = String(m.name || 'Jogador').slice(0, 32);
-      const old = [...this.conns.values()].find(x => x.uid === st.uid && x !== st); if (old) { try { old.c.close(); } catch { /* ok */ } }
+      const old = [...this.conns.values()].find(x => x.uid === st.uid && x !== st); if (old) { this.send(old, { t: 'dup' }); const oc = old.c; setTimeout(() => { try { oc.close(); } catch { /* ok */ } }, 400); }
       this.conns.set(st.c.peer, st); this.names[st.uid] = st.name;
       for (const [p, d] of this.store) if (p !== 'gm/table' && this.readable(p, st.uid)) this.send(st, { t: 'set', p, d });
       if (this.store.has('gm/table')) this.send(st, { t: 'set', p: 'gm/table', d: this.store.get('gm/table') });
@@ -11330,7 +11379,7 @@ const P2P = {
     p.on('disconnected', () => { if (!p.destroyed) setTimeout(() => { try { if (!p.destroyed) p.reconnect(); } catch { /* ok */ } }, 2500); });
     p.on('error', e => {
       const t = e && e.type;
-      if (t === 'peer-unavailable') { if (this.linked()) return; if (this.state !== 'waiting' && !this._warned) { this._warned = true; UI.toast('O mestre ainda não abriu a mesa. Fico tentando sozinho.'); } this.set('waiting'); clearTimeout(this._dt); this._dt = setTimeout(() => this.dial(), 4000); }
+      if (t === 'peer-unavailable') { if (this.linked()) return; if (this.dc && !this.dc.open) this.dc._dead = true; clearTimeout(this._wd); if (this.state !== 'waiting' && !this._warned) { this._warned = true; UI.toast('O mestre ainda não abriu a mesa. Fico tentando sozinho.'); } this.set('waiting'); clearTimeout(this._dt); this._dt = setTimeout(() => this.dial(), 4000); }
       else if (t === 'network' || t === 'server-error' || t === 'socket-error' || t === 'socket-closed') {
         if (this.linked()) return;
         /* sem o servidor de encontro, a direta não sai: vai pelo caminho alternativo já */
@@ -11342,20 +11391,43 @@ const P2P = {
     if (R) { clearTimeout(this._rk); this._rk = setTimeout(() => { if (!this.linked()) this.dialRelay(); }, 7000); }
   },
   linked() { return !!(this.hostConn && this.hostConn.open); },
+  /** Outra aba deste aparelho entrou na mesa com o mesmo jogador: esta fica parada (sem as duas se derrubarem sem parar). */
+  park() {
+    if (this.kicked) return; UI.toast('A mesa foi aberta em outra aba ou janela. Esta ficou parada.', 'bad');
+    this.kicked = true; clearTimeout(this._dt); clearTimeout(this._rk);
+    const c = this.hostConn; this.hostConn = null; this.sync = null; this.via = '';
+    if (c) { try { c.close(); } catch { /* ok */ } }
+    if (this.relayC) { try { this.relayC.close(); } catch { /* ok */ } this.relayC = null; }
+    for (const [k, e] of [...this.peers]) if (e.by !== this.uid) this.peers.delete(k);
+    this.firePeers(); this.fireConn(false);
+    this.set('busy', 'Você abriu a mesa em outra aba ou janela. Esta ficou parada para as duas não brigarem pela conexão.');
+  },
+  /** "Usar esta aba": volta a ligar (a outra aba é que fica parada). */
+  unpark() { this.kicked = false; this._fails = 0; this.set('connecting'); this.dial(); if (typeof Relay !== 'undefined' && Relay.ok() && this.ls('via:' + this.code) === 'relay') this.dialRelay(); },
+  /** Tentativa que não abriu: espera um pouco mais a cada vez e tenta de novo. */
+  redial(via) {
+    if (this.linked() || !this.on || this.host || this.kicked) return;
+    this._fails = (this._fails || 0) + 1; const wait = Math.min(20000, 2000 * this._fails);
+    if (via === 'relay') { clearTimeout(this._rr); this._rr = setTimeout(() => this.dialRelay(), wait); }
+    else { clearTimeout(this._dt); this._dt = setTimeout(() => this.dial(), wait); }
+  },
   dial() {
-    if (this.linked() || !this.on || this.host) return;
+    if (this.linked() || !this.on || this.host || this.kicked) return;
     const R = typeof Relay !== 'undefined' && Relay.ok();
     if (R && this.ls('via:' + this.code) === 'relay') this.dialRelay();
     const p = this.peer;
     if (!p || p.destroyed) { if (R) this.dialRelay(); return; }
     if (p.disconnected) { try { p.reconnect(); } catch { /* ok */ } if (R) this.dialRelay(); clearTimeout(this._dt); this._dt = setTimeout(() => this.dial(), 3000); return; }
     if (this.forceRelay) { this.dialRelay(); return; }
-    const c = p.connect(this.pid(), { reliable: true });
+    if (this.dc && !this.dc.open && !this.dc._dead) { this.dc._dead = true; try { this.dc.close(); } catch { /* ok */ } }
+    const c = this.dc = p.connect(this.pid(), { reliable: true });
     this.cand(c, 'direct');
+    /* ligação direta que não abre em 15 s (rede que barra) é desfeita e tentada de novo */
+    clearTimeout(this._wd); this._wd = setTimeout(() => { if (!c.open && !c._dead && !this.linked()) { c._dead = true; try { c.close(); } catch { /* ok */ } this.redial('direct'); } }, 15000);
     if (R) { clearTimeout(this._rk); this._rk = setTimeout(() => { if (!this.linked()) this.dialRelay(); }, 7000); }
   },
   dialRelay() {
-    if (this.linked() || this.host || !this.on) return;
+    if (this.linked() || this.host || !this.on || this.kicked) return;
     if (this.relayC && !this.relayC.closed) return;
     const c = this.relayC = Relay.dial(this);
     this.cand(c, 'relay');
@@ -11365,19 +11437,20 @@ const P2P = {
     c.via = via;
     c.on('open', () => {
       if (this.linked() && this.hostConn !== c) { try { c.close(); } catch { /* ok */ } return; }
-      clearTimeout(this._rk); clearTimeout(this._dt);
+      if (this.kicked) { try { c.close(); } catch { /* ok */ } return; }
+      clearTimeout(this._rk); clearTimeout(this._dt); clearTimeout(this._wd); clearTimeout(this._rr); this._fails = 0;
       this.hostConn = c; this.via = via; this.ls('via:' + this.code, via === 'relay' ? 'relay' : '');
       if (via !== 'relay' && this.relayC && !this.relayC.closed) { try { this.relayC.close(); } catch { /* ok */ } }
-      this.sync = new Set(); this.send({ c }, { t: 'hi', uid: this.uid, name: this.name });
+      c._was = true; this.sync = new Set(); this.send({ c }, { t: 'hi', uid: this.uid, name: this.name });
       this.pushPres(); this.set('online'); this.fireConn(true);
     });
     c.on('data', m => { if (this.hostConn === c) { try { this.fromHost(m); } catch (e) { console.warn('mesa direta', e); } } });
     const lost = () => {
       if (c === this.relayC) this.relayC = null;
-      if (this.hostConn !== c) return;
+      if (this.hostConn !== c) { if (!c._dead) { c._dead = true; if (!c._was) this.redial(via); } return; }
       this.hostConn = null; this.sync = null; this.via = '';
       for (const [k, e] of [...this.peers]) if (e.by !== this.uid) this.peers.delete(k);
-      this.firePeers(); this.fireConn(false); if (this.on) this.set('waiting');
+      this.firePeers(); this.fireConn(false); if (this.kicked) return; if (this.on) this.set('waiting');
       clearTimeout(this._dt); this._dt = setTimeout(() => this.dial(), via === 'relay' ? 1500 : 2500);
     };
     c.on('close', lost); c.on('error', lost);
@@ -11416,6 +11489,7 @@ const P2P = {
   },
   fromHost(m) {
     if (!m || typeof m !== 'object') return;
+    if (m.t === 'dup') { this.park(); return; }
     if (m.t === 'fpart') { this.gotPart(m); return; }
     if (m.t === 'set') { this.store.set(m.p, m.d); if (this.sync) this.sync.add(m.p); this.notify(); }
     else if (m.t === 'del') { this.store.delete(m.p); this.notify(); }
@@ -11552,7 +11626,7 @@ const P2P = {
   /* ---------- painel ---------- */
   statusHTML() {
     const S2 = { off: '', connecting: 'Ligando a mesa…', online: '', waiting: this.host ? '' : 'O mestre ainda não abriu a mesa (ou a tela dele está fechada). Tentando de novo sozinho…', error: this.err, busy: this.err }[this.state] || '';
-    return S2 ? `<p class="hint" style="margin:0">${esc(S2)}</p>` : '';
+    return S2 ? `<p class="hint" style="margin:0">${esc(S2)}</p>${this.kicked && !this.host ? '<div class="row"><button class="btn sm primary" data-net="p2pback">Usar esta aba</button></div>' : ''}` : '';
   },
   viaOf(peer) { const st = this.conns.get(peer); return st ? (st.c.relay ? 'relay' : 'direct') : ''; },
   /** Jogador: por onde está ligado, e o botão de trocar de caminho. */
@@ -20197,6 +20271,21 @@ const ORDX = {
   res(ch) { return ORD.pd(ch) ? 'pd' : 'pe'; },
   tkOf(ch) { return (typeof Sheet !== 'undefined' && Sheet.ch === ch && Sheet.tk) || S.scene.tokens.find(t => t.char === ch.id && t.link) || null; },
   R(ch, tk) { return tk && !tk.link ? Actor.res(tk) : ch.res; },
+  /** PV/PE/SAN/PD atuais acompanham o máximo: quando o máximo muda (NEX, atributo, classe, poder, valor fixado à mão),
+   *  o atual sobe ou desce a mesma diferença. `ax` guarda o máximo com que o atual foi acertado pela última vez. */
+  syncMax(ch) {
+    if (!ch || !ch.ord || !ch.res) return false;
+    const C = ORD.calc(ch), R = ch.res; let any = false;
+    for (const [id, k] of [['pv', 'pvMax'], ['pe', 'peMax'], ['san', 'sanMax'], ['pd', 'pdMax']]) {
+      const r = R[id], M = C[k]; if (!r || !Number.isFinite(M)) continue;
+      if (r.ax == null || !Number.isFinite(+r.ax)) { r.ax = M; any = true; continue; }
+      const d = M - num(r.ax); if (!d) continue;
+      const v0 = r.v == null || r.v === '' ? num(r.ax) : num(r.v);
+      let v = v0 + d; if (d < 0) v = Math.max(v, Math.min(v0, 0)); r.v = Math.min(v, M); r.ax = M; any = true;
+    }
+    if (any) Store.mark();
+    return any;
+  },
   /** Gasta PE (ou PD) respeitando o limite por turno. Devolve true se gastou. */
   async spend(tk, ch, n, label, o = {}) {
     if (!ch) return false; n = Math.max(0, Math.round(n)); if (!n) return true;
@@ -20449,16 +20538,18 @@ const ORS = {
       <div class="mhead"><h2 id="shTitle">${esc(ch.name)}</h2><span class="pill brass">${ch.kind === 'pc' ? 'Agente' : 'Ameaça'}</span><span class="pill">Ordem Paranormal</span><span class="spacer"></span><button class="btn icon ghost" data-sh="close" aria-label="Fechar">${icon('close')}</button></div>
       <div class="optabs" role="tablist">${this.tabs(ch).map(([k, l]) => `<button role="tab" data-ortab="${k}" aria-selected="${this.tab === k}">${esc(l)}</button>`).join('')}</div>
       ${this.stat(ch)}
-      <div class="mbody" id="orBody">${this.body(ch)}</div>
+      <div class="mbody" id="orBody" data-tab="${this.tab}">${this.body(ch)}</div>
       <div class="mfoot">${foot}</div></div>`;
   },
   body(ch) { const f = this['t_' + this.tab]; return f ? f.call(this, ch) : ''; },
-  rerender() { const b = $('#orBody'); if (!b || !this.ch) return; const st = b.scrollTop; ORDX.syncAtk(this.ch); b.innerHTML = this.body(this.ch); b.scrollTop = st; const s = $('#orStat'); if (s && !s.contains(document.activeElement)) s.outerHTML = this.stat(this.ch); $$('[data-ortab]').forEach(x => x.setAttribute('aria-selected', String(x.dataset.ortab === this.tab))); this.refresh(); },
+  /* redesenha sem recriar os campos (o campo em uso não perde o foco nem o que está sendo digitado) */
+  rerender() { const b = $('#orBody'); if (!b || !this.ch) return; const st = b.scrollTop; ORDX.syncAtk(this.ch); if (b.dataset.tab !== this.tab) { b.innerHTML = this.body(this.ch); b.dataset.tab = this.tab; } else Morph.kids(b, this.body(this.ch)); b.scrollTop = st; this.restat(); $$('[data-ortab]').forEach(x => x.setAttribute('aria-selected', String(x.dataset.ortab === this.tab))); this.refresh(); },
+  restat() { const s = $('#orStat'); if (!s || !this.ch) return; const t = document.createElement('div'); t.innerHTML = this.stat(this.ch); if (t.firstElementChild) Morph.node(s, t.firstElementChild); },
   C() { return ORD.calc(this.ch, this.tk); },
   R(ch) { return ORDX.R(ch, this.tk); },
   stat(ch) {
     const C = ORD.calc(ch, this.tk), R = this.R(ch), pd = ORD.pd(ch);
-    const bar = (id, lab, mx, cls) => { const r = R[id] || {}; const v = num(r.v, mx); return `<div class="osr ord-${cls}"><span>${lab}</span><input type="number" data-ores="${id}:v" value="${v}" aria-label="${lab} atuais"><i>/</i><b>${mx}</b>${id === 'pv' ? `<input type="number" class="tmp" data-ores="pv:t" value="${num(r.t) || ''}" placeholder="temp" aria-label="PV temporários">` : ''}<span class="ord-meter"><i style="width:${mx ? clamp(v / mx * 100, 0, 100) : 0}%"></i></span></div>`; };
+    const bar = (id, lab, mx, cls) => { const r = R[id] || {}; const v = num(r.v, mx), man = r.max != null && r.max !== '', auto = C[id + 'Auto']; return `<div class="osr ord-${cls}"><span>${lab}</span><input type="number" data-ores="${id}:v" value="${v}" aria-label="${lab} atuais"><i>/</i><input type="number" class="mx${man ? ' ovr' : ''}" data-ormax="${id}" value="${mx}" aria-label="${lab} máximo" title="${lab} máximo${man ? ` fixado à mão (o cálculo daria ${auto}). Apague para voltar ao automático.` : ' (automático). Mude para fixar outro valor.'}">${id === 'pv' ? `<input type="number" class="tmp" data-ores="pv:t" value="${num(r.t) || ''}" placeholder="temp" aria-label="PV temporários">` : ''}<span class="ord-meter"><i style="width:${mx ? clamp(v / mx * 100, 0, 100) : 0}%"></i></span></div>`; };
     return `<div class="opstat" id="orStat"><div class="os-chips">${bar('pv', 'PV', C.pvMax, 'pv')}${pd ? bar('pd', 'PD', C.pdMax, 'pd') : bar('pe', 'PE', C.peMax, 'pe') + bar('san', 'SAN', C.sanMax, 'san')}
       <div class="osc"><span>Defesa</span><b>${C.def}</b></div><div class="osc"><span>${C.est ? 'Estágio' : 'NEX'}</span><b>${C.est ? C.lv : C.nex + '%'}</b></div><div class="osc"><span>Limite PE</span><b>${C.peLim}</b></div><div class="osc"><span>Desloc.</span><b>${fmtNum(C.desl)} m</b></div></div></div>`;
   },
@@ -20629,12 +20720,15 @@ const ORS = {
   /* ---------- atualização ---------- */
   refresh(root) {
     const m = root || $('#modal'); if (!m || !this.ch) return;
-    const R = this.R(this.ch); $$('[data-ores]', m).forEach(el => { if (el === document.activeElement) return; const [r, k] = el.dataset.ores.split(':'), v = R[r] && R[r][k]; const s2 = v != null && v !== 0 ? String(v) : k === 'v' ? '0' : ''; if (el.value !== s2) el.value = s2; });
+    const R = this.R(this.ch), CM = ORD.calc(this.ch, this.tk);
+    $$('[data-ormax]', m).forEach(el => { const id = el.dataset.ormax, r = R[id] || {}, man = r.max != null && r.max !== ''; el.classList.toggle('ovr', man); if (el === document.activeElement) return; const s2 = String(CM[id + 'Max']); if (el.value !== s2) el.value = s2; const bar = el.closest('.osr'), mi = bar && bar.querySelector('.ord-meter i'); if (mi) { const mx = CM[id + 'Max']; mi.style.width = (mx ? clamp(num(r.v, mx) / mx * 100, 0, 100) : 0) + '%'; } });
+    $$('[data-ores]', m).forEach(el => { if (el === document.activeElement) return; const [r, k] = el.dataset.ores.split(':'), v = R[r] && R[r][k]; const s2 = v != null && v !== 0 ? String(v) : k === 'v' ? (v == null && CM[r + 'Max'] != null ? String(CM[r + 'Max']) : '0') : ''; if (el.value !== s2) el.value = s2; });
     $$('[data-ordov]', m).forEach(el => { el.classList.add('oced'); el.classList.toggle('ovr', ORD.ov(this.ch, el.dataset.ordov) != null); el.title = 'Toque para editar (vazio volta ao cálculo)'; });
   },
   save(full) {
     const ch = this.ch; if (!ch) return; ORDX.syncAtk(ch);
-    Sheet.changed(false); if (full) this.rerender(); else { const s = $('#orStat'); if (s && !s.contains(document.activeElement)) s.outerHTML = this.stat(ch); this.refresh(); }
+    if (ORDX.syncMax(ch)) Bus.emit('tokens');
+    Sheet.changed(false); if (full) this.rerender(); else { this.restat(); this.refresh(); }
   },
   /** Ao escolher classe/origem: marca as perícias treinadas fixas. */
   applyTrained(ch) {
@@ -20645,16 +20739,25 @@ const ORS = {
   },
   input(e) {
     const el = e.target, ch = this.ch; if (!ch || !el.closest('.ordsheet')) return false;
+    ORDX.syncMax(ch); /* acerta o ponto de partida antes da mudança */
     const o = ORD.O(ch), v = el.type === 'checkbox' ? el.checked : el.value, change = e.type === 'change';
     if (el.dataset.orp === 'name') { ch.name = String(v).slice(0, 60) || 'Agente'; const h = $('#shTitle'); if (h) h.textContent = ch.name; for (const t of S.scene.tokens) if (t.char === ch.id && t.link) t.name = ch.name; this.save(false); return true; }
-    if (el.dataset.ora) { ch.a[el.dataset.ora] = clamp(Math.round(num(v, 1)), 0, 7); if (change) this.save(true); else this.save(false); return true; }
+    if (el.dataset.ora) { if (!change && el.value === '') return true; ch.a[el.dataset.ora] = clamp(Math.round(num(v, 1)), 0, 7); if (change) this.save(true); else this.save(false); return true; }
+    if (el.dataset.ormax) {
+      if (!change) return true;
+      const id = el.dataset.ormax, R = this.R(ch), C0 = ORD.calc(ch), auto = C0[id + 'Auto'], r = (R[id] ||= { v: C0[id + 'Max'], t: 0 });
+      if (r.ax == null) r.ax = C0[id + 'Max'];
+      if (ch.kind !== 'pc' && id === 'pv') r.max = Math.max(1, Math.round(num(el.value, num(r.max, auto))));
+      else if (el.value === '' || Math.round(num(el.value, auto)) === auto) delete r.max; else r.max = Math.max(id === 'pv' ? 1 : 0, Math.round(num(el.value, auto)));
+      Store.mark(); this.save(false); Bus.emit('tokens'); el.value = String(ORD.calc(ch)[id + 'Max']); el.classList.toggle('ovr', R[id].max != null); return true;
+    }
     if (el.dataset.ores) { const [r, k] = el.dataset.ores.split(':'), R = this.R(ch); (R[r] ||= { v: 0, t: 0 })[k] = el.value === '' ? 0 : num(el.value, 0); Store.mark(); Bus.emit('tokens'); if (change) this.save(false); return true; }
     if (el.dataset.oro) {
       const k = el.dataset.oro; if (!change && el.tagName === 'SELECT') return true;
       if (k === 'nex') o.nex = num(v, 5); else if (k === 'est') o.est = clamp(Math.round(num(v, 1)), 1, 5); else if (k === 'pp') o.pp = Math.max(0, num(v, 0)); else o[k] = v;
       if (k === 'cls' || k === 'orig') { if (k === 'cls') { o.tri = ''; o.fix = []; } this.applyTrained(ch); }
       /* agente novo: PV, PE e SAN começam cheios com a classe escolhida */
-      if (k === 'cls' && !o.arv.hist.length && ch.kind === 'pc') { const C1 = ORD.calc(ch, this.tk), R = this.R(ch); for (const [id, mk] of [['pv', 'pvMax'], ['pe', 'peMax'], ['san', 'sanMax'], ['pd', 'pdMax']]) (R[id] ||= { v: 0, t: 0 }).v = C1[mk]; Store.mark(); Bus.emit('tokens'); }
+      if (k === 'cls' && !o.arv.hist.length && ch.kind === 'pc') { const C1 = ORD.calc(ch, this.tk), R = this.R(ch); for (const [id, mk] of [['pv', 'pvMax'], ['pe', 'peMax'], ['san', 'sanMax'], ['pd', 'pdMax']]) { const r = (R[id] ||= { v: 0, t: 0 }); r.v = C1[mk]; r.ax = C1[mk]; } Store.mark(); Bus.emit('tokens'); }
       this.save(['cls', 'orig', 'tri', 'nex', 'est', 'afin', 'elem', 'pred'].includes(k) && change); return true;
     }
     if (el.dataset.orfix != null) { if (!change) return true; (o.fix ||= [])[+el.dataset.orfix] = v; this.applyTrained(ch); this.save(true); return true; }
@@ -20663,7 +20766,7 @@ const ORS = {
     if (el.dataset.orinv) { const [i, k] = el.dataset.orinv.split(':'), it = o.inv[+i]; if (!it) return true; it[k] = k === 'n' ? String(v).slice(0, 60) : k === 'eq' ? !!v : num(v, k === 'q' ? 1 : 0); if (change || k === 'eq') this.save(true); else Store.mark(); return true; }
     if (el.dataset.oram) { const am = (o.am ||= {}), k = el.dataset.oram; am[k] = el.type === 'number' ? (el.value === '' ? '' : num(el.value, 0)) : String(v).slice(0, k === 'hab' ? 4000 : 120); if (change || k === 'el') this.save(k === 'ppdano' || k === 'el'); else Store.mark(); return true; }
     if (el.dataset.orov) { if (el.value === '') delete o.ov[el.dataset.orov]; else o.ov[el.dataset.orov] = num(el.value, 0); if (change) this.save(false); else Store.mark(); return true; }
-    if (el.dataset.orpvmax) { const R = this.R(ch), r = (R.pv ||= { v: 0, t: 0 }), mx = Math.max(1, Math.round(num(el.value, 1))), full = num(r.v) >= num(r.max, 0); r.max = mx; if (full || !num(r.v)) r.v = mx; Store.mark(); Bus.emit('tokens'); if (change) this.save(false); return true; }
+    if (el.dataset.orpvmax) { if (!change) return true; const R = this.R(ch), r = (R.pv ||= { v: 0, t: 0 }), mx = Math.max(1, Math.round(num(el.value, 1))); if (r.ax == null) r.ax = num(r.max, mx); if (!num(r.v)) { r.v = mx; r.ax = mx; } r.max = mx; Store.mark(); this.save(false); Bus.emit('tokens'); return true; }
     if (el.dataset.oratkf) { const [i, k] = el.dataset.oratkf.split(':'), w = o.inv[+i]; if (!w) return true; w[k] = ['n', 'dano', 'tipo'].includes(k) ? String(v).slice(0, 40) : (el.value === '' ? '' : num(el.value, 0)); if (k === 'nd' || k === 'bon') w.fix = 1; if (change) this.save(false); else Store.mark(); return true; }
     if (el.dataset.orset) { S.camp.settings[el.dataset.orset] = !!v; Store.mark(); Bus.emit('combat'); this.save(true); return true; }
     if (el.dataset.orpaf) { const f = ORD.feats(ch).find(x => x.key === el.dataset.orpaf); if (f && f.p) f.p.af = !!v; this.save(true); return true; }
@@ -20672,6 +20775,7 @@ const ORS = {
   },
   async click(e) {
     const t = e.target, ch = this.ch; if (!ch || !t.closest || !t.closest('.ordsheet')) return false;
+    if (ch.res && ['pv', 'pe', 'san', 'pd'].some(k => ch.res[k] && ch.res[k].ax == null)) ORDX.syncMax(ch);
     const o = ORD.O(ch), tk = this.tk || ORDX.tkOf(ch);
     const tb = t.closest('[data-ortab]'); if (tb) { this.tab = tb.dataset.ortab; this.rerender(); return true; }
     const rl = t.closest('[data-orroll]'); if (rl) { const [k, id] = rl.dataset.orroll.split(':'); Rules.rollCheck(tk || ch, k, id); return true; }
@@ -20685,7 +20789,7 @@ const ORS = {
     const pp = t.closest('[data-orpp]'); if (pp) { this.presence(tk, ch); return true; }
     const ad = t.closest('[data-oradd]'); if (ad) { if (ad.dataset.oradd === 'atk') { o.inv.push({ n: 'Garras', w: 1, t: 'cc', nd: Math.max(1, num(ch.a.for, 1)), bon: 10, dano: '1d8+5', fix: 1, tipo: 'corte', margem: 20, mult: 2, esp: 0, cat: 0, q: 1 }); this.save(true); return true; } this.add(ch, ad.dataset.oradd); return true; }
     const up = t.closest('[data-orup]'); if (up) { ORDUp.open(ch); return true; }
-    const un = t.closest('[data-orundo]'); if (un) { if (await UI.confirm('Desfazer o último aumento de NEX e o que ele deu?', 'Desfazer')) { ORDUp.undo(ch); this.save(true); } return true; }
+    const un = t.closest('[data-orundo]'); if (un) { if (await UI.confirm('Desfazer o último aumento de NEX e o que ele deu?', 'Desfazer')) { ORDX.syncMax(ch); ORDUp.undo(ch); this.save(true); } return true; }
     const ph = t.closest('[data-orph]'); if (ph) { UI.pickFile('image/*', async f => { const im = await Img.fromFile(f, 640); ch.img = im.id; for (const k of S.scene.tokens) if (k.char === ch.id && k.link) { k.img = im.id; Sprites.drop(k.id); } this.save(true); }); return true; }
     const ov = t.closest('[data-ordov]'); if (ov && !ov.querySelector('input')) { this.editOv(ov); return true; }
     return false;
@@ -20798,6 +20902,7 @@ const ORDUp = {
         box.addEventListener('change', e => { const el = e.target; if (el.matches('[data-up]')) { st.poder = el.value; re(); } if (el.matches('[data-upp]')) st.para = el.value; if (el.matches('[data-ur]')) st.rit = el.value; if (el.matches('[data-uv]')) { st.vers = el.value; re(); } });
       } });
     if (ok !== 'ok') return;
+    ORDX.syncMax(ch); /* ponto de partida antes de subir */
     const h = { from: est ? ORD.lv(ch) : ORD.nex(ch), est, tri0: o.tri || '', pod: [], attr: '', grau: [], rit: '', vers: '' };
     if (need.tri && st.tri) o.tri = st.tri;
     if (st.vers) { o.vers = st.vers; h.vers = st.vers; }
@@ -20807,8 +20912,7 @@ const ORDUp = {
     if (st.rit) { o.rit.push({ n: st.rit }); h.rit = st.rit; }
     if (est) o.est = nv; else o.nex = nv;
     /* PV, PE e SAN atuais sobem junto com o máximo */
-    const C1 = ORD.calc(ch), R = ch.res;
-    for (const [id, k] of [['pv', 'pvMax'], ['pe', 'peMax'], ['san', 'sanMax'], ['pd', 'pdMax']]) { const r = (R[id] ||= { v: 0, t: 0 }); const gain = C1[k] - C[k]; if (gain > 0) r.v = num(r.v) + gain; }
+    ORDX.syncMax(ch);
     o.arv.hist.push(h); if (o.arv.hist.length > 25) o.arv.hist.shift();
     Log.sys(`${ch.name} chegou a ${est ? nv + 'º estágio' : 'NEX ' + nv + '%'}.`);
     if (typeof LevelFX !== 'undefined') { const el = document.createElement('div'); LevelFX.show({ name: ch.name }, est ? nv + 'º EST.' : nv + '%'); }
@@ -20831,7 +20935,7 @@ const ORDUp = {
   sys.sheet = { html: (ch, tk) => ORS.html(ch, tk), refresh: (m, ch, g, tk) => { ORS.ch = ch; ORS.tk = tk || null; ORS.refresh(m); }, input: e => ORS.input(e), change: e => ORS.input(e), click: e => { const r = ORS.click(e); return r === true || (r && typeof r.then === 'function' && e.target.closest && !!e.target.closest('.ordsheet [data-ortab],.ordsheet [data-orroll],.ordsheet [data-oratk],.ordsheet [data-orcast],.ordsheet [data-oradd],.ordsheet [data-orup],.ordsheet [data-oruse],.ordsheet [data-orreac],.ordsheet [data-orpdel],.ordsheet [data-orinvdel],.ordsheet [data-orritdel],.ordsheet [data-orundo],.ordsheet [data-orph],.ordsheet [data-ordov],.ordsheet [data-orpp]')); }, quick: (tk, ch) => ORS.quick(tk, ch), quickClick: (b, tk, ch) => ORS.quickClick(b, tk, ch) };
   /* personagem novo já sai com a estrutura da ficha */
   const mc0 = Model.char;
-  Model.char = function (s, kind, name) { const ch = mc0.apply(this, arguments); if (s && s.id === 'ordem') { const o = ORD.O(ch); for (const [k] of ORD_ATTR) ch.a[k] = 1; if (kind && kind !== 'pc') { ch.res = { pv: { v: 20, max: 20, t: 0 } }; o.am = { ppdt: '', ppdano: '', ppnex: '' }; } else { ch.res.pv = { v: 21, t: 0 }; ch.res.pe = { v: 3, t: 0 }; ch.res.san = { v: 12, t: 0 }; } o.nex = 5; } return ch; };
+  Model.char = function (s, kind, name) { const ch = mc0.apply(this, arguments); if (s && s.id === 'ordem') { const o = ORD.O(ch); for (const [k] of ORD_ATTR) ch.a[k] = 1; if (kind && kind !== 'pc') { ch.res = { pv: { v: 20, max: 20, t: 0 } }; o.am = { ppdt: '', ppdano: '', ppnex: '' }; } else { o.nex = 5; const C = ORD.calc(ch); for (const [id, k] of [['pv', 'pvMax'], ['pe', 'peMax'], ['san', 'sanMax'], ['pd', 'pdMax']]) ch.res[id] = { v: C[k], t: 0, ax: C[k] }; } o.nex = 5; } return ch; };
   if (typeof Wheel === 'undefined') return;
   const it0 = Wheel.items;
   Wheel.items = function (level) {
